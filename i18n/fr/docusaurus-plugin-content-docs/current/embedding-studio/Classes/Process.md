@@ -5,42 +5,42 @@ title: Process
 
 # Process
 
-The `Process` class orchestrates the full embedding pipeline: it browses 4D entities, renders text from their fields using a [Definition](Definition.md), calls the embeddings API through an [Embedder](Embedder.md), and stores the resulting `4D.Vector` on each entity.
+La classe `Process` orchestre le pipeline complet d'embedding : elle parcourt les entités 4D, génère du texte à partir de leurs champs à l'aide d'une [Definition](Definition.md), appelle l'API d'embeddings via un [Embedder](Embedder.md) et stocke le `4D.Vector` obtenu dans chaque entité.
 
-To render or embed on demand without persistence (search query vectors, phrase previews), see [StudioEmbedder](StudioEmbedder.md).
+Pour générer ou vectoriser à la demande sans persistance (vecteurs de requêtes de recherche, aperçus de phrases), voir [StudioEmbedder](StudioEmbedder.md).
 
 ## Propriétés
 
-| Nom de propriété | Type                    | Description                                                                                              |
-| ---------------- | ----------------------- | -------------------------------------------------------------------------------------------------------- |
-| `propriétés`     | [Settings](Settings.md) | The settings (definitions, batch size, phrase validation options).    |
-| `embedder`       | [Embedder](Embedder.md) | The API-calling engine. Stateless and swappable.                         |
-| `options`        | Object                  | Runtime options object (see [Options object](#options-object) below). |
+| Nom de propriété | Type                    | Description                                                                                                 |
+| ---------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `settings`       | [Settings](Settings.md) | Les paramètres (définitions, taille de lot, options de validation des phrases).                             |
+| `embedder`       | [Embedder](Embedder.md) | Le moteur d'appel à l'API. Sans état et interchangeable.                                                    |
+| `options`        | Object                  | Objet d'options d'exécution (voir [Objet options](#options-object) ci-dessous).                             |
 
-### Options object
+### Objet options {#options-object}
 
-| Touche           | Type                        | Description                                                                                                                                                                                                                                                                                                                                               |
-| ---------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `onProgress`     | 4D.Function | Called after each processed chunk with `{definition, report}`.                                                                                                                                                                                                                                                                            |
-| `onSuccess`      | 4D.Function | Called once at the end when `report.success = True`, with `{report, success, errors}`.                                                                                                                                                                                                                                                    |
-| `onError`        | 4D.Function | Called once at the end when `report.success = False`, with `{report, success, errors}`.                                                                                                                                                                                                                                                   |
-| `onTerminate`    | 4D.Function | Called once at the end in all cases (after `onSuccess`/`onError`), with `{report, success, errors}`.                                                                                                                                                                                                                   |
-| `dryRun`         | Boolean                     | If `True`, runs selection/filter logic but skips API calls and entity saves.                                                                                                                                                                                                                                                              |
-| `force`          | Boolean                     | If `True`, recomputes every entity ignoring null-vector / dirty-flag filter.                                                                                                                                                                                                                                                              |
-| `debug`          | Boolean                     | If `True`, emits additional diagnostic log entries.                                                                                                                                                                                                                                                                                       |
-| `pauseIndexes`   | Boolean                     | If `True`, index maintenance on the target table is paused for the duration of a `processEntitySelection` batch run, then resumed right after (or on early exit/critical error). Default `False` — indexes are left alone. See [Pausing indexes](#pausing-indexes) before enabling it. |
-| `waitForIndexes` | Boolean                     | Only used with `pauseIndexes`. If `True`, resuming indexes blocks until they are rebuilt. Default `False` — resume is asynchronous (indexes rebuilt in the background).                                                                                                                |
-| `shouldCancel`   | 4D.Function | Predicate called between chunks during selection processing. Returning `True` stops the run gracefully (cooperative cancel) — what [`Scheduler.cancel()`](Scheduler.md#cancel) uses.                                                                                                                   |
-| `embedder`       | [Embedder](Embedder.md)     | Inject a custom embedder (otherwise a default one is created).                                                                                                                                                                                                                                                         |
+| Touche           | Type                        | Description                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onProgress`     | 4D.Function                 | Appelée après chaque segment traité avec `{definition, report}`.                                                                                                                                                                                                                                                                                                              |
+| `onSuccess`      | 4D.Function                 | Appelée une fois à la fin lorsque `report.success = True`, avec `{report, success, errors}`.                                                                                                                                                                                                                                                                                  |
+| `onError`        | 4D.Function                 | Appelée une fois à la fin lorsque `report.success = False`, avec `{report, success, errors}`.                                                                                                                                                                                                                                                                                 |
+| `onTerminate`    | 4D.Function                 | Appelée une fois à la fin dans tous les cas (après `onSuccess`/`onError`), avec `{report, success, errors}`.                                                                                                                                                                                                                                                                  |
+| `dryRun`         | Boolean                     | Si `True`, exécute la logique de sélection/filtrage mais ignore les appels à l'API et les sauvegardes d'entités.                                                                                                                                                                                                                                                              |
+| `force`          | Boolean                     | Si `True`, recalcule toutes les entités en ignorant le filtre sur vecteur null / dirty flag.                                                                                                                                                                                                                                                                                  |
+| `debug`          | Boolean                     | Si `True`, émet des entrées de journal de diagnostic supplémentaires.                                                                                                                                                                                                                                                                                                         |
+| `pauseIndexes`   | Boolean                     | Si `True`, la maintenance des index de la table cible est suspendue pendant toute la durée d'un traitement par lot `processEntitySelection`, puis reprise immédiatement après (ou en cas de sortie anticipée/erreur critique). Par défaut `False` — les index ne sont pas modifiés. Voir [Suspension des index](#pausing-indexes) avant de l'activer.                           |
+| `waitForIndexes` | Boolean                     | Utilisé uniquement avec `pauseIndexes`. Si `True`, la reprise des index bloque jusqu'à leur reconstruction. Par défaut `False` — la reprise est asynchrone (les index sont reconstruits en arrière-plan).                                                                                                                                                                       |
+| `shouldCancel`   | 4D.Function                 | Prédicat appelé entre les segments pendant le traitement d'une sélection. Retourner `True` arrête proprement l'exécution (annulation coopérative) — c'est ce qu'utilise [`Scheduler.cancel()`](Scheduler.md#cancel).                                                                                                                                                            |
+| `embedder`       | [Embedder](Embedder.md)     | Injecte un embedder personnalisé (sinon un embedder par défaut est créé).                                                                                                                                                                                                                                                                                                     |
 
-## Class constructor
+## Constructeur de classe
 
-Create an instance of the orchestrator.
+Crée une instance de l'orchestrateur.
 
-| Nom de l'argument | Type                    | Description                                                                                                             |
-| ----------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| *settings*        | [Settings](Settings.md) | Optionnel. If omitted, settings are loaded from the default `Settings/embeddings.json`. |
-| *options*         | Object                  | Optional runtime options (see table above).                                          |
+| Nom de l'argument | Type                    | Description                                                                                                     |
+| ----------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| *settings*        | [Settings](Settings.md) | Optionnel. Si omis, les paramètres sont chargés depuis le fichier par défaut `Settings/embeddings.json`.        |
+| *options*         | Object                  | Options d'exécution optionnelles (voir le tableau ci-dessus).                                                   |
 
 ```4d
 // Simplest — uses defaults
@@ -55,18 +55,18 @@ var $p:=cs.EmbeddingStudio.Process.new($settings; {\
 	onProgress: Formula(ALERT("chunk done: "+String($1.report.entitiesUpdated)))})
 ```
 
-## Batch processing functions
+## Fonctions de traitement par lot
 
 ### process()
 
 **process**(*definition* : Variant) : [ProcessResult](ProcessResult.md)
 
-Process one, many, or all [Definition](Definition.md) entries against the full content of their target dataclass.
+Traite une, plusieurs ou toutes les entrées [Definition](Definition.md) sur l'ensemble du contenu de leur dataclass cible.
 
-| Argument                | Type                                                                             | Description                                                                                                                                |
-| ----------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| *définition*            | `Null`, [Definition](Definition.md), `4D.DataClass`, plain object, or Collection | See [process() resolution](#process-resolution). `Null` → every definition in settings. |
-| Résultat de la fonction | [ProcessResult](ProcessResult.md)                                                | Statistics and per-error breakdown.                                                                                        |
+| Nom de l'argument       | Type                                                                                 | Description                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| *definition*            | `Null`, [Definition](Definition.md), `4D.DataClass`, objet simple ou collection      | Voir [Résolution de process()](#process-resolution). `Null` → toutes les définitions des paramètres.                |
+| Résultat de la fonction | [ProcessResult](ProcessResult.md)                                                    | Statistiques et détail des erreurs.                                                                                 |
 
 ```4d
 // Every definition in settings
@@ -88,30 +88,30 @@ var $r:=$p.process({dataclassName: "Students"; vectorName: "student_vector_1"})
 var $r:=$p.process([ds.Students; $def; {dataclassName: "School"; vectorName: "school_vector_1"}])
 ```
 
-#### process() resolution
+#### Résolution de process() {#process-resolution}
 
-`process()` has no entity context, so it resolves each input into concrete [Definition](Definition.md) objects directly from settings:
+`process()` n'a pas de contexte d'entité ; elle résout donc chaque entrée en objets [Definition](Definition.md) concrets directement à partir des paramètres :
 
-| Zone de saisie                                                                         | Comportement                                                                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Null`                                                                                 | Every definition in settings.                                                                                                                                                                                                 |
-| [Definition](Definition.md)                                                            | Used as-is.                                                                                                                                                                                                                   |
-| `4D.DataClass` (e.g. `ds.Students`) | Every definition in settings whose `dataclassName` matches that dataclass.                                                                                                                                                    |
-| `{dataclassName: "..."; vectorName: "..."}`                                            | The matching saved definition, or — if none is found — a new `Definition` built from the object's fields (`modelAlias`, `phrase.template`).                                                                |
-| Collection                                                                             | Each item is resolved with the rules above and the results are **flattened** into one collection (a `4D.DataClass` item can expand to several definitions). Unsupported items are dropped. |
-| Anything else                                                                          | Empty result.                                                                                                                                                                                                                 |
+| Entrée                                      | Comportement                                                                                                                                                                                                                                   |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Null`                                      | Toutes les définitions des paramètres.                                                                                                                                                                                                         |
+| [Definition](Definition.md)                 | Utilisée telle quelle.                                                                                                                                                                                                                         |
+| `4D.DataClass` (ex. `ds.Students`)          | Toutes les définitions des paramètres dont le `dataclassName` correspond à cette dataclass.                                                                                                                                                    |
+| `{dataclassName: "..."; vectorName: "..."}` | La définition enregistrée correspondante ou, si aucune n'est trouvée, une nouvelle `Definition` construite à partir des champs de l'objet (`modelAlias`, `phrase.template`).                                                                   |
+| Collection                                  | Chaque élément est résolu selon les règles ci-dessus et les résultats sont **aplatis** en une seule collection (un élément `4D.DataClass` peut se développer en plusieurs définitions). Les éléments non pris en charge sont ignorés.            |
+| Tout autre type                             | Résultat vide.                                                                                                                                                                                                                                 |
 
 ### processEntity()
 
 **processEntity**(*entity* : 4D.Entity ; *definition* : Variant) : [ProcessResult](ProcessResult.md)
 
-Process a single entity. Cheap path — no chunking, no server-side filter.
+Traite une seule entité. Chemin économique — pas de découpage en segments, pas de filtre côté serveur.
 
-| Argument                | Type                                                                    | Description                                                                                                            |
-| ----------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| *entity*                | 4D.Entity                                               | The entity to (re)compute vectors for.                                              |
-| *définition*            | `Null`, [Definition](Definition.md), Collection, or `{vectorName: ...}` | See [resolution rules](#definition-resolution). `Null` infers from entity's dataclass. |
-| Résultat de la fonction | [ProcessResult](ProcessResult.md)                                       | Statistics and per-error breakdown.                                                                    |
+| Nom de l'argument       | Type                                                                    | Description                                                                                                                  |
+| ----------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| *entity*                | 4D.Entity                                                               | L'entité dont les vecteurs doivent être (re)calculés.                                                                        |
+| *definition*            | `Null`, [Definition](Definition.md), collection ou `{vectorName: ...}`  | Voir [règles de résolution](#definition-resolution). `Null` : déduite de la dataclass de l'entité.                           |
+| Résultat de la fonction | [ProcessResult](ProcessResult.md)                                       | Statistiques et détail des erreurs.                                                                                          |
 
 ```4d
 // Auto-resolve every definition matching this entity's dataclass
@@ -128,54 +128,54 @@ var $r:=$p.processEntity($entity; {vectorName: "student_vector_1"})
 
 **processEntitySelection**(*selection* : 4D.EntitySelection ; *definition* : Variant) : [ProcessResult](ProcessResult.md)
 
-Workhorse path for large jobs. Chunks the selection by `settings.batchSize`, sends one API call per chunk, saves each entity individually.
+Chemin principal pour les traitements volumineux. Découpe la sélection en segments selon `settings.batchSize`, envoie un appel à l'API par segment et sauvegarde chaque entité individuellement.
 
-| Argument                | Type                                                                    | Description                                                                                                                                    |
-| ----------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| *selection*             | 4D.EntitySelection                                      | Entities to process. Pre-filtering by the caller is allowed; the pipeline still applies its null/dirty filter. |
-| *définition*            | `Null`, [Definition](Definition.md), Collection, or `{vectorName: ...}` | See [resolution rules](#definition-resolution).                                                                                |
-| Résultat de la fonction | [ProcessResult](ProcessResult.md)                                       | Statistics and per-error breakdown.                                                                                            |
+| Nom de l'argument       | Type                                                                    | Description                                                                                                                                         |
+| ----------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| *selection*             | 4D.EntitySelection                                                      | Entités à traiter. Un pré-filtrage par l'appelant est autorisé ; le pipeline applique tout de même son filtre null/dirty.                           |
+| *definition*            | `Null`, [Definition](Definition.md), collection ou `{vectorName: ...}`  | Voir [règles de résolution](#definition-resolution).                                                                                                |
+| Résultat de la fonction | [ProcessResult](ProcessResult.md)                                       | Statistiques et détail des erreurs.                                                                                                                 |
 
 ```4d
 var $todo:=ds.Students.query("country = :1"; "FR")
 var $r:=$p.processEntitySelection($todo; $def)
 ```
 
-### Definition resolution (entity context)
+### Résolution de definition (contexte d'entité) {#definition-resolution}
 
-The polymorphic *definition* argument accepted by `processEntity` and `processEntitySelection`. Unlike [`process()`](#process-resolution), these have an entity/selection to infer the dataclass from, so a bare `{vectorName: "..."}` stub is enough:
+L'argument polymorphe *definition* accepté par `processEntity` et `processEntitySelection`. Contrairement à [`process()`](#process-resolution), ces fonctions disposent d'une entité/sélection dont elles peuvent déduire la dataclass ; un simple stub `{vectorName: "..."}` suffit donc :
 
-| Zone de saisie              | Comportement                                                                                    |
-| --------------------------- | ----------------------------------------------------------------------------------------------- |
-| `Null`                      | All definitions in settings whose `dataclassName` matches the entity/selection. |
-| [Definition](Definition.md) | Used as-is; the `dataclassName` must match the entity/selection.                |
-| `{vectorName: "..."}`       | Looked up in settings by `vectorName` against the entity/selection dataclass.   |
-| Collection                  | Each item resolved using the rules above; mismatches are silently dropped.      |
+| Entrée                      | Comportement                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `Null`                      | Toutes les définitions des paramètres dont le `dataclassName` correspond à l'entité/sélection.                           |
+| [Definition](Definition.md) | Utilisée telle quelle ; le `dataclassName` doit correspondre à l'entité/sélection.                                       |
+| `{vectorName: "..."}`       | Recherchée dans les paramètres par `vectorName` pour la dataclass de l'entité/sélection.                                 |
+| Collection                  | Chaque élément est résolu selon les règles ci-dessus ; les éléments non correspondants sont ignorés silencieusement.     |
 
-### Recompute rules
+### Règles de recalcul
 
-An entity is (re)computed when **any** of these are true:
+Une entité est (re)calculée lorsque **l'une** des conditions suivantes est remplie :
 
-- The target vector field is `Null`.
-- A sibling field named `{vectorName}_dirty` exists and is `True`.
-- The `force` option is `True`.
+- Le champ vectoriel cible est `Null`.
+- Un champ frère nommé `{vectorName}_dirty` existe et vaut `True`.
+- L'option `force` est `True`.
 
-The dirty field is optional per dataclass. If it doesn't exist, only the null-vector case triggers recomputation. Upon successful save, the pipeline clears the dirty flag (when present).
+Le champ dirty est optionnel pour chaque dataclass. S'il n'existe pas, seul le cas du vecteur null déclenche le recalcul. Après une sauvegarde réussie, le pipeline réinitialise le dirty flag (lorsqu'il est présent).
 
-For `processEntitySelection`, the filter is executed as a server-side ORDA query before any API call, so only the rows that actually need work are loaded into memory. For `processEntity`, the check is done in memory on the already-fetched entity.
+Pour `processEntitySelection`, le filtre est exécuté sous forme de requête ORDA côté serveur avant tout appel à l'API ; seules les lignes nécessitant réellement un traitement sont donc chargées en mémoire. Pour `processEntity`, la vérification est effectuée en mémoire sur l'entité déjà récupérée.
 
-### Pausing indexes
+### Suspension des index {#pausing-indexes}
 
-By default the indexes of the target table are maintained normally while vectors are saved. With the `pauseIndexes` option, a batch run calls [`PAUSE INDEXES`](https://developer.4d.com/docs/commands/pause-indexes) on the table before writing and [`RESUME INDEXES`](https://developer.4d.com/docs/commands/resume-indexes) once done (also on early exit or critical error).
+Par défaut, les index de la table cible sont maintenus normalement pendant la sauvegarde des vecteurs. Avec l'option `pauseIndexes`, un traitement par lot appelle [`PAUSE INDEXES`](https://developer.4d.com/docs/commands/pause-indexes) sur la table avant l'écriture, puis [`RESUME INDEXES`](https://developer.4d.com/docs/commands/resume-indexes) une fois terminé (également en cas de sortie anticipée ou d'erreur critique).
 
-Be aware of what these commands do:
+Il est important de comprendre ce que font ces commandes :
 
-- `PAUSE INDEXES` disables **all** the indexes of the table (except the primary key index), not only the vector ones: every index on every other field of the table is paused too. While paused, queries and sorts on that table, including those of other processes, run without any index.
-- `RESUME INDEXES` then **rebuilds all these indexes**, for the whole table, not only for the records that were recomputed. On a table with several indexes, this rebuild can cost more than the time saved during the writes.
-- With `waitForIndexes` set to `True`, the run blocks until the rebuild completes; otherwise the rebuild runs in the background.
-- These commands cannot run on a 4D remote client: there the option is ignored (a warning is logged once) and the recalculation runs with indexes maintained normally. Run it on the server, for example through the [Scheduler](Scheduler.md), to use it.
+- `PAUSE INDEXES` désactive **tous** les index de la table (sauf l'index de clé primaire), pas seulement les index vectoriels : tous les index des autres champs de la table sont également suspendus. Pendant la suspension, les requêtes et les tris sur cette table, y compris ceux des autres process, s'exécutent sans aucun index.
+- `RESUME INDEXES` **reconstruit ensuite tous ces index**, pour l'ensemble de la table, et pas seulement pour les enregistrements qui ont été recalculés. Sur une table comportant plusieurs index, cette reconstruction peut coûter plus cher que le temps gagné lors des écritures.
+- Avec `waitForIndexes` défini à `True`, l'exécution est bloquée jusqu'à la fin de la reconstruction ; sinon, la reconstruction s'effectue en arrière-plan.
+- Ces commandes ne peuvent pas être exécutées sur un client distant 4D : dans ce cas, l'option est ignorée (un avertissement est consigné une seule fois) et le recalcul s'exécute avec les index maintenus normalement. Exécutez-le sur le serveur, par exemple via le [Scheduler](Scheduler.md), pour l'utiliser.
 
-Enable it only for large recalculations, such as computing the vectors of a whole table for the first time.
+Ne l'activez que pour les recalculs volumineux, comme le calcul des vecteurs de toute une table pour la première fois.
 
 ## Voir également
 
@@ -185,4 +185,4 @@ Enable it only for large recalculations, such as computing the vectors of a whol
 - [Embedder](Embedder.md)
 - [ProcessResult](ProcessResult.md)
 - [Phrase](Phrase.md)
-- [Rate Limiting](../RateLimit.md)
+- [Limitation de débit](../RateLimit.md)

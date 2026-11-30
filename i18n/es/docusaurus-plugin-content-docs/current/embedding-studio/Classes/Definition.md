@@ -5,30 +5,30 @@ title: Definición
 
 # Definición
 
-The `Definition` class describes how a single vector field on a dataclass should be computed: which dataclass, which vector field, which model alias, and which text template ([Phrase](Phrase.md)) to render from each entity.
+La clase `Definition` describe cómo debe calcularse un único campo vectorial de una dataclass: qué dataclass, qué campo vectorial, qué alias de modelo y qué plantilla de texto ([Phrase](Phrase.md)) se debe generar a partir de cada entidad.
 
-A collection of these is what [Settings](Settings.md) persists.
+[Settings](Settings.md) persiste una colección de estas definiciones.
 
 ## Propiedades
 
-| Nombre de la propiedad | Tipo                | Descripción                                                                                                                 |
-| ---------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `dataclassName`        | Text                | Name of the target dataclass.                                                                               |
-| `vectorName`           | Text                | Name of the `4D.Vector` field on that dataclass.                                                            |
-| `modelAlias`           | Text                | Embedding model alias (e.g. `"text-embedding-3-small"`). |
-| `phrase`               | [Phrase](Phrase.md) | Compiled template used to build the text that will be embedded.                                             |
-| `autoInvalidate`       | Boolean             | Controls automatic invalidation on entity save. Default: `True`.            |
+| Nombre de la propiedad | Tipo                | Descripción                                                                                      |
+| ---------------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| `dataclassName`        | Text                | Nombre de la dataclass de destino.                                                               |
+| `vectorName`           | Text                | Nombre del campo `4D.Vector` de esa dataclass.                                                   |
+| `modelAlias`           | Text                | Alias del modelo de embedding (p. ej. `"text-embedding-3-small"`).                               |
+| `phrase`               | [Phrase](Phrase.md) | Plantilla compilada utilizada para construir el texto del que se generará el embedding.          |
+| `autoInvalidate`       | Boolean             | Controla la invalidación automática al guardar una entidad. Por defecto: `True`.                 |
 
 ## Class constructor
 
-Create a definition.
+Crea una definición.
 
-| Nombre del argumento | Tipo | Descripción                                                                                        |
-| -------------------- | ---- | -------------------------------------------------------------------------------------------------- |
-| *dataclassName*      | Text | Name of the target dataclass.                                                      |
-| *vectorName*         | Text | Name of the target vector field.                                                   |
-| *modelAlias*         | Text | Embedding model alias.                                                             |
-| *phraseTemplate*     | Text | Phrase template with `{field}` placeholders — compiled into a [Phrase](Phrase.md). |
+| Nombre del argumento | Tipo | Descripción                                                                                                  |
+| -------------------- | ---- | ------------------------------------------------------------------------------------------------------------ |
+| *dataclassName*      | Text | Nombre de la dataclass de destino.                                                                           |
+| *vectorName*         | Text | Nombre del campo vectorial de destino.                                                                       |
+| *modelAlias*         | Text | Alias del modelo de embedding.                                                                               |
+| *phraseTemplate*     | Text | Plantilla de frase con marcadores `{field}` — compilada en una [Phrase](Phrase.md).                          |
 
 ```4d
 var $def:=cs.EmbeddingStudio.Definition.new(\
@@ -42,9 +42,9 @@ var $def:=cs.EmbeddingStudio.Definition.new(\
 
 ### hasDefinition
 
-**hasDefinition** : Boolean *(read-only)*
+**hasDefinition** : Boolean *(solo lectura)*
 
-Returns `True` if at least a model or a phrase template has been set. A definition without either has no content to process.
+Devuelve `True` si se ha definido al menos un modelo o una plantilla de frase. Una definición sin ninguno de los dos no tiene contenido que procesar.
 
 ```4d
 If ($def.hasDefinition)
@@ -58,27 +58,27 @@ End if
 
 **validate**( *settings* : Settings ) : Object
 
-Validates the definition against the live datastore model and the known embedding models. All errors are collected before returning — the result always describes the full set of problems found.
+Valida la definición con respecto al modelo del datastore activo y los modelos de embedding conocidos. Todos los errores se recopilan antes de devolver el resultado: el resultado siempre describe el conjunto completo de problemas encontrados.
 
-| Argumento  | Tipo                            | Descripción                                                                                                  |
-| ---------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| *settings* | [Settings](Settings.md) \| Null | Used to pass phrase validation options. Pass `Null` to skip phrase options.  |
-| Resultado  | Object                          | `{success: Boolean, errors: Collection}` where each error is `{field: Text, message: Text}`. |
+| Argumento  | Tipo                            | Descripción                                                                                                          |
+| ---------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| *settings* | [Settings](Settings.md) \| Null | Se utiliza para pasar las opciones de validación de la frase. Pase `Null` para omitir las opciones de la frase.      |
+| Resultado  | Object                          | `{success: Boolean, errors: Collection}` donde cada error es `{field: Text, message: Text}`.                         |
 
-Checked in order:
+Se comprueba en este orden:
 
-| Check                                | `field` value     |
-| ------------------------------------ | ----------------- |
-| `dataclassName` is not empty         | `"dataclassName"` |
-| `vectorName` no está vacío           | `"vectorName"`    |
-| `modelAlias` is set and recognised   | `"modelAlias"`    |
-| Dataclass exists in `ds`             | `"dataclassName"` |
-| Vector field exists                  | `"vectorName"`    |
-| Field type is `4D.Vector`            | `"vectorName"`    |
-| Phrase template is not empty         | `"phrase"`        |
-| Phrase keys resolve in the dataclass | `"phrase"`        |
+| Comprobación                                       | Valor de `field`  |
+| -------------------------------------------------- | ----------------- |
+| `dataclassName` no está vacío                      | `"dataclassName"` |
+| `vectorName` no está vacío                         | `"vectorName"`    |
+| `modelAlias` está definido y es reconocido         | `"modelAlias"`    |
+| La dataclass existe en `ds`                        | `"dataclassName"` |
+| El campo vectorial existe                          | `"vectorName"`    |
+| El tipo del campo es `4D.Vector`                   | `"vectorName"`    |
+| La plantilla de frase no está vacía                | `"phrase"`        |
+| Las claves de la frase se resuelven en la dataclass | `"phrase"`       |
 
-The first two checks (identity) return immediately on failure; the remaining checks accumulate so all problems are reported in one pass.
+Las dos primeras comprobaciones (identidad) devuelven el resultado inmediatamente si fallan; las demás se acumulan para que todos los problemas se notifiquen en una sola pasada.
 
 ```4d
 var $result:=$def.validate(cs.EmbeddingStudio.Settings.new())
@@ -95,24 +95,24 @@ End if
 
 **invalidateVectors**() : Object
 
-Marks all already-computed entities for re-embedding, forcing a full rebuild on the next run. Only entities that already have a vector value are processed — entities with a `Null` vector are skipped.
+Marca todas las entidades ya calculadas para volver a generar su embedding, forzando una reconstrucción completa en la siguiente ejecución. Solo se procesan las entidades que ya tienen un valor vectorial; las entidades con un vector `Null` se omiten.
 
-Useful during development or after a model/phrase change to trigger a clean rebuild of all vectors.
+Resulta útil durante el desarrollo o tras un cambio de modelo o de frase para desencadenar una reconstrucción limpia de todos los vectores.
 
-The strategy depends on whether a companion `_dirty` field exists on the dataclass:
+La estrategia depende de si existe un campo `_dirty` complementario en la dataclass:
 
-| Companion `_dirty` field | Action taken                                                   |
-| ------------------------ | -------------------------------------------------------------- |
-| Present                  | Sets `<vectorName>_dirty` to `True` — vector is left untouched |
-| Ausente                  | Nullifies the vector field                                     |
+| Campo `_dirty` complementario | Acción realizada                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| Presente                      | Asigna `True` a `<vectorName>_dirty` — el vector no se modifica                  |
+| Ausente                       | Asigna `Null` al campo vectorial                                                 |
 
 | Argumento | Tipo   | Descripción                                                        |
 | --------- | ------ | ------------------------------------------------------------------ |
 | Resultado | Object | `{updated: Integer, skipped: Integer, errors: Collection of Text}` |
 
-- `updated` — number of entities successfully marked
-- `skipped` — number of entities that could not be saved
-- `errors` — one entry per save failure, formatted as `"DataclassName: statusText"`
+- `updated` — número de entidades marcadas correctamente
+- `skipped` — número de entidades que no pudieron guardarse
+- `errors` — una entrada por cada fallo de guardado, con el formato `"DataclassName: statusText"`
 
 ```4d
 var $result:=$def.invalidateVectors()
@@ -130,11 +130,11 @@ End if
 
 **toObject**() : Object
 
-Returns a plain object suitable for JSON persistence. The phrase is flattened to its template text.
+Devuelve un objeto simple adecuado para la persistencia en JSON. La frase se aplana a su texto de plantilla.
 
-| Argumento | Tipo   | Descripción                                                                                                                       |
-| --------- | ------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Resultado | Object | `{version, dataclassName, vectorName, modelAlias, phrase, autoInvalidate}` where `phrase` is the template string. |
+| Argumento | Tipo   | Descripción                                                                                                                |
+| --------- | ------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Resultado | Object | `{version, dataclassName, vectorName, modelAlias, phrase, autoInvalidate}` donde `phrase` es la cadena de la plantilla.    |
 
 ```4d
 $def.toObject()
@@ -143,20 +143,20 @@ $def.toObject()
 //     autoInvalidate: true }
 ```
 
-## Automatic invalidation
+## Invalidación automática
 
-`autoInvalidate` controls whether save-time automatic invalidation is enabled for this definition.
+`autoInvalidate` controla si la invalidación automática al guardar está activada para esta definición.
 
-- `True` (default): when relevant attributes change on an entity save, vectors are automatically invalidated.
-- `False`: save-time automatic invalidation is skipped for this definition.
+- `True` (por defecto): cuando cambian atributos relevantes al guardar una entidad, los vectores se invalidan automáticamente.
+- `False`: se omite la invalidación automática al guardar para esta definición.
 
-This setting does not affect manual invalidation via `invalidateVectors()`.
+Este parámetro no afecta a la invalidación manual mediante `invalidateVectors()`.
 
-## Dirty flag convention
+## Convención del dirty flag
 
-The pipeline in [Process](Process.md) will recompute an entity whenever the target vector is `Null`, or when a sibling field `<vectorName>_dirty` exists on the dataclass and is `True`.
+El pipeline de [Process](Process.md) volverá a calcular una entidad siempre que el vector de destino sea `Null`, o cuando exista en la dataclass un campo hermano `<vectorName>_dirty` cuyo valor sea `True`.
 
-Declaring the dirty flag is optional — when absent, only the null-vector case triggers recomputation. When present, it is cleared automatically on successful save.
+Declarar el dirty flag es opcional: cuando no existe, solo el caso de vector nulo desencadena el recálculo. Cuando existe, se borra automáticamente al guardar correctamente.
 
 ## Ver también
 

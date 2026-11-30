@@ -5,25 +5,25 @@ title: Embedder
 
 # Embedder
 
-The `Embedder` class is a thin wrapper around [4D AIKit](https://developer.4d.com/docs/aikit/Classes/openai) focused on embeddings. It exposes two functions — one for a single text, one for a batch — and handles retries with exponential backoff (respecting the `Retry-After` header when present).
+La clase `Embedder` es un contenedor ligero alrededor de [4D AIKit](https://developer.4d.com/docs/aikit/Classes/openai) centrado en los embeddings. Expone dos funciones (una para un solo texto y otra para un lote) y gestiona los reintentos con retroceso exponencial (respetando el encabezado `Retry-After` cuando está presente).
 
-It is stateless beyond configuration and safe to share between processes.
+No tiene estado más allá de su configuración y se puede compartir de forma segura entre procesos.
 
 ## Propiedades
 
-| Nombre de la propiedad | Tipo                                            | Descripción                                                                                                  |
-| ---------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `client`               | cs.AIKit.OpenAI | The underlying AIKit client used for HTTP requests.                                          |
-| `maxRetries`           | Integer                                         | Maximum number of retries on transient errors. Default: `3`. |
-| `backoffMs`            | Integer                                         | Base delay (ms) between retries. Doubled each attempt.    |
+| Nombre de la propiedad | Tipo            | Descripción                                                                                |
+| ---------------------- | --------------- | ------------------------------------------------------------------------------------------ |
+| `client`               | cs.AIKit.OpenAI | El cliente AIKit subyacente utilizado para las peticiones HTTP.                            |
+| `maxRetries`           | Integer         | Número máximo de reintentos en caso de errores transitorios. Por defecto: `3`.             |
+| `backoffMs`            | Integer         | Retraso base (ms) entre reintentos. Se duplica en cada intento.                            |
 
 ## Class constructor
 
-Create a embedder. All options are optional.
+Crea un embedder. Todas las opciones son opcionales.
 
-| Nombre del argumento | Tipo   | Descripción                                                                   |
-| -------------------- | ------ | ----------------------------------------------------------------------------- |
-| *opciones*           | Object | `{client, maxRetries, backoffMs}` — any field may be omitted. |
+| Nombre del argumento | Tipo   | Descripción                                                                      |
+| -------------------- | ------ | -------------------------------------------------------------------------------- |
+| *options*            | Object | `{client, maxRetries, backoffMs}` — se puede omitir cualquier campo.             |
 
 ```4d
 // Default — uses cs.AIKit.OpenAI.new() internally
@@ -34,7 +34,7 @@ var $client:=cs.AIKit.OpenAI.new({apiKey: "…"; baseURL: "https://server.ai"})
 var $proc:=cs.EmbeddingStudio.Embedder.new({client: $client; maxRetries: 5; backoffMs: 1000})
 ```
 
-> If the 4D AIKit component is not loaded (or is too old to provide `OpenAIProviders`), the constructor still succeeds with a `Null` client, and the first `embed()` / `embedBatch()` call throws an error whose `message` explains what is missing and whose `isAIKitMissing` property is `True`.
+> Si el componente 4D AIKit no está cargado (o es demasiado antiguo para proporcionar `OpenAIProviders`), el constructor se ejecuta correctamente con un cliente `Null`, y la primera llamada a `embed()` / `embedBatch()` genera un error cuyo `message` explica lo que falta y cuya propiedad `isAIKitMissing` es `True`.
 
 ## Funciones
 
@@ -42,15 +42,15 @@ var $proc:=cs.EmbeddingStudio.Embedder.new({client: $client; maxRetries: 5; back
 
 **embed**(*text* : Text ; *model* : Text) : [cs.EmbeddingStudio.EmbedderResult](EmbedderResult.md)
 
-Embed a single text. Returns a typed result with the embedding vector, token usage, and rate-limit state.
+Genera el embedding de un solo texto. Devuelve un resultado tipado con el vector de embedding, el uso de tokens y el estado de la limitación de velocidad.
 
-| Argumento | Tipo                                                                                   | Descripción                                                                                                                                       |
-| --------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| *text*    | Text                                                                                   | The text to vectorize.                                                                                                            |
-| *model*   | Text                                                                                   | The embedding model to use (e.g. `"text-embedding-3-small"`).                  |
-| Resultado | [cs.EmbeddingStudio.EmbedderResult](EmbedderResult.md) | Typed wrapper — `.vector` holds the embedding, `.promptTokens` / `.totalTokens` hold usage, rate-limit fields are flat camelCase. |
+| Parámetro           | Tipo                                                   | Descripción                                                                                                                                                      |
+| ------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| *text*              | Text                                                   | El texto a vectorizar.                                                                                                                                           |
+| *model*             | Text                                                   | El modelo de embedding a utilizar (p. ej. `"text-embedding-3-small"`).                                                                                           |
+| Resultado de la función | [cs.EmbeddingStudio.EmbedderResult](EmbedderResult.md) | Contenedor tipado — `.vector` contiene el embedding, `.promptTokens` / `.totalTokens` contienen el uso, y los campos de limitación de velocidad son camelCase planos. |
 
-Throws if retries are exhausted or the API returns a non-retryable error.
+Genera un error si se agotan los reintentos o si la API devuelve un error no reintentable.
 
 ```4d
 var $result:=$proc.embed("it rains cats and dogs"; "text-embedding-3-small")
@@ -64,13 +64,13 @@ var $result:=$proc.embed("it rains cats and dogs"; "text-embedding-3-small")
 
 **embedBatch**(*texts* : Collection ; *model* : Text) : [cs.EmbedderResult](EmbedderResult.md)
 
-Embed a collection of texts in a single API call. Returns a typed result with vectors in the same order as inputs, token usage, and rate-limit state.
+Genera el embedding de una colección de textos en una sola llamada a la API. Devuelve un resultado tipado con los vectores en el mismo orden que las entradas, el uso de tokens y el estado de la limitación de velocidad.
 
-| Argumento | Tipo                                                   | Descripción                                                                                                                 |
-| --------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| *texts*   | Collection                                             | Collection of Text to vectorize. Empty or `Null` returns an empty result.                   |
-| *model*   | Text                                                   | The embedding model to use.                                                                                 |
-| Resultado | [cs.EmbedderResult](EmbedderResult.md) | Typed wrapper — `.vectors` holds the embeddings collection, token and rate-limit fields are flat camelCase. |
+| Parámetro           | Tipo                                   | Descripción                                                                                                                                                     |
+| ------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| *texts*             | Collection                             | Colección de Text a vectorizar. Si está vacía o es `Null`, devuelve un resultado vacío.                                                                         |
+| *model*             | Text                                   | El modelo de embedding a utilizar.                                                                                                                              |
+| Resultado de la función | [cs.EmbedderResult](EmbedderResult.md) | Contenedor tipado — `.vectors` contiene la colección de embeddings, y los campos de tokens y de limitación de velocidad son camelCase planos.                   |
 
 ```4d
 var $result:=$proc.embedBatch(["hello"; "world"]; "text-embedding-3-small")
@@ -80,14 +80,14 @@ var $result:=$proc.embedBatch(["hello"; "world"]; "text-embedding-3-small")
 // $result.remainingTokens → Integer (after this call)
 ```
 
-## Retry policy
+## Política de reintentos {#retry-policy}
 
-Transient errors (HTTP 408, 409, 429, 5xx) are retried up to `maxRetries` times.
+Los errores transitorios (HTTP 408, 409, 429, 5xx) se reintentan hasta `maxRetries` veces.
 
-- If the response carries a `Retry-After` or `retry-after-ms` header, the embedder waits that long.
-- Otherwise, it waits `backoffMs * 2^attempt`.
+- Si la respuesta incluye un encabezado `Retry-After` o `retry-after-ms`, el embedder espera ese tiempo.
+- En caso contrario, espera `backoffMs * 2^attempt`.
 
-Non-retryable errors are thrown immediately — see [OpenAIError](https://developer.4d.com/docs/aikit/Classes/openaierror) for the thrown shape.
+Los errores no reintentables se generan inmediatamente — consulte [OpenAIError](https://developer.4d.com/docs/aikit/Classes/openaierror) para conocer la estructura del error generado.
 
 ## Ver también
 

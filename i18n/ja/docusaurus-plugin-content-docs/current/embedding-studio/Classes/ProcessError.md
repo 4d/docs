@@ -5,43 +5,43 @@ title: ProcessError
 
 # ProcessError
 
-A `ProcessError` is one structured, typed entry in the `errors` collection of a [ProcessResult](ProcessResult.md). Its typed fields let callers react to a specific failure mode programmatically — retry transient failures, abort on a fatal model outage, count save failures — without parsing message strings.
+`ProcessError` は、[ProcessResult](ProcessResult.md) の `errors` コレクションに格納される、構造化・型付けされた1件のエントリーです。型付けされたプロパティにより、メッセージ文字列を解析することなく、特定の失敗パターンに応じた処理をプログラムで行うことができます (一時的な失敗のリトライ、致命的なモデル障害時の中断、保存失敗の件数カウントなど)。
 
-You read these instances from [ProcessResult](ProcessResult.md)`.errors`, directly or through its query helpers (`errorsByCode`, `errorsByScope`, `retryableErrors`).
+これらのインスタンスは、[ProcessResult](ProcessResult.md)`.errors` から直接、またはクエリ用のヘルパー関数 (`errorsByCode`、`errorsByScope`、`retryableErrors`) を通して取得します。
 
 ## プロパティ
 
-| プロパティ名      | 型       | 説明                                                                                                                                                           |
-| ----------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `スコープ`      | Text    | Where the error originated: `"pipeline"`, `"definition"`, `"chunk"`, or `"entity"`.                                          |
-| `severity`  | Text    | `"warning"`, `"error"`, or `"fatal"`. Determined by `code` (see [ProcessErrorCode](ProcessErrorCode.md)). |
-| `code`      | Integer | Machine-readable error code — compare against the constants on [ProcessErrorCode](ProcessErrorCode.md).                                      |
-| `ref`       | Variant | Scope-dependent reference: `"Dataclass.vector"`, an entity primary key, a model alias, or `Null`.                            |
-| `message`   | Text    | Human-readable, localized message.                                                                                                           |
-| `retryable` | Boolean | `True` when re-running the operation could plausibly succeed. Determined by `code`.                                          |
+| プロパティ名      | 型       | 説明                                                                                         |
+| ----------- | ------- | ------------------------------------------------------------------------------------------ |
+| `scope`     | Text    | エラーの発生元: `"pipeline"`、`"definition"`、`"chunk"`、または `"entity"`。                              |
+| `severity`  | Text    | `"warning"`、`"error"`、または `"fatal"`。`code` によって決まります ([ProcessErrorCode](ProcessErrorCode.md) 参照)。 |
+| `code`      | Integer | 機械可読なエラーコード。[ProcessErrorCode](ProcessErrorCode.md) の定数と比較してください。                         |
+| `ref`       | Variant | スコープに応じた参照: `"Dataclass.vector"`、エンティティのプライマリーキー、モデルのエイリアス、または `Null`。                      |
+| `message`   | Text    | 人間が読める形式のローカライズされたメッセージ。                                                                   |
+| `retryable` | Boolean | 操作を再実行すれば成功する可能性がある場合に `True`。`code` によって決まります。                                            |
 
-### scope values
+### scope の値
 
-| スコープ           | 意味                                                                                                                         |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `"pipeline"`   | Top-level failure affecting the whole run (null selection, a model became unavailable). |
-| `"definition"` | A [Definition](Definition.md) failed validation or was skipped.                                            |
-| `"chunk"`      | A whole batch (chunk) of entities failed in a single API call.                          |
-| `"entity"`     | A single entity failed to embed or save.                                                                   |
+| スコープ           | 意味                                                          |
+| -------------- | ----------------------------------------------------------- |
+| `"pipeline"`   | 実行全体に影響する最上位レベルの失敗 (selection が null、モデルが利用不可になった場合など)。 |
+| `"definition"` | [Definition](Definition.md) の検証に失敗した、またはスキップされた。            |
+| `"chunk"`      | 1回の API 呼び出しで、エンティティのバッチ全体 (チャンク) が失敗した。                    |
+| `"entity"`     | 1つのエンティティのエンベディングまたは保存に失敗した。                                |
 
-### severity values
+### severity の値
 
-| Severity  | 意味                                                                                                                                                                           |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"警告"`    | Non-blocking — does **not** make [ProcessResult](ProcessResult.md)`.success` false.                                                                          |
-| `"error"` | A recoverable failure scoped to one entity, chunk, or definition. Makes `success` false.                                                     |
-| `"fatal"` | Blocks the rest of the run (e.g. the model is unavailable). Also surfaces via `hasFatal`. |
+| Severity    | 意味                                                                                          |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| `"warning"` | 処理を妨げない警告。[ProcessResult](ProcessResult.md)`.success` を false に**しません**。                   |
+| `"error"`   | 1つのエンティティ、チャンク、または Definition に限定された、回復可能な失敗。`success` が false になります。                      |
+| `"fatal"`   | 以降の実行を妨げる失敗 (例: モデルが利用不可)。`hasFatal` にも反映されます。                                              |
 
 ## 計算プロパティ
 
-| プロパティ     | 型       | 説明                                                |
-| --------- | ------- | ------------------------------------------------- |
-| `isFatal` | Boolean | `True` when `severity = "fatal"`. |
+| プロパティ     | 型       | 説明                             |
+| --------- | ------- | ------------------------------ |
+| `isFatal` | Boolean | `severity = "fatal"` の場合に `True`。 |
 
 ## 関数
 
@@ -49,15 +49,15 @@ You read these instances from [ProcessResult](ProcessResult.md)`.errors`, direct
 
 **toObject**() : Object
 
-Returns a plain object (`{scope, severity, code, ref, message, retryable}`) suitable for logging or JSON serialization.
+ログ出力や JSON シリアライズに適した、単純なオブジェクト (`{scope, severity, code, ref, message, retryable}`) を返します。
 
-| 引数  | 型      | 説明                                                     |
-| --- | ------ | ------------------------------------------------------ |
-| 戻り値 | Object | A JSON-friendly snapshot of the error. |
+| 引数  | 型      | 説明                          |
+| --- | ------ | --------------------------- |
+| 戻り値 | Object | JSON に適した、エラーのスナップショット。 |
 
 ## 例題
 
-React to failures by type rather than by message text:
+メッセージのテキストではなく、種類に応じて失敗に対処します:
 
 ```4d
 var $r:=$p.process()
@@ -82,6 +82,6 @@ End if
 
 ## 参照
 
-- [ProcessErrorCode](ProcessErrorCode.md) — the catalogue of `code` values and their severity/retryability.
-- [ProcessResult](ProcessResult.md) — owns the `errors` collection and the query helpers (`errorsByCode`, `errorsByScope`, `retryableErrors`).
-- [Process](Process.md) — produces these errors.
+- [ProcessErrorCode](ProcessErrorCode.md) — `code` の値の一覧と、その重大度・リトライ可否。
+- [ProcessResult](ProcessResult.md) — `errors` コレクションと、クエリ用のヘルパー関数 (`errorsByCode`、`errorsByScope`、`retryableErrors`) を持ちます。
+- [Process](Process.md) — これらのエラーを生成します。
