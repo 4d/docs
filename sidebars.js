@@ -375,7 +375,7 @@ module.exports =
             link: {
               type: "generated-index",
             title: "Records & Selections",
-            description: "Legacy data access based upon records, selections, and sets.",
+            description: "Data access based upon records, selections, and sets. Legacy but still supported",
             slug: "/category/records-selections",
             keywords: [
               "records",
