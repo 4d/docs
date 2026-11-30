@@ -1,65 +1,65 @@
 ---
 id: ratelimit
-title: Rate Limiting
+title: レート制限
 ---
 
-# Rate Limiting
+# レート制限
 
-The embedding pipeline includes built-in rate-limit awareness. When the API provider returns rate-limit headers (as OpenAI does), the system automatically throttles requests and adapts batch sizes to stay within budget. Providers that don't return rate-limit headers (e.g. Ollama) are unaffected — the pipeline runs at full speed.
+エンベディングパイプラインには、レート制限を認識する機能が組み込まれています。APIプロバイダー (OpenAI など) がレート制限ヘッダーを返す場合、システムは自動的にリクエストを調整し、バッチサイズを調整して、割り当て範囲内に収まるようにします。レート制限ヘッダーを返さないプロバイダー (例: Ollama) には影響がなく、パイプラインはフルスピードで実行されます。
 
 ## 動作
 
-Each call to [`Embedder.embed()`](Classes/Embedder.md) or [`Embedder.embedBatch()`](Classes/Embedder.md) returns an [`EmbedderResult`](Classes/EmbedderResult.md) that carries rate-limit state alongside the embedding vectors. The pipeline uses this data in a three-step loop:
+[`Embedder.embed()`](Classes/Embedder.md) または [`Embedder.embedBatch()`](Classes/Embedder.md) を呼び出すたびに、エンベディングベクトルとともにレート制限の状態を保持した [`EmbedderResult`](Classes/EmbedderResult.md) が返されます。パイプラインはこのデータを使用して、以下の3ステップのループを実行します:
 
-1. **Pre-flight throttle** — before sending a batch, the pipeline checks whether the remaining token budget is sufficient. If not, it waits for the reset window to elapse before proceeding.
-2. **Adaptive batch sizing** — the pipeline computes the largest batch that fits within 80% of the remaining token budget. This avoids hitting the ceiling while still making efficient use of the quota.
-3. **State update** — after each API response, the pipeline records the new remaining budget, computes an average tokens-per-entity estimate, and feeds both into the next iteration.
+1. **事前スロットリング** — バッチを送信する前に、パイプラインは残りのトークン予算が十分かどうかを確認します。不足している場合は、リセットウィンドウが経過するまで待機してから処理を進めます。
+2. **適応型バッチサイズ調整** — パイプラインは、残りのトークン予算の 80% に収まる最大のバッチサイズを計算します。これにより、上限に達するのを避けつつ、割り当てを効率的に使用できます。
+3. **状態の更新** — 各APIレスポンスの後、パイプラインは新たな残り予算を記録し、エンティティあたりの平均トークン数の推定値を計算して、その両方を次の反復に反映します。
 
-## Rate-limit fields on EmbedderResult
+## EmbedderResult のレート制限フィールド
 
-These fields are populated from the API response headers. When a provider doesn't return them, they keep their defaults and the pipeline skips throttling.
+これらのフィールドは、APIレスポンスヘッダーから設定されます。プロバイダーがヘッダーを返さない場合、フィールドはデフォルト値のままとなり、パイプラインはスロットリングをスキップします。
 
-| フィールド               | デフォルト | 意味                                                                                                                                 |
-| ------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `remainingTokens`   | `-1`  | Tokens left in the current window. `-1` = unknown.                                                 |
-| `remainingRequests` | `-1`  | Requests left in the current window.                                                                               |
-| `limitTokens`       | `0`   | TPM (tokens per minute) ceiling.                                                                |
-| `limitRequests`     | `0`   | RPM (requests per minute) ceiling.                                                              |
-| `resetTokens`       | `""`  | Time until the token bucket refills (e.g. `"6m0s"`, `"200ms"`). |
-| `resetRequests`     | `""`  | Time until the request bucket refills.                                                                             |
+| フィールド               | デフォルト | 意味                                                    |
+| ------------------- | ----- | ----------------------------------------------------- |
+| `remainingTokens`   | `-1`  | 現在のウィンドウで残っているトークン数。`-1` = 不明。                        |
+| `remainingRequests` | `-1`  | 現在のウィンドウで残っているリクエスト数。                                 |
+| `limitTokens`       | `0`   | TPM (1分あたりのトークン数) の上限。                                |
+| `limitRequests`     | `0`   | RPM (1分あたりのリクエスト数) の上限。                               |
+| `resetTokens`       | `""`  | トークンバケットが補充されるまでの時間 (例: `"6m0s"`、`"200ms"`)。          |
+| `resetRequests`     | `""`  | リクエストバケットが補充されるまでの時間。                                 |
 
-## Batch size adaptation
+## バッチサイズの調整
 
-The pipeline starts with the configured `batchSize` (from [Settings](Classes/Settings.md), default 50). After the first API response provides rate-limit data, the batch size may shrink:
+パイプラインは、([Settings](Classes/Settings.md) で設定された) `batchSize` (デフォルトは 50) で開始します。最初のAPIレスポンスでレート制限のデータが得られた後、バッチサイズは縮小される場合があります:
 
 ```
 nextBatchSize = min( floor(remainingTokens × 0.8 / tokensPerEntity), configBatchSize )
 ```
 
-- `tokensPerEntity` is estimated from the last chunk (`totalTokens / chunkSize`).
-- The result is clamped to a floor of 1 and a ceiling of `configBatchSize`.
-- When `remainingTokens` is unknown (`-1`), the configured batch size is used as-is.
+- `tokensPerEntity` は、直近のチャンクから推定されます (`totalTokens / chunkSize`)。
+- 結果は、下限を 1、上限を `configBatchSize` として制限されます。
+- `remainingTokens` が不明 (`-1`) の場合は、設定されたバッチサイズがそのまま使用されます。
 
-## Pre-flight wait
+## 事前待機
 
-Before each batch, the pipeline checks:
+各バッチの前に、パイプラインは以下を確認します:
 
-- **Token budget**: if `remainingTokens < estimatedTokens × 1.1`, it waits for the token reset window.
-- **Request budget**: if `remainingRequests = 0`, it waits for the request reset window.
+- **トークン予算**: `remainingTokens < estimatedTokens × 1.1` の場合、トークンのリセットウィンドウまで待機します。
+- **リクエスト予算**: `remainingRequests = 0` の場合、リクエストのリセットウィンドウまで待機します。
 
-The reset durations are parsed from the API's string format (`"6m0s"` → 360 seconds, `"200ms"` → 1 second).
+リセット時間は、APIの文字列形式から解析されます (`"6m0s"` → 360秒、`"200ms"` → 1秒)。
 
-## Providers without rate limits
+## レート制限のないプロバイダー
 
-Some providers (Ollama, local models) don't return rate-limit headers. この場合において:
+一部のプロバイダー (Ollama、ローカルモデル) は、レート制限ヘッダーを返しません。この場合:
 
-- `remainingTokens` stays at `-1` (unknown)
-- No throttling occurs — batches run at `configBatchSize` without waits
-- The pipeline works identically to how it did before rate-limit support was added
+- `remainingTokens` は `-1` (不明) のままです。
+- スロットリングは発生せず、バッチは待機なしで `configBatchSize` で実行されます。
+- パイプラインは、レート制限のサポートが追加される前と同じように動作します。
 
 ## 参照
 
-- [EmbedderResult](Classes/EmbedderResult.md) — carries rate-limit fields
-- [Embedder](Classes/Embedder.md) — wraps the API calls
-- [Process](Classes/Process.md) — orchestrates the batch loop
-- [Settings](Classes/Settings.md) — `batchSize` configuration
+- [EmbedderResult](Classes/EmbedderResult.md) — レート制限フィールドを保持します
+- [Embedder](Classes/Embedder.md) — API呼び出しをラップします
+- [Process](Classes/Process.md) — バッチループを統括します
+- [Settings](Classes/Settings.md) — `batchSize` の設定

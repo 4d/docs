@@ -5,40 +5,40 @@ title: Phrase
 
 # Phrase
 
-The `Phrase` class is a lightweight template engine: a template with `{variable}` placeholders is compiled once, then rendered efficiently against different data objects.
+`Phrase` クラスは軽量なテンプレートエンジンです。`{variable}` プレースホルダーを含むテンプレートを一度だけコンパイルし、さまざまなデータオブジェクトに対して効率的にレンダリングします。
 
-## プロパティ
+## プロパティ {#properties}
 
-| プロパティ名     | 型          | 説明                                                                                                                     |
-| ---------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `template` | Text       | Computed — returns the original template string.                                                       |
-| `keys`     | Collection | Computed — returns the variable names found in the template, dot-notation keys joined back to strings. |
+| プロパティ名     | 型          | 説明                                                         |
+| ---------- | ---------- | ---------------------------------------------------------- |
+| `template` | Text       | 計算プロパティ — 元のテンプレート文字列を返します。                                |
+| `keys`     | Collection | 計算プロパティ — テンプレート内で見つかった変数名を返します。ドット記法のキーは文字列に結合し直されます。     |
 
 ## Class constructor
 
-Compile a template. Compilation walks the template once and extracts static parts and variable paths.
+テンプレートをコンパイルします。コンパイルではテンプレートを一度走査し、静的な部分と変数のパスを抽出します。
 
-| 引数名        | 型    | 説明                                                         |
-| ---------- | ---- | ---------------------------------------------------------- |
-| *template* | Text | Template string with `{variable}` markers. |
+| 引数名        | 型    | 説明                                  |
+| ---------- | ---- | ----------------------------------- |
+| *template* | Text | `{variable}` マーカーを含むテンプレート文字列。 |
 
 ```4d
 var $tpl:=cs.EmbeddingStudio.Phrase.new("Hello {firstName}, you study at {schoolName}.")
 $tpl.keys // → ["firstName"; "schoolName"]
 ```
 
-## 関数
+## 関数 {#functions}
 
 ### render()
 
 **render**(*data* : Object) : Text
 
-Render the compiled template by replacing variables with values from *data*. Missing keys produce an empty string.
+コンパイル済みのテンプレートをレンダリングします。変数は *data* の値に置き換えられます。存在しないキーは空の文字列になります。
 
-| 引数     | 型      | 説明                                                                                                     |
-| ------ | ------ | ------------------------------------------------------------------------------------------------------ |
-| *data* | Object | A plain object or a 4D.Entity whose fields supply the variable values. |
-| 戻り値    | Text   | The rendered text.                                                                     |
+| 引数     | 型      | 説明                                                  |
+| ------ | ------ | --------------------------------------------------- |
+| *data* | Object | 変数の値を提供するフィールドを持つ、通常のオブジェクトまたは 4D.Entity。 |
+| 戻り値    | Text   | レンダリングされたテキスト。                                      |
 
 ```4d
 var $text:=$tpl.render({firstName: "Alice"; school: {name: "MIT"}})
@@ -52,21 +52,21 @@ $text:=$tpl.render(ds.Students.first())
 
 **validate**(*dataclass* : 4D.DataClass ; *options* : Object) : Object
 
-Validate that all keys in the phrase can be resolved against the given dataclass. Walks dot-notation paths through N:1 / 1:1 relations.
+フレーズ内のすべてのキーが、指定されたデータクラスに対して解決できるかどうかを検証します。N:1 / 1:1 リレーションを通じたドット記法のパスをたどります。
 
-| 引数        | 型                            | 説明                                                                                                                                    |
-| --------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| *データクラス*  | 4D.DataClass | The dataclass to validate against.                                                                                    |
-| *options* | Object                       | Optional validation flags (see below). All default to `False` — storage kind only. |
-| 戻り値       | Object                       | `{success: Boolean, errors: Collection of {key, message}}`.                                                           |
+| 引数          | 型                            | 説明                                                                        |
+| ----------- | ---------------------------- | ------------------------------------------------------------------------- |
+| *dataclass* | 4D.DataClass | 検証対象のデータクラス。                                                              |
+| *options*   | Object                       | 任意の検証フラグ (下記参照)。すべてデフォルトは `False` — ストレージ属性のみが対象です。 |
+| 戻り値         | Object                       | `{success: Boolean, errors: Collection of {key, message}}`。              |
 
-#### オプション
+#### オプション {#options}
 
-| フィールド             | 型       | デフォルト   | 説明                                                                                                    |
-| ----------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| `allowRelations`  | Boolean | `false` | Allow dot-notation paths through N:1 / 1:1 relations. |
-| `allowCalculated` | Boolean | `false` | Allow calculated attributes.                                                          |
-| `allowAlias`      | Boolean | `false` | Allow alias attributes.                                                               |
+| フィールド             | 型       | デフォルト   | 説明                                     |
+| ----------------- | ------- | ------- | -------------------------------------- |
+| `allowRelations`  | Boolean | `False` | N:1 / 1:1 リレーションを通じたドット記法のパスを許可します。 |
+| `allowCalculated` | Boolean | `False` | 計算属性を許可します。                            |
+| `allowAlias`      | Boolean | `False` | エイリアス属性を許可します。                         |
 
 ```4d
 var $tpl:=cs.EmbeddingStudio.Phrase.new("{firstName} at {school.name}")
@@ -81,27 +81,27 @@ $v:=$tpl.validate(ds.Students; {allowRelations: True})
 // $v.success → True
 ```
 
-#### Rejected shapes
+#### 拒否される形式 {#rejected-shapes}
 
-Regardless of options:
+オプションに関わらず、次のものは拒否されます:
 
-- Attributes that do not exist on the dataclass.
-- Attributes whose class ID is `4D.Vector`.
-- 1:N relations (`relatedEntities`) as the final key.
-- Intermediate segments that are not relations (when dot-notation is used).
+- データクラスに存在しない属性。
+- クラス ID が `4D.Vector` である属性。
+- 最後のキーとなる 1:N リレーション (`relatedEntities`)。
+- リレーションではない中間セグメント (ドット記法を使用している場合)。
 
-### 属性()
+### attributes()
 
 **attributes**(*dataclass* : 4D.DataClass) : Collection
 
-Resolves each phrase key against *dataclass* and returns an ordered Collection of ORDA attribute descriptor objects, one per key in the same order as `.keys`. For dot-notation paths, traverses N:1 relations to reach the final attribute. Pushes `Null` for any key whose path cannot be resolved (unknown attribute or non-relation intermediate segment).
+各フレーズキーを *dataclass* に対して解決し、ORDA 属性記述オブジェクトの順序付きコレクションを返します。キーごとに 1 つの要素が、`.keys` と同じ順序で格納されます。ドット記法のパスの場合は、N:1 リレーションをたどって最終的な属性に到達します。パスを解決できないキー (不明な属性、またはリレーションではない中間セグメント) については `Null` が追加されます。
 
-| 引数       | 型                            | 説明                                                                                           |
-| -------- | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| *データクラス* | 4D.DataClass | The dataclass to resolve attributes against.                                 |
-| 戻り値      | Collection                   | Ordered collection of ORDA attribute objects (or `Null`). |
+| 引数          | 型                            | 説明                                              |
+| ----------- | ---------------------------- | ----------------------------------------------- |
+| *dataclass* | 4D.DataClass | 属性の解決対象となるデータクラス。                               |
+| 戻り値         | Collection                   | ORDA 属性オブジェクト (または `Null`) の順序付きコレクション。 |
 
-Each resolved entry is an ORDA attribute descriptor with `.name`, `.kind`, and more — see [DataClass.attributeName](https://developer.4d.com/docs/API/DataClassClass#attributename).
+解決された各要素は、`.name`、`.kind` などを持つ ORDA 属性記述オブジェクトです — [DataClass.attributeName](https://developer.4d.com/docs/API/DataClassClass#attributename) を参照してください。
 
 ```4d
 var $tpl:=cs.EmbeddingStudio.Phrase.new("{firstName} graduated from {school.name}")
@@ -111,7 +111,7 @@ var $attrs:=$tpl.attributes(ds.Students)
 // $attrs[1] is Null if school.name could not be resolved
 ```
 
-## 参照
+## 参照 {#see-also}
 
-- [Definition](Definition.md) — holds a `Phrase`.
-- [StudioEmbedder.render()](StudioEmbedder.md#render) — renders a phrase for an entity, non-persisting.
+- [Definition](Definition.md) — `Phrase` を保持します。
+- [StudioEmbedder.render()](StudioEmbedder.md#render) — エンティティに対してフレーズをレンダリングします (永続化はしません)。

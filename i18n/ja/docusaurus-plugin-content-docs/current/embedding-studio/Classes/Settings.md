@@ -5,42 +5,42 @@ title: 設定
 
 # 設定
 
-The `Settings` class is the persisted configuration for the embedding pipeline. It loads and saves a JSON file (default: `Settings/embeddings.json`, overridable with the `EMBEDDINGS_SETTINGS_PATH` environment variable) containing a list of [Definition](Definition.md) entries, a batch size, and phrase-validation options.
+`Settings` クラスは、エンベディングパイプラインの永続化された設定を管理します。 このクラスは JSON ファイル (デフォルト: `Settings/embeddings.json`。`EMBEDDINGS_SETTINGS_PATH` 環境変数で上書き可能) を読み込み・保存します。このファイルには、[Definition](Definition.md) エントリーのリスト、バッチサイズ、およびフレーズ検証オプションが含まれます。
 
 ## プロパティ
 
-| プロパティ名        | 型                                                        | 説明                                                                                                                                                                     |
-| ------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `definitions` | Collection of [Definition](Definition.md)                | The configured definitions.                                                                                                                            |
-| `batchSize`   | Integer                                                  | Chunk size used by [Process.processEntitySelection](Process.md#processentityselection). Default: `50`. |
-| `phrase`      | Object                                                   | Phrase-validation options (see below).                                                                                              |
-| `embedder`    | Object                                                   | Optional embedder configuration (see below).                                                                                        |
-| `file`        | 4D.File *(read-only)* | The backing file the settings are loaded from and saved to.                                                                                            |
+| プロパティ名        | 型                                         | 説明                                                                                       |
+| ------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `definitions` | Collection of [Definition](Definition.md) | 設定された Definition。                                                                        |
+| `batchSize`   | Integer                                   | [Process.processEntitySelection](Process.md#processentityselection) で使用されるチャンクサイズ。 デフォルト: `50` |
+| `phrase`      | Object                                    | フレーズ検証オプション (後述)。                                                                        |
+| `embedder`    | Object                                    | 任意の embedder 設定 (後述)。                                                                    |
+| `file`        | 4D.File *(読み取り専用)*                       | 設定の読み込み元および保存先となるファイル。                                                                   |
 
-### phrase options
+### phraseオプション {#phrase-options}
 
-Passed verbatim to [Phrase.validate()](Phrase.md#validate) whenever the pipeline validates a definition.
+パイプラインが Definition を検証する際は常に、これらのオプションがそのまま [Phrase.validate()](Phrase.md#validate) に渡されます。
 
-| フィールド             | 型       | デフォルト   | 説明                                                                                              |
-| ----------------- | ------- | ------- | ----------------------------------------------------------------------------------------------- |
-| `allowRelations`  | Boolean | `false` | Allow dot-notation through N:1 / 1:1 relations. |
-| `allowCalculated` | Boolean | `false` | Allow calculated attributes in phrases.                                         |
-| `allowAlias`      | Boolean | `false` | Allow alias attributes in phrases.                                              |
-| `allowObject`     | Boolean | `false` | Allow object attributes in phrases.                                             |
+| フィールド             | 型       | デフォルト   | 説明                                    |
+| ----------------- | ------- | ------- | ------------------------------------- |
+| `allowRelations`  | Boolean | `false` | N:1 / 1:1 リレーションを介したドット記法を許可します。     |
+| `allowCalculated` | Boolean | `false` | フレーズ内で計算属性を許可します。                     |
+| `allowAlias`      | Boolean | `false` | フレーズ内でエイリアス属性を許可します。                  |
+| `allowObject`     | Boolean | `false` | フレーズ内でオブジェクト属性を許可します。                 |
 
-> **Invalidation caveat.** Dirty-flag tracking only covers direct scalar fields on the entity. Fields that are only reachable through one of these options — a related entity's attribute, a calculated value, an alias, or a sub-property of an object — will **not** automatically mark the entity as dirty when they change. If such fields are part of a phrase and their source data changes, the vector will not be recomputed unless you call `invalidateVectors()` explicitly or use `force: true` when processing.
+> **無効化に関する注意事項** ダーティフラグの追跡は、エンティティの直接のスカラーフィールドのみを対象とします。 これらのオプションを使用しないとアクセスできないフィールド (リレートエンティティの属性、計算値、エイリアス、オブジェクトのサブプロパティなど) は、変更されても、エンティティを自動的にダーティとしてマークすることは **ありません**。 このようなフィールドがフレーズに含まれており、その元データが変更された場合、`invalidateVectors()` を明示的に呼び出すか、処理時に `force: true` を使用しない限り、ベクトルは再計算されません。
 
-### embedder options
+### embedderオプション {#embedder-options}
 
-Controls how [Process](Process.md) builds its embedder. When absent, a default `Embedder` is created with its own defaults.
+[Process](Process.md) が embedder を構築する方法を制御します。 指定がない場合は、デフォルト設定の `Embedder` が作成されます。
 
-| フィールド        | 型       | デフォルト | 説明                                                                                                                                                                                                                                                                                                                    |
-| ------------ | ------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `className`  | Text    | —     | Name of a project class to instantiate instead of the built-in `Embedder`. The class must expose `embed` and `embedBatch` functions. If instantiation fails or the interface is missing, a diagnostic error is logged and the default `Embedder` is used as fallback. |
-| `maxRetries` | Integer | `3`   | Number of retry attempts on rate-limit errors (forwarded to `Embedder`).                                                                                                                                                                                                           |
-| `backoffMs`  | Integer | `500` | Base back-off delay in ms, doubled each retry (forwarded to `Embedder`).                                                                                                                                                                                                           |
+| フィールド        | 型       | デフォルト | 説明                                                                                                                                                                         |
+| ------------ | ------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `className`  | Text    | —     | 組み込みの `Embedder` の代わりにインスタンス化するプロジェクトクラスの名前。 このクラスは `embed` および `embedBatch` 関数を公開している必要があります。 インスタンス化に失敗した場合、またはインターフェースが存在しない場合は、診断エラーがログに記録され、デフォルトの `Embedder` がフォールバックとして使用されます。 |
+| `maxRetries` | Integer | `3`   | レート制限エラー時のリトライ回数 (`Embedder` に転送されます)。                                                                                                                                      |
+| `backoffMs`  | Integer | `500` | 基本のバックオフ遅延 (ミリ秒)。リトライごとに 2 倍になります (`Embedder` に転送されます)。                                                                                                                    |
 
-Any additional keys are forwarded as-is to the constructor of the target class (built-in or custom).
+これら以外のキーは、(組み込みまたはカスタムの) 対象クラスのコンストラクターにそのまま転送されます。
 
 ## ファイル形式
 
@@ -69,11 +69,11 @@ Any additional keys are forwarded as-is to the constructor of the target class (
 }
 ```
 
-Each definition may include `autoInvalidate` (`true` by default) to control save-time automatic invalidation.
+各 Definition には `autoInvalidate` (デフォルトは `true`) を含めることができ、保存時の自動無効化を制御します。
 
-The same file also carries the `scheduler` key (see [Scheduler](Scheduler.md#configuration)) and any other top-level key you add: `Settings` reads and rewrites only the keys listed above and leaves the rest untouched.
+同じファイルには `scheduler` キー ([Scheduler](Scheduler.md#configuration) を参照) や、追加したその他のトップレベルキーも含まれます。`Settings` は上記に挙げたキーのみを読み書きし、それ以外はそのまま残します。
 
-With a custom embedder class:
+カスタム embedder クラスを使用する場合:
 
 ```json
 {
@@ -84,21 +84,21 @@ With a custom embedder class:
 }
 ```
 
-## Class constructor
+## クラスコンストラクター {#class-constructor}
 
-Create a settings instance. The configuration file is loaded immediately.
+設定インスタンスを作成します。 設定ファイルはすぐに読み込まれます。
 
-| 引数名    | 型                       | 説明                                                                                                                                                                                                                                                             |
-| ------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| *ファイル* | 4D.File | 任意。 A file to use instead of the default location. The override applies process-wide for subsequent settings access. **Not supported in 4D Remote mode** — pass it only when running locally or on the server. |
+| 引数名    | 型       | 説明                                                                                                                                         |
+| ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| *file* | 4D.File | 任意。 デフォルトの場所の代わりに使用するファイル。 この上書きは、以降の設定アクセスに対してプロセス全体に適用されます。 **4D Remote モードではサポートされません** — ローカルまたはサーバー上で実行している場合にのみ渡してください。 |
 
-When *file* is omitted, the default location is used: `Settings/embeddings.json`, or the path given by the `EMBEDDINGS_SETTINGS_PATH` environment variable.
+*file* を省略した場合は、デフォルトの場所 (`Settings/embeddings.json`、または `EMBEDDINGS_SETTINGS_PATH` 環境変数で指定されたパス) が使用されます。
 
 ```4d
-// Default location
+// デフォルトの場所
 var $settings:=cs.EmbeddingStudio.Settings.new()
 
-// Custom file (server / mono only)
+// カスタムファイル (サーバー / シングルユーザーのみ)
 var $settings:=cs.EmbeddingStudio.Settings.new(File("/some/path/custom.json"))
 ```
 
@@ -108,21 +108,21 @@ var $settings:=cs.EmbeddingStudio.Settings.new(File("/some/path/custom.json"))
 
 **load**()
 
-Reload the backing file into memory, overwriting in-memory state. A missing file resets to defaults without raising.
+バックアップファイルをメモリに再読み込みし、メモリ内の状態を上書きします。 ファイルが存在しない場合は、エラーを発生させずにデフォルトにリセットされます。
 
-A file that **exists but cannot be parsed** also leaves the instance on defaults, but it is remembered: an error is logged and [`save()`](#save) then refuses to write, so a malformed file is never silently replaced by defaults.
+**ファイルは存在するが解析できない** 場合も、インスタンスはデフォルトのままになりますが、その状態は記憶されます。エラーがログに記録され、以降 [`save()`](#save) は書き込みを拒否します。これにより、不正な形式のファイルがデフォルト値で黙って置き換えられることはありません。
 
 ### save()
 
 **save**() : Boolean
 
-Serialize the current in-memory state to the backing file. Only the keys this class owns (`batchSize`, `phrase`, `embedder`, `definitions`) are written — every other top-level key present in the file (the `scheduler` configuration, model aliases…) is preserved as-is. A key whose value is back to its default is *removed* from the file rather than written.
+メモリ内の現在の状態をバックアップファイルにシリアライズします。 このクラスが管理するキー (`batchSize`、`phrase`、`embedder`、`definitions`) のみが書き込まれ、ファイルに存在するその他のトップレベルキー (`scheduler` 設定、モデルエイリアスなど) はそのまま保持されます。 値がデフォルトに戻ったキーは、書き込まれるのではなくファイルから *削除* されます。
 
-Definitions are merged with what the file holds at that instant, using the snapshot taken at load time as the common ancestor: two editors open at the same time no longer drop each other's definitions.
+Definition は、その時点でファイルに保存されている内容とマージされます。このとき、読み込み時に取得したスナップショットが共通の祖先として使用されます。したがって、同時に開かれた 2 つのエディターが互いの Definition を失わせることはありません。
 
-| 戻り値 | 型       | 説明                                                                                                                             |
-| --- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 戻り値 | Boolean | `True` when written. `False` — nothing written — when the file could not be read at load time. |
+| 戻り値 | 型       | 説明                                                                      |
+| --- | ------- | ----------------------------------------------------------------------- |
+| 戻り値 | Boolean | 書き込まれた場合は `True`。 読み込み時にファイルを読み取れなかった場合は `False` (何も書き込まれません)。 |
 
 ```4d
 $settings.definitions.push(cs.EmbeddingStudio.Definition.new("Students"; "student_vector_1"; "text-embedding-3-small"; "{firstName}"))
@@ -134,13 +134,13 @@ $settings.save()
 
 **find**(*dataclassName* : Text ; *vectorName* : Text) : [Definition](Definition.md)
 
-Look up the saved definition for the given dataclass/vector pair.
+指定されたデータクラスとベクトルの組み合わせに対して保存されている Definition を検索します。
 
-| 引数              | 型                           | 説明                                                                  |
-| --------------- | --------------------------- | ------------------------------------------------------------------- |
-| *dataclassName* | Text                        | データクラスの名称。                                                          |
-| *vectorName*    | Text                        | Name of the vector field on that dataclass.         |
-| 戻り値             | [Definition](Definition.md) | The matching definition, or `Null` if none matches. |
+| 引数              | 型                           | 説明                                    |
+| --------------- | --------------------------- | ------------------------------------- |
+| *dataclassName* | Text                        | データクラスの名称。                            |
+| *vectorName*    | Text                        | そのデータクラス上のベクトルフィールドの名称。               |
+| 戻り値             | [Definition](Definition.md) | 一致する Definition。一致するものがない場合は `Null`。 |
 
 ```4d
 var $def:=$settings.find("Students"; "student_vector_1")
@@ -150,27 +150,27 @@ var $def:=$settings.find("Students"; "student_vector_1")
 
 **findAll**(*dataclassName* : Text) : Collection of [Definition](Definition.md)
 
-Return every saved definition configured for the given dataclass.
+指定されたデータクラスに対して設定されている、保存済みのすべての Definition を返します。
 
-| 引数              | 型                                         | 説明                                                                                            |
-| --------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
-| *dataclassName* | Text                                      | データクラスの名称。                                                                                    |
-| 戻り値             | Collection of [Definition](Definition.md) | All matching definitions (empty collection if none match). |
+| 引数              | 型                                         | 説明                                         |
+| --------------- | ----------------------------------------- | ------------------------------------------ |
+| *dataclassName* | Text                                      | データクラスの名称。                                 |
+| 戻り値             | Collection of [Definition](Definition.md) | 一致するすべての Definition (一致するものがない場合は空のコレクション)。 |
 
 ```4d
 var $defs:=$settings.findAll("Students")
-// → every Students definition; used by Process.process(ds.Students)
+// → Students のすべての Definition。Process.process(ds.Students) で使用されます
 ```
 
 ### invalidateVectors()
 
 **invalidateVectors**() : Object
 
-Calls [`invalidateVectors()`](Definition.md#invalidatevectors) on every definition in `definitions` and merges the results into a single status object.
+`definitions` 内のすべての Definition に対して [`invalidateVectors()`](Definition.md#invalidatevectors) を呼び出し、その結果を 1 つのステータスオブジェクトにマージします。
 
-| 引数  | 型      | 説明                                                                                                                       |
-| --- | ------ | ------------------------------------------------------------------------------------------------------------------------ |
-| 戻り値 | Object | `{updated: Integer, skipped: Integer, errors: Collection of Text}` — accumulated across all definitions. |
+| 引数  | 型      | 説明                                                                           |
+| --- | ------ | ---------------------------------------------------------------------------- |
+| 戻り値 | Object | `{updated: Integer, skipped: Integer, errors: Collection of Text}` — すべての Definition にわたる集計結果。 |
 
 ```4d
 var $result:=cs.EmbeddingStudio.Settings.new().invalidateVectors()

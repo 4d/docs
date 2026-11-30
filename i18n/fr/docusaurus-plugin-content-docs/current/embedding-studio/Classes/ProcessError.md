@@ -5,43 +5,43 @@ title: ProcessError
 
 # ProcessError
 
-A `ProcessError` is one structured, typed entry in the `errors` collection of a [ProcessResult](ProcessResult.md). Its typed fields let callers react to a specific failure mode programmatically — retry transient failures, abort on a fatal model outage, count save failures — without parsing message strings.
+Un `ProcessError` est une entrée structurée et typée de la collection `errors` d'un [ProcessResult](ProcessResult.md). Ses champs typés permettent aux appelants de réagir par programmation à un mode de défaillance spécifique — relancer les défaillances transitoires, abandonner en cas d'indisponibilité fatale d'un modèle, compter les échecs de sauvegarde — sans analyser les chaînes de message.
 
-You read these instances from [ProcessResult](ProcessResult.md)`.errors`, directly or through its query helpers (`errorsByCode`, `errorsByScope`, `retryableErrors`).
+Vous lisez ces instances depuis [ProcessResult](ProcessResult.md)`.errors`, directement ou via ses fonctions de requête (`errorsByCode`, `errorsByScope`, `retryableErrors`).
 
 ## Propriétés
 
-| Nom de propriété | Type    | Description                                                                                                                                                  |
-| ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `portée`         | Text    | Where the error originated: `"pipeline"`, `"definition"`, `"chunk"`, or `"entity"`.                                          |
-| `severity`       | Text    | `"warning"`, `"error"`, or `"fatal"`. Determined by `code` (see [ProcessErrorCode](ProcessErrorCode.md)). |
-| `code`           | Integer | Machine-readable error code — compare against the constants on [ProcessErrorCode](ProcessErrorCode.md).                                      |
-| `ref`            | Variant | Scope-dependent reference: `"Dataclass.vector"`, an entity primary key, a model alias, or `Null`.                            |
-| `message`        | Text    | Human-readable, localized message.                                                                                                           |
-| `retryable`      | Boolean | `True` when re-running the operation could plausibly succeed. Determined by `code`.                                          |
+| Nom de propriété | Type    | Description                                                                                                                                  |
+| ---------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scope`          | Text    | Origine de l'erreur : `"pipeline"`, `"definition"`, `"chunk"` ou `"entity"`.                                                                 |
+| `severity`       | Text    | `"warning"`, `"error"` ou `"fatal"`. Déterminé par `code` (voir [ProcessErrorCode](ProcessErrorCode.md)).                                    |
+| `code`           | Integer | Code d'erreur exploitable par machine — à comparer aux constantes de [ProcessErrorCode](ProcessErrorCode.md).                                |
+| `ref`            | Variant | Référence dépendant de la portée : `"Dataclass.vector"`, une clé primaire d'entité, un alias de modèle ou `Null`.                             |
+| `message`        | Text    | Message localisé, lisible par un humain.                                                                                                     |
+| `retryable`      | Boolean | `True` lorsque la relance de l'opération pourrait raisonnablement réussir. Déterminé par `code`.                                             |
 
-### scope values
+### Valeurs de scope
 
-| Portée         | Description                                                                                                                |
+| Portée         | Signification                                                                                                              |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `"pipeline"`   | Top-level failure affecting the whole run (null selection, a model became unavailable). |
-| `"definition"` | A [Definition](Definition.md) failed validation or was skipped.                                            |
-| `"chunk"`      | A whole batch (chunk) of entities failed in a single API call.                          |
-| `"entity"`     | A single entity failed to embed or save.                                                                   |
+| `"pipeline"`   | Défaillance de haut niveau affectant toute l'exécution (sélection nulle, un modèle est devenu indisponible).               |
+| `"definition"` | Une [Definition](Definition.md) a échoué à la validation ou a été ignorée.                                                 |
+| `"chunk"`      | Un lot entier (chunk) d'entités a échoué lors d'un seul appel d'API.                                                       |
+| `"entity"`     | Une seule entité n'a pas pu être vectorisée (embedding) ou sauvegardée.                                                    |
 
-### severity values
+### Valeurs de severity
 
-| Severity    | Description                                                                                                                                                                  |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"warning"` | Non-blocking — does **not** make [ProcessResult](ProcessResult.md)`.success` false.                                                                          |
-| `"error"`   | A recoverable failure scoped to one entity, chunk, or definition. Makes `success` false.                                                     |
-| `"fatal"`   | Blocks the rest of the run (e.g. the model is unavailable). Also surfaces via `hasFatal`. |
+| Sévérité    | Signification                                                                                                                  |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `"warning"` | Non bloquant — ne rend **pas** [ProcessResult](ProcessResult.md)`.success` faux.                                               |
+| `"error"`   | Défaillance récupérable limitée à une entité, un chunk ou une définition. Rend `success` faux.                                 |
+| `"fatal"`   | Bloque le reste de l'exécution (par exemple, le modèle est indisponible). Apparaît également via `hasFatal`.                   |
 
 ## Propriétés calculées
 
-| Propriété | Type    | Description                                       |
-| --------- | ------- | ------------------------------------------------- |
-| `isFatal` | Boolean | `True` when `severity = "fatal"`. |
+| Propriété | Type    | Description                           |
+| --------- | ------- | ------------------------------------- |
+| `isFatal` | Boolean | `True` lorsque `severity = "fatal"`.  |
 
 ## Fonctions
 
@@ -49,15 +49,15 @@ You read these instances from [ProcessResult](ProcessResult.md)`.errors`, direct
 
 **toObject**() : Object
 
-Returns a plain object (`{scope, severity, code, ref, message, retryable}`) suitable for logging or JSON serialization.
+Retourne un objet simple (`{scope, severity, code, ref, message, retryable}`) adapté à la journalisation ou à la sérialisation JSON.
 
-| Argument                | Type   | Description                                            |
-| ----------------------- | ------ | ------------------------------------------------------ |
-| Résultat de la fonction | Object | A JSON-friendly snapshot of the error. |
+| Argument                | Type   | Description                                          |
+| ----------------------- | ------ | ---------------------------------------------------- |
+| Résultat de la fonction | Object | Un instantané de l'erreur, compatible avec JSON.     |
 
 ## Exemple
 
-React to failures by type rather than by message text:
+Réagir aux défaillances selon leur type plutôt que selon le texte du message :
 
 ```4d
 var $r:=$p.process()
@@ -82,6 +82,6 @@ End if
 
 ## Voir également
 
-- [ProcessErrorCode](ProcessErrorCode.md) — the catalogue of `code` values and their severity/retryability.
-- [ProcessResult](ProcessResult.md) — owns the `errors` collection and the query helpers (`errorsByCode`, `errorsByScope`, `retryableErrors`).
-- [Process](Process.md) — produces these errors.
+- [ProcessErrorCode](ProcessErrorCode.md) — le catalogue des valeurs de `code` et de leur sévérité/possibilité de relance.
+- [ProcessResult](ProcessResult.md) — possède la collection `errors` et les fonctions de requête (`errorsByCode`, `errorsByScope`, `retryableErrors`).
+- [Process](Process.md) — produit ces erreurs.

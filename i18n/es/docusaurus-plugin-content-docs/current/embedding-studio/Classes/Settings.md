@@ -1,46 +1,46 @@
 ---
 id: settings
-title: Propiedades
+title: Settings
 ---
 
-# Propiedades
+# Settings
 
-The `Settings` class is the persisted configuration for the embedding pipeline. It loads and saves a JSON file (default: `Settings/embeddings.json`, overridable with the `EMBEDDINGS_SETTINGS_PATH` environment variable) containing a list of [Definition](Definition.md) entries, a batch size, and phrase-validation options.
+La clase `Settings` es la configuración persistente del pipeline de embedding. Carga y guarda un archivo JSON (por defecto: `Settings/embeddings.json`, modificable con la variable de entorno `EMBEDDINGS_SETTINGS_PATH`) que contiene una lista de entradas [Definition](Definition.md), un tamaño de lote y opciones de validación de frases.
 
 ## Propiedades
 
-| Nombre de la propiedad | Tipo                                                        | Descripción                                                                                                                                                                      |
-| ---------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `definitions`          | Collection of [Definition](Definition.md)                   | The configured definitions.                                                                                                                                      |
-| `batchSize`            | Integer                                                     | Chunk size used by [Process.processEntitySelection](Process.md#processentityselection). Valor por defecto: `50`. |
-| `phrase`               | Object                                                      | Phrase-validation options (see below).                                                                                                        |
-| `embedder`             | Object                                                      | Optional embedder configuration (see below).                                                                                                  |
-| `file`                 | 4D.File *(solo lectura)* | The backing file the settings are loaded from and saved to.                                                                                                      |
+| Nombre de la propiedad | Tipo                                                     | Descripción                                                                                                                  |
+| ---------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `definitions`          | Collection de [Definition](Definition.md)                | Las definiciones configuradas.                                                                                               |
+| `batchSize`            | Integer                                                  | Tamaño del fragmento utilizado por [Process.processEntitySelection](Process.md#processentityselection). Valor por defecto: `50`. |
+| `phrase`               | Object                                                   | Opciones de validación de frases (ver más abajo).                                                                            |
+| `embedder`             | Object                                                   | Configuración opcional del embedder (ver más abajo).                                                                         |
+| `file`                 | 4D.File *(solo lectura)*                                 | El archivo de respaldo desde el que se cargan y en el que se guardan los parámetros.                                         |
 
-### phrase options
+### Opciones de phrase {#phrase-options}
 
-Passed verbatim to [Phrase.validate()](Phrase.md#validate) whenever the pipeline validates a definition.
+Se pasan tal cual a [Phrase.validate()](Phrase.md#validate) cada vez que el pipeline valida una definición.
 
-| Campo             | Tipo    | Por defecto | Descripción                                                                                     |
-| ----------------- | ------- | ----------- | ----------------------------------------------------------------------------------------------- |
-| `allowRelations`  | Boolean | `False`     | Allow dot-notation through N:1 / 1:1 relations. |
-| `allowCalculated` | Boolean | `False`     | Allow calculated attributes in phrases.                                         |
-| `allowAlias`      | Boolean | `False`     | Allow alias attributes in phrases.                                              |
-| `allowObject`     | Boolean | `False`     | Allow object attributes in phrases.                                             |
+| Campo             | Tipo    | Por defecto | Descripción                                                          |
+| ----------------- | ------- | ----------- | -------------------------------------------------------------------- |
+| `allowRelations`  | Boolean | `False`     | Permite la notación con punto a través de relaciones N:1 / 1:1.      |
+| `allowCalculated` | Boolean | `False`     | Permite atributos calculados en las frases.                          |
+| `allowAlias`      | Boolean | `False`     | Permite atributos alias en las frases.                               |
+| `allowObject`     | Boolean | `False`     | Permite atributos de tipo objeto en las frases.                      |
 
-> **Invalidation caveat.** Dirty-flag tracking only covers direct scalar fields on the entity. Fields that are only reachable through one of these options — a related entity's attribute, a calculated value, an alias, or a sub-property of an object — will **not** automatically mark the entity as dirty when they change. If such fields are part of a phrase and their source data changes, the vector will not be recomputed unless you call `invalidateVectors()` explicitly or use `force: true` when processing.
+> **Advertencia sobre la invalidación.** El seguimiento del dirty flag solo cubre los campos escalares directos de la entidad. Los campos que solo son accesibles a través de una de estas opciones (un atributo de una entidad relacionada, un valor calculado, un alias o una subpropiedad de un objeto) **no** marcarán automáticamente la entidad como dirty cuando cambien. Si dichos campos forman parte de una frase y sus datos de origen cambian, el vector no se recalculará a menos que llame explícitamente a `invalidateVectors()` o utilice `force: true` al procesar.
 
-### embedder options
+### Opciones de embedder {#embedder-options}
 
-Controls how [Process](Process.md) builds its embedder. When absent, a default `Embedder` is created with its own defaults.
+Controla cómo [Process](Process.md) construye su embedder. Si no se define, se crea un `Embedder` por defecto con sus propios valores por defecto.
 
-| Campo        | Tipo    | Por defecto | Descripción                                                                                                                                                                                                                                                                                                           |
-| ------------ | ------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `className`  | Text    | —           | Name of a project class to instantiate instead of the built-in `Embedder`. The class must expose `embed` and `embedBatch` functions. If instantiation fails or the interface is missing, a diagnostic error is logged and the default `Embedder` is used as fallback. |
-| `maxRetries` | Integer | `3`         | Number of retry attempts on rate-limit errors (forwarded to `Embedder`).                                                                                                                                                                                                           |
-| `backoffMs`  | Integer | `500`       | Base back-off delay in ms, doubled each retry (forwarded to `Embedder`).                                                                                                                                                                                                           |
+| Campo        | Tipo    | Por defecto | Descripción                                                                                                                                                                                                                                                                                                                                              |
+| ------------ | ------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `className`  | Text    | —           | Nombre de una clase de proyecto que se instanciará en lugar del `Embedder` integrado. La clase debe exponer las funciones `embed` y `embedBatch`. Si la instanciación falla o falta la interfaz, se registra un error de diagnóstico y se utiliza el `Embedder` por defecto como alternativa. |
+| `maxRetries` | Integer | `3`         | Número de reintentos en caso de errores de limitación de velocidad (se transmite a `Embedder`).                                                                                                                                                                                                                                                          |
+| `backoffMs`  | Integer | `500`       | Retardo base de espera (back-off) en ms, que se duplica en cada reintento (se transmite a `Embedder`).                                                                                                                                                                                                                                                   |
 
-Any additional keys are forwarded as-is to the constructor of the target class (built-in or custom).
+Cualquier clave adicional se transmite tal cual al constructor de la clase de destino (integrada o personalizada).
 
 ## Formato del archivo
 
@@ -69,11 +69,11 @@ Any additional keys are forwarded as-is to the constructor of the target class (
 }
 ```
 
-Each definition may include `autoInvalidate` (`true` by default) to control save-time automatic invalidation.
+Cada definición puede incluir `autoInvalidate` (`true` por defecto) para controlar la invalidación automática al guardar.
 
-The same file also carries the `scheduler` key (see [Scheduler](Scheduler.md#configuration)) and any other top-level key you add: `Settings` reads and rewrites only the keys listed above and leaves the rest untouched.
+El mismo archivo contiene también la clave `scheduler` (ver [Scheduler](Scheduler.md#configuration)) y cualquier otra clave de primer nivel que añada: `Settings` solo lee y reescribe las claves indicadas arriba y deja el resto intacto.
 
-With a custom embedder class:
+Con una clase de embedder personalizada:
 
 ```json
 {
@@ -86,13 +86,13 @@ With a custom embedder class:
 
 ## Class constructor
 
-Create a settings instance. The configuration file is loaded immediately.
+Crea una instancia de settings. El archivo de configuración se carga inmediatamente.
 
-| Nombre del argumento | Tipo                    | Descripción                                                                                                                                                                                                                                                                          |
-| -------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| *file*               | 4D.File | Opcional. A file to use instead of the default location. The override applies process-wide for subsequent settings access. **Not supported in 4D Remote mode** — pass it only when running locally or on the server. |
+| Nombre del argumento | Tipo    | Descripción                                                                                                                                                                                                                                                                  |
+| -------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| *file*               | 4D.File | Opcional. Un archivo a utilizar en lugar de la ubicación por defecto. La sustitución se aplica a todo el proceso para los accesos posteriores a los parámetros. **No se admite en modo 4D Remote**: páselo únicamente cuando se ejecute localmente o en el servidor. |
 
-When *file* is omitted, the default location is used: `Settings/embeddings.json`, or the path given by the `EMBEDDINGS_SETTINGS_PATH` environment variable.
+Si se omite *file*, se utiliza la ubicación por defecto: `Settings/embeddings.json`, o la ruta indicada por la variable de entorno `EMBEDDINGS_SETTINGS_PATH`.
 
 ```4d
 // Default location
@@ -108,21 +108,21 @@ var $settings:=cs.EmbeddingStudio.Settings.new(File("/some/path/custom.json"))
 
 **load**()
 
-Reload the backing file into memory, overwriting in-memory state. A missing file resets to defaults without raising.
+Recarga el archivo de respaldo en memoria, sobrescribiendo el estado en memoria. Si el archivo no existe, se restablecen los valores por defecto sin generar error.
 
-A file that **exists but cannot be parsed** also leaves the instance on defaults, but it is remembered: an error is logged and [`save()`](#save) then refuses to write, so a malformed file is never silently replaced by defaults.
+Un archivo que **existe pero no se puede analizar** también deja la instancia con los valores por defecto, pero se recuerda: se registra un error y [`save()`](#save) se niega entonces a escribir, de modo que un archivo mal formado nunca se sustituye silenciosamente por los valores por defecto.
 
 ### save()
 
 **save**() : Boolean
 
-Serialize the current in-memory state to the backing file. Only the keys this class owns (`batchSize`, `phrase`, `embedder`, `definitions`) are written — every other top-level key present in the file (the `scheduler` configuration, model aliases…) is preserved as-is. A key whose value is back to its default is *removed* from the file rather than written.
+Serializa el estado actual en memoria en el archivo de respaldo. Solo se escriben las claves que pertenecen a esta clase (`batchSize`, `phrase`, `embedder`, `definitions`); todas las demás claves de primer nivel presentes en el archivo (la configuración de `scheduler`, los alias de modelos...) se conservan tal cual. Una clave cuyo valor vuelve a ser el valor por defecto se *elimina* del archivo en lugar de escribirse.
 
-Definitions are merged with what the file holds at that instant, using the snapshot taken at load time as the common ancestor: two editors open at the same time no longer drop each other's definitions.
+Las definiciones se fusionan con lo que contiene el archivo en ese instante, utilizando la instantánea tomada en el momento de la carga como ancestro común: dos editores abiertos al mismo tiempo ya no se eliminan mutuamente las definiciones.
 
 | Resultado | Tipo    | Descripción                                                                                                                    |
 | --------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| resultado | Boolean | `True` when written. `False` — nothing written — when the file could not be read at load time. |
+| resultado | Boolean | `True` si se ha escrito. `False` (no se escribe nada) si el archivo no pudo leerse en el momento de la carga.                  |
 
 ```4d
 $settings.definitions.push(cs.EmbeddingStudio.Definition.new("Students"; "student_vector_1"; "text-embedding-3-small"; "{firstName}"))
@@ -134,13 +134,13 @@ $settings.save()
 
 **find**(*dataclassName* : Text ; *vectorName* : Text) : [Definition](Definition.md)
 
-Look up the saved definition for the given dataclass/vector pair.
+Busca la definición guardada para el par dataclass/vector indicado.
 
-| Argumento       | Tipo                        | Descripción                                                         |
-| --------------- | --------------------------- | ------------------------------------------------------------------- |
-| *dataclassName* | Text                        | Nombre de la dataclass.                             |
-| *vectorName*    | Text                        | Name of the vector field on that dataclass.         |
-| Resultado       | [Definición](Definition.md) | The matching definition, or `Null` if none matches. |
+| Argumento       | Tipo                        | Descripción                                                    |
+| --------------- | --------------------------- | -------------------------------------------------------------- |
+| *dataclassName* | Text                        | Nombre de la dataclass.                                        |
+| *vectorName*    | Text                        | Nombre del campo vectorial en esa dataclass.                   |
+| Resultado       | [Definition](Definition.md) | La definición correspondiente, o `Null` si ninguna coincide.   |
 
 ```4d
 var $def:=$settings.find("Students"; "student_vector_1")
@@ -150,12 +150,12 @@ var $def:=$settings.find("Students"; "student_vector_1")
 
 **findAll**(*dataclassName* : Text) : Collection of [Definition](Definition.md)
 
-Return every saved definition configured for the given dataclass.
+Devuelve todas las definiciones guardadas configuradas para la dataclass indicada.
 
-| Argumento       | Tipo                                      | Descripción                                                                                   |
-| --------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
-| *dataclassName* | Text                                      | Nombre de la dataclass.                                                       |
-| Resultado       | Collection of [Definition](Definition.md) | All matching definitions (empty collection if none match). |
+| Argumento       | Tipo                                      | Descripción                                                                  |
+| --------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
+| *dataclassName* | Text                                      | Nombre de la dataclass.                                                      |
+| Resultado       | Collection of [Definition](Definition.md) | Todas las definiciones coincidentes (colección vacía si ninguna coincide).   |
 
 ```4d
 var $defs:=$settings.findAll("Students")
@@ -166,11 +166,11 @@ var $defs:=$settings.findAll("Students")
 
 **invalidateVectors**() : Object
 
-Calls [`invalidateVectors()`](Definition.md#invalidatevectors) on every definition in `definitions` and merges the results into a single status object.
+Llama a [`invalidateVectors()`](Definition.md#invalidatevectors) en cada definición de `definitions` y fusiona los resultados en un único objeto de estado.
 
-| Argumento | Tipo   | Descripción                                                                                                              |
-| --------- | ------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Resultado | Object | `{updated: Integer, skipped: Integer, errors: Collection of Text}` — accumulated across all definitions. |
+| Argumento | Tipo   | Descripción                                                                                                          |
+| --------- | ------ | -------------------------------------------------------------------------------------------------------------------- |
+| Resultado | Object | `{updated: Integer, skipped: Integer, errors: Collection of Text}`: acumulado en todas las definiciones.             |
 
 ```4d
 var $result:=cs.EmbeddingStudio.Settings.new().invalidateVectors()
@@ -179,6 +179,6 @@ var $result:=cs.EmbeddingStudio.Settings.new().invalidateVectors()
 
 ## Ver también
 
-- [Definición](Definition.md)
+- [Definition](Definition.md)
 - [Process](Process.md)
 - [Phrase](Phrase.md)

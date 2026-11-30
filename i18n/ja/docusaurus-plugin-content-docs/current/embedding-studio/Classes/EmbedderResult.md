@@ -5,36 +5,36 @@ title: EmbedderResult
 
 # EmbedderResult
 
-Typed wrapper for `Embedder.embed()` and `Embedder.embedBatch()` responses. Normalizes OpenAI's snake_case API keys (`prompt_tokens`, `total_tokens`) to camelCase properties, and flattens the nested rate-limit structure into direct properties.
+`Embedder.embed()` および `Embedder.embedBatch()` のレスポンスを型付けしたラッパーです。OpenAI の snake_case 形式の API キー (`prompt_tokens`, `total_tokens`) を camelCase 形式のプロパティに正規化し、入れ子になったレート制限の構造を直接のプロパティとして平坦化します。
 
-A single class handles both single and batch results — `embed()` populates `.vector`, `embedBatch()` populates `.vectors`.
+単一のクラスで単一結果とバッチ結果の両方を扱います。`embed()` は `.vector` を、`embedBatch()` は `.vectors` を設定します。
 
 ## プロパティ
 
-### Embedding results
+### エンベディング結果
 
-| プロパティ     | 型                         | デフォルト | 説明                                                                             |
-| --------- | ------------------------- | ----- | ------------------------------------------------------------------------------ |
-| `vector`  | 4D.Vector | Null  | Single embedding result. Null for batch calls. |
-| `vectors` | Collection                | `[]`  | Batch embedding results.                                       |
+| プロパティ     | 型          | デフォルト | 説明                                  |
+| --------- | ---------- | ----- | ----------------------------------- |
+| `vector`  | 4D.Vector  | Null  | 単一のエンベディング結果。バッチ呼び出しの場合は Null です。 |
+| `vectors` | Collection | `[]`  | バッチのエンベディング結果。                      |
 
-### Token usage
+### トークン使用量
 
-| プロパティ          | 型       | デフォルト | 説明                                                                   |
-| -------------- | ------- | ----- | -------------------------------------------------------------------- |
-| `promptTokens` | Integer | `0`   | Input tokens consumed.                               |
-| `totalTokens`  | Integer | `0`   | Total tokens consumed (in + out). |
+| プロパティ          | 型       | デフォルト | 説明                      |
+| -------------- | ------- | ----- | ----------------------- |
+| `promptTokens` | Integer | `0`   | 消費された入力トークン数。           |
+| `totalTokens`  | Integer | `0`   | 消費された合計トークン数 (入力 + 出力)。 |
 
-### Rate-limit state
+### レート制限の状態
 
-| プロパティ               | 型       | デフォルト | 説明                                                                                                                  |
-| ------------------- | ------- | ----- | ------------------------------------------------------------------------------------------------------------------- |
-| `remainingTokens`   | Integer | `-1`  | Tokens left in the current window. `-1` = unknown.                                  |
-| `remainingRequests` | Integer | `-1`  | Requests left in the current window. `-1` = unknown.                                |
-| `limitTokens`       | Integer | `0`   | TPM ceiling for the account.                                                                        |
-| `limitRequests`     | Integer | `0`   | RPM ceiling for the account.                                                                        |
-| `resetTokens`       | Text    | `""`  | Time until token bucket refills (e.g. `"6m0s"`). |
-| `resetRequests`     | Text    | `""`  | Time until request bucket refills (e.g. `"1s"`). |
+| プロパティ               | 型       | デフォルト | 説明                                                  |
+| ------------------- | ------- | ----- | --------------------------------------------------- |
+| `remainingTokens`   | Integer | `-1`  | 現在のウィンドウで残っているトークン数。`-1` = 不明。                      |
+| `remainingRequests` | Integer | `-1`  | 現在のウィンドウで残っているリクエスト数。`-1` = 不明。                     |
+| `limitTokens`       | Integer | `0`   | アカウントの TPM (1分あたりのトークン数) の上限。                       |
+| `limitRequests`     | Integer | `0`   | アカウントの RPM (1分あたりのリクエスト数) の上限。                      |
+| `resetTokens`       | Text    | `""`  | トークンバケットが補充されるまでの時間 (例: `"6m0s"`)。                  |
+| `resetRequests`     | Text    | `""`  | リクエストバケットが補充されるまでの時間 (例: `"1s"`)。                   |
 
 ## Class constructor
 
@@ -47,14 +47,14 @@ var $result:=cs.EmbedderResult.new($aikitResult; False)   // single
 var $result:=cs.EmbedderResult.new()
 ```
 
-| 引数        | 型       | 説明                                                                                                           |
-| --------- | ------- | ------------------------------------------------------------------------------------------------------------ |
-| *実行結果*    | Object  | An object with `.vector`/`.vectors`, `.usage`, `.rateLimit` (duck-typed). |
-| *isBatch* | Boolean | `True` to read `.vectors`, `False` to read `.vector`.                                        |
+| 引数        | 型       | 説明                                                                       |
+| --------- | ------- | ------------------------------------------------------------------------ |
+| *result*  | Object  | `.vector`/`.vectors`、`.usage`、`.rateLimit` を持つオブジェクト (ダックタイピング)。 |
+| *isBatch* | Boolean | `True` の場合は `.vectors` を読み取り、`False` の場合は `.vector` を読み取ります。 |
 
-The constructor accepts any object that exposes the expected shape — it does not require a specific class. This makes it easy to construct in tests.
+コンストラクターは、期待される形状を持つ任意のオブジェクトを受け付けます。特定のクラスは必要ありません。このため、テストでも簡単に生成できます。
 
-## 効果
+## 使用例
 
 ```4d
 // Single embedding
@@ -75,6 +75,6 @@ $r.resetTokens       // → "6m0s"
 
 ## 参照
 
-- [Embedder](Embedder.md) — creates EmbedderResult instances
-- [ProcessResult](ProcessResult.md) — run-level report that accumulates EmbedderResult usage
-- [Rate Limiting](../RateLimit.md) — how the pipeline uses rate-limit fields for throttling and batch sizing
+- [Embedder](Embedder.md) — EmbedderResult インスタンスを作成します
+- [ProcessResult](ProcessResult.md) — EmbedderResult の使用量を集計する、実行単位のレポートです
+- [レート制限](../RateLimit.md) — パイプラインがレート制限フィールドをどのようにスロットリングとバッチサイズの調整に使用するかを説明します

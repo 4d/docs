@@ -5,24 +5,24 @@ title: StudioEmbedder
 
 # StudioEmbedder
 
-The `StudioEmbedder` class renders and embeds on demand, resolved against the Studio settings: a saved definition gives the phrase and the model, so the vector you compute matches the ones stored by [Process](Process.md). Nothing is persisted. Typical uses: building the vector of a search query, finding entities similar to a given one, or previewing the text sent for an entity.
+`StudioEmbedder` クラスは、Studio の設定に基づいて、レンダリングとエンベディングをオンデマンドで実行します。保存済みの定義からフレーズとモデルが決定されるため、計算されるベクトルは [Process](Process.md) によって保存されるベクトルと一致します。 何も永続化されません。 典型的な用途は、検索クエリのベクトルの生成、指定したエンティティに類似したエンティティの検索、エンティティに対して送信されるテキストのプレビューです。
 
-For the full batch pipeline that persists vectors on entities, see [Process](Process.md).
+エンティティにベクトルを永続化する完全なバッチパイプラインについては、[Process](Process.md) を参照してください。
 
 ## プロパティ
 
-| プロパティ名     | 型                       | 説明                                                                                                |
-| ---------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
-| `設定`       | [Settings](Settings.md) | The settings (vectors, batch size, phrase validation options). |
-| `embedder` | [Embedder](Embedder.md) | The API-calling engine. Stateless and swappable.                  |
-| `options`  | Object                  | Runtime options object.                                                           |
+| プロパティ名     | 型                       | 説明                                  |
+| ---------- | ----------------------- | ----------------------------------- |
+| `settings` | [Settings](Settings.md) | 設定 (ベクトル、バッチサイズ、フレーズ検証オプション)。       |
+| `embedder` | [Embedder](Embedder.md) | API を呼び出すエンジン。 ステートレスで、差し替え可能です。    |
+| `options`  | Object                  | 実行時オプションオブジェクト。                     |
 
 ## Class constructor
 
-| 引数名       | 型                       | 説明                                                                                               |
-| --------- | ----------------------- | ------------------------------------------------------------------------------------------------ |
-| *設定*      | [Settings](Settings.md) | 任意。 If omitted, settings are loaded from the default `Settings/embeddings.json`. |
-| *options* | Object                  | Optional runtime options. Supports `embedder` for injection.     |
+| 引数名       | 型                       | 説明                                                                          |
+| --------- | ----------------------- | --------------------------------------------------------------------------- |
+| *settings* | [Settings](Settings.md) | 任意。 省略した場合、設定はデフォルトの `Settings/embeddings.json` から読み込まれます。 |
+| *options* | Object                  | 任意の実行時オプション。 `embedder` を指定して注入することができます。                                   |
 
 ```4d
 var $studioEmbedder:=cs.EmbeddingStudio.StudioEmbedder.new()
@@ -36,13 +36,13 @@ var $studioEmbedder:=cs.EmbeddingStudio.StudioEmbedder.new($settings; {embedder:
 
 **render**(*entity* : 4D.Entity ; *definitionOrPhrase* : Variant) : Text
 
-Return the text that [`embed()`](#embed) sends for an entity (the phrase rendered against it). No API call, no persistence.
+[`embed()`](#embed) がエンティティに対して送信するテキスト (エンティティに対してフレーズをレンダリングした結果) を返します。 API 呼び出しも永続化も行われません。
 
-| 引数                   | 型                                                                                    | 説明                                                                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| *entity*             | 4D.Entity                                                            | The entity to render against.                                                                                                                                                                                                       |
-| *definitionOrPhrase* | `Null`, [Phrase](Phrase.md), [Definition](Definition.md), Text, or plain object stub | `Null` → auto-resolve via settings (requires a unique match). Text → compiled as a throwaway `cs.EmbeddingStudio.Phrase`. Object stub → see [stub resolution](#stub-resolution). |
-| 戻り値                  | Text                                                                                 | The rendered text.                                                                                                                                                                                                                  |
+| 引数                   | 型                                                                                   | 説明                                                                                                                                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| *entity*             | 4D.Entity                                                                           | レンダリング対象のエンティティ。                                                                                                                                                                                                   |
+| *definitionOrPhrase* | `Null`、[Phrase](Phrase.md)、[Definition](Definition.md)、Text、またはプレーンなオブジェクトスタブ | `Null` → 設定から自動的に解決します (一意に一致する定義が必要です)。 Text → 使い捨ての `cs.EmbeddingStudio.Phrase` としてコンパイルされます。 オブジェクトスタブ → [スタブの解決](#stub-resolution) を参照してください。 |
+| 戻り値                  | Text                                                                                | レンダリングされたテキスト。                                                                                                                                                                                                     |
 
 ```4d
 var $studioEmbedder:=cs.EmbeddingStudio.StudioEmbedder.new()
@@ -59,16 +59,16 @@ $text:=$studioEmbedder.render($student; {phrase: "Hi {firstName}"})        // ad
 
 **embed**(*input* : Variant ; *context* : Variant ; *model* : Text) : [cs.EmbeddingStudio.EmbedderResult](EmbedderResult.md)
 
-Compute a vector for an arbitrary input, without persisting anywhere.
+任意の入力に対するベクトルを、どこにも永続化せずに計算します。
 
-| 引数        | 型                                                                                                   | 説明                                                                                                                                        |
-| --------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| *input*   | Text or 4D.Entity                                                                   | Text → embedded directly. Entity → phrase rendered then embedded.                                         |
-| *context* | Text, [Phrase](Phrase.md), [Definition](Definition.md), Text template, plain object stub, or `Null` | Provides phrase and/or model depending on *input*. Object stub → see [stub resolution](#stub-resolution). |
-| *model*   | Text                                                                                                | Optional explicit model name. Used when *context* does not carry one.                                     |
-| 戻り値       | [EmbedderResult](EmbedderResult.md)                                                                 | The embedding result (use `.vector` to get the 4D.Vector).                             |
+| 引数        | 型                                                                                                      | 説明                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| *input*   | Text または 4D.Entity                                                                                      | Text → そのままエンベディングされます。 エンティティ → フレーズがレンダリングされた後にエンベディングされます。                        |
+| *context* | Text、[Phrase](Phrase.md)、[Definition](Definition.md)、Text のテンプレート、プレーンなオブジェクトスタブ、または `Null` | *input* に応じて、フレーズおよび/またはモデルを提供します。 オブジェクトスタブ → [スタブの解決](#stub-resolution) を参照してください。 |
+| *model*   | Text                                                                                                   | 任意。モデル名を明示的に指定します。 *context* がモデルを持たない場合に使用されます。                                  |
+| 戻り値       | [EmbedderResult](EmbedderResult.md)                                                                    | エンベディングの結果 (`.vector` を使用して 4D.Vector を取得します)。                                      |
 
-Throws if no model can be determined.
+モデルを決定できない場合はエラーがスローされます。
 
 ```4d
 var $studioEmbedder:=cs.EmbeddingStudio.StudioEmbedder.new()
@@ -102,18 +102,18 @@ $vector:=$studioEmbedder.embed($student; {phrase: "Hi {firstName}"; modelAlias: 
 $vector:=$studioEmbedder.embed("some text"; {modelAlias: "text-embedding-3-small"}).vector
 ```
 
-## Stub resolution
+## スタブの解決 {#stub-resolution}
 
-Both `render()` and `embed()` accept a plain object in place of a `Phrase`/`Definition`. A stub is resolved the same way [`Process`](Process.md#definition-resolution-entity-context) resolves its `definition` argument, so the behavior matches. Two flavors are supported:
+`render()` と `embed()` はどちらも、`Phrase`/`Definition` の代わりにプレーンなオブジェクトを受け付けます。 スタブは、[`Process`](Process.md#definition-resolution) が `definition` 引数を解決するのと同じ方法で解決されるため、動作は一致します。 次の 2 種類がサポートされています:
 
-| Stub                                                                           | Resolves to                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `{vectorName: "..."}` (optionally `{dataclassName: "..."}`) | The matching **saved definition** for the entity's dataclass — deducing its phrase (and, for `embed`, its model). Resolves to nothing when there is no unique match. |
-| `{phrase: "tpl {field}"}` or `{template: "tpl {field}"}`                       | An **ad-hoc** `Phrase` compiled inline; nothing is looked up. Pair with `{modelAlias: "..."}` to give `embed()` a model.                                                                |
+| スタブ                                                 | 解決結果                                                                                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `{vectorName: "..."}` (任意で `{dataclassName: "..."}`) | エンティティのデータクラスに対応する、一致する**保存済みの定義**。そのフレーズ (`embed` の場合はモデルも) が決定されます。 一意に一致するものがない場合は、何にも解決されません。 |
+| `{phrase: "tpl {field}"}` または `{template: "tpl {field}"}` | インラインでコンパイルされる**アドホックな** `Phrase`。検索は行われません。 `embed()` にモデルを与えるには、`{modelAlias: "..."}` を組み合わせます。       |
 
-For `embed()`, the model is deduced in this order: an explicit `{modelAlias}` on the stub → the model of a stub-matched saved definition → the *model* argument → the entity's unique definition. An explicit `{modelAlias}` always wins.
+`embed()` では、モデルは次の順序で決定されます: スタブ上の明示的な `{modelAlias}` → スタブに一致した保存済みの定義のモデル → *model* 引数 → エンティティの一意な定義。 明示的な `{modelAlias}` が常に優先されます。
 
-Unlike [`Process.process()`](Process.md#process-resolution), a stub is **not** turned into a brand-new `Definition` from its fields — `StudioEmbedder` persists nothing, so use `{phrase}`/`{template}` for one-off templates.
+[`Process.process()`](Process.md#process-resolution) とは異なり、スタブはそのフィールドから新しい `Definition` に変換されることは**ありません**。`StudioEmbedder` は何も永続化しないため、1 回限りのテンプレートには `{phrase}`/`{template}` を使用してください。
 
 ## 参照
 

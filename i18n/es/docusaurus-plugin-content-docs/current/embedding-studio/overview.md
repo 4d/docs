@@ -5,129 +5,132 @@ title: 4D-Embedding-Studio
 
 # 4D-Embedding-Studio
 
-## Generalidades
+## Generalidades {#overview}
 
-4D Embedding Studio is a component for defining, processing, and maintaining AI embedding vectors directly in your 4D dataclass entities.
+4D Embedding Studio es un componente para definir, procesar y mantener vectores de embedding de IA directamente en las entidades de sus dataclasses 4D. 
 
-You can use the component without writing a single line of code: select attributes from your dataclasses to construct the sentences to be vectorized and specify the model to use. For each entity, the component calls the embedding API and stores the resulting `4D.Vector` values. Configure the embedding scheduler to (re)calculate the vectors for your data at fixed intervals or on demand.
+Puede utilizar el componente sin escribir una sola línea de código: seleccione atributos de sus dataclasses para construir las frases que se vectorizarán y especifique el modelo que se utilizará. Para cada entidad, el componente llama a la API de embedding y almacena los valores `4D.Vector` resultantes. Configure el planificador de embeddings para (re)calcular los vectores de sus datos a intervalos fijos o bajo demanda. 
 
-You can then use the ORDA [`query()` by vector feature](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity) to request your data using semantics.
+Después puede utilizar la función [`query()` por vector](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity) de ORDA para consultar sus datos utilizando la semántica.
 
-If you want to have more control over your embeddings, the component offers an extensive API that allows you to customize each step of the data vectorization process, manage the scheduler, and integrate high-performance RAG (*Retrieval Augmented Generation*) features into your 4D application.
+Si desea tener más control sobre sus embeddings, el componente ofrece una amplia API que le permite personalizar cada paso del proceso de vectorización de datos, gestionar el planificador e integrar funcionalidades RAG (*Retrieval Augmented Generation*) de alto rendimiento en su aplicación 4D.
 
-## Requisitos
 
-- [4D-AIKit](https://github.com/4d/4D-AIKit) (loaded automatically as a dependency).
-- 4D project (21 R5 or later) with the following configuration:
-  - un alias de modelo válido
-  - a dataclass with a `4D.Vector` attribute (object field at the database level).
+## Requisitos {#requirements}
 
-## Quick Start
+- [4D-AIKit](https://github.com/4d/4D-AIKit) (cargado automáticamente como dependencia). 
+- Proyecto 4D (21 R5 o posterior) con la siguiente configuración:
+  - un alias de modelo válido 
+  - una dataclass con un atributo `4D.Vector` (campo objeto a nivel de la base de datos).
 
-**1. Add a field of type Object to the table and associate it with the `4D.Vector` class.**  
-**2. Select **Embedding Studio...** in the **Design** menu to display the Embedding Studio window.**
 
-![menu](../assets/en/embedding-studio/menu.png)
+## Inicio rápido {#quick-start}
 
-**3. For each listed `4D.Vector` attribute, write a descriptive phrase based upon attributes of the dataclass.**  
-Use the contextual menu to insert appropriate attributes.  
-This phrase will be vectorized for every entity.  
-**4. Select a model alias (or create a new one).**  
-**5. Select "Execute now" to launch the vectorization of your data or configure the scheduler.**
+**1. Añada un campo de tipo Objeto a la tabla y asócielo a la clase `4D.Vector`.**  
+**2. Seleccione **Embedding Studio...** en el menú **Diseño** para mostrar la ventana de Embedding Studio.**  
 
-## User Guide
+![menu](../assets/en/embedding-studio/menu.png)  
 
-### Configuring the dataclass
+**3. Para cada atributo `4D.Vector` listado, escriba una frase descriptiva basada en los atributos de la dataclass.**  
+Utilice el menú contextual para insertar los atributos apropiados.  
+Esta frase se vectorizará para cada entidad.  
+**4. Seleccione un alias de modelo (o cree uno nuevo).**   
+**5. Seleccione "Ejecutar ahora" para lanzar la vectorización de sus datos o configure el planificador.**   
 
-To use the 4D Embedding Studio interface, you need to create at least one object attribute associated to a `4D.Vector` class in your datastore. This must be done at the database level (only storage attributes can be embeddings).
 
-In the Structure editor, add an Object field to the dataclass (table) whose entities you want to query using AI and enter ["4D.Vector" as class](https://developer.4d.com/docs/Develop/structure-fields#class).
+## Guía del usuario {#user-guide}
 
-#### Dirty-flag support
+### Configuración de la dataclass {#configuring-the-dataclass}
 
-In a production application, data is rarely static. If an embedding is based on an attribute value that has changed (e.g. a product description), it becomes obsolete and could no longer be relevant. By default, 4D automatically invalidates and flags for recalculation affected embeddings.
+Para utilizar la interfaz de 4D Embedding Studio, debe crear al menos un atributo objeto asociado a una clase `4D.Vector` en su datastore. Esto debe hacerse a nivel de la base de datos (solo los atributos de almacenamiento pueden ser embeddings).
 
-If you do not use a dirty-flag field (see below), 4D simply replaces any invalidated vector by `Null`. It is therefore no longer used in searches until its next calculation. This option is suitable for applications that prioritize strict consistency: it is better to return no results than to rely on an embedding that no longer matches the current data.
+En el editor de estructura, añada un campo Objeto a la dataclass (tabla) cuyas entidades desee consultar mediante IA e introduzca ["4D.Vector" como clase](https://developer.4d.com/docs/Develop/structure-fields#class). 
 
-Or, you can add a Boolean field named `<vectorName>_dirty` (e.g. "myVector_dirty") to the structure. In this case, when an update is required, this field is set to `True`, and the associated vector is retained until it is recalculated. Your application can then choose to continue using this vector temporarily or exclude it using a filter on `dirty = False`. The flag is cleared automatically after a successful save.
-This strategy promotes service continuity while allowing you to precisely identify vectors awaiting recalculation. If your business logic requires full control, you can also disable automatic invalidation and manage this lifecycle yourself.
+#### Soporte de dirty flag {#dirty-flag-support}
 
-*Note: Certain modifications, such as a model changes, require vectors to be replaced immediately.*
+En una aplicación de producción, los datos rara vez son estáticos. Si un embedding se basa en el valor de un atributo que ha cambiado (por ejemplo, la descripción de un producto), queda obsoleto y puede dejar de ser relevante. Por defecto, 4D invalida automáticamente los embeddings afectados y los marca para su recálculo.
 
-### Creating an embedding
+Si no utiliza un campo dirty flag (ver más abajo), 4D simplemente sustituye cualquier vector invalidado por `Null`. Por lo tanto, ya no se utiliza en las búsquedas hasta su próximo cálculo. Esta opción es adecuada para las aplicaciones que dan prioridad a la coherencia estricta: es mejor no devolver ningún resultado que basarse en un embedding que ya no corresponde a los datos actuales.
 
-When you select **Embedding Studio...** in the **Design** menu, the Embedding Studio window is displayed.
+O bien, puede añadir a la estructura un campo Booleano llamado `<vectorName>_dirty` (por ejemplo, "myVector_dirty"). En este caso, cuando se requiere una actualización, este campo se establece en `True` y el vector asociado se conserva hasta que se recalcule. Su aplicación puede entonces elegir seguir utilizando este vector temporalmente o excluirlo mediante un filtro sobre `dirty = False`. El flag se borra automáticamente tras un guardado correcto.
+Esta estrategia favorece la continuidad del servicio y le permite identificar con precisión los vectores que esperan ser recalculados. Si su lógica de negocio requiere un control total, también puede desactivar la invalidación automática y gestionar usted mismo este ciclo de vida.
 
-The list on the left side shows all `4D.Vector` class attributes defined in the datastore. You can add as many vector attributes as you want per dataclass.
+*Nota: ciertas modificaciones, como un cambio de modelo, requieren que los vectores se sustituyan inmediatamente.* 
 
-A check mark (✓) in the Dirty Flag column indicates that a [`<vectorName>_dirty` boolean field](#dirty-flag-support) is associated to the vector field.
 
-**Note:** Any change in the database structure will require that you restart the 4D application so that the 4D Embedding Studio lists up-to-date values.
+### Creación de un embedding {#creating-an-embedding}
 
-#### Writing a descriptive sentence
+Cuando selecciona **Embedding Studio...** en el menú **Diseño**, se muestra la ventana de Embedding Studio. 
 
-To create or edit an embedding, select the attribute to configure in this list and write the embedding definition in the "Descriptive sentence" area on the right side. Use the associated menu to build the sentence and to add references to dataclass available attributes with the `{attribute_name}` syntax.
+La lista de la izquierda muestra todos los atributos de clase `4D.Vector` definidos en el datastore. Puede añadir tantos atributos vector como desee por dataclass. 
 
-The sentence must build a text that describes the entity just like a human would do it. The embedding could then capturate the semantics and not only attribute values.
+Una marca de verificación (✓) en la columna Dirty Flag indica que un [campo booleano `<vectorName>_dirty`](#dirty-flag-support) está asociado al campo vector.  
 
-For example, for a `Product` dataclass with many attributes such as name and category, you could write:
+**Nota:** cualquier cambio en la estructura de la base de datos requerirá que reinicie la aplicación 4D para que 4D Embedding Studio liste valores actualizados.
+
+#### Redacción de una frase descriptiva {#writing-a-descriptive-sentence}
+
+Para crear o editar un embedding, seleccione el atributo a configurar en esta lista y escriba la definición del embedding en el área "Frase descriptiva" del lado derecho. Utilice el menú asociado para construir la frase y añadir referencias a los atributos disponibles de la dataclass con la sintaxis `{attribute_name}`. 
+
+La frase debe construir un texto que describa la entidad tal como lo haría una persona. El embedding podrá así capturar la semántica y no solo los valores de los atributos. 
+
+Por ejemplo, para una dataclass `Product` con muchos atributos como el nombre y la categoría, podría escribir: 
 "The {name} product is a {category} from the {brand} brand. Description: {description}. Key features: {features}."
 
 ![menu](../assets/en/embedding-studio/studio-interface.png)
 
-### Selección de un modelo
 
-Once you have defined your vector attribute, choose the model to use for generating the embedding. The list of models includes the **model aliases** you defined in the [Project Settings](https://developer.4d.com/docs/settings/ai#model-aliases).
+### Selección de un modelo {#selecting-a-model}
 
-The choice of model is important because it determines the relevance and quality of your embeddings. You’ll also need to provide this model with every query on the dataclass data so that the comparison is performed using the same model.
+Una vez que haya definido su atributo vector, elija el modelo que se utilizará para generar el embedding. La lista de modelos incluye los **alias de modelo** que definió en las [Propiedades del proyecto](https://developer.4d.com/docs/settings/ai#model-aliases). 
 
-### Auto-invalidate on save
+La elección del modelo es importante porque determina la relevancia y la calidad de sus embeddings. También deberá proporcionar este modelo en cada consulta sobre los datos de la dataclass para que la comparación se realice con el mismo modelo. 
 
-When this option is checked (default), embeddings are automatically invalidated when at least one of their definition attributes has been modified and the entity was successfully saved.
+### Invalidar automáticamente al guardar {#auto-invalidate-on-save}
 
-However, you might want to handle invalidation in a custom way using the [4D Embedding Studio API](#api-guide). In this case, uncheck this option to disable the automatic mechanism.
+Cuando esta opción está marcada (por defecto), los embeddings se invalidan automáticamente cuando al menos uno de los atributos de su definición ha sido modificado y la entidad se ha guardado correctamente. 
 
-### Calculating embeddings
+Sin embargo, es posible que desee gestionar la invalidación de forma personalizada utilizando la [API de 4D Embedding Studio](#api-guide). En este caso, desmarque esta opción para desactivar el mecanismo automático.
 
-Embeddings are calculated by sending a request to the AI model, which then returns the vectorization result, which is subsequently stored in the `4D.Vector` attribute in the dataclass. 4D automatically handles this operation and optimizes it by calculating only the necessary vectors. Each vector is processed independently. Thus, an error on one element does not interrupt the recalculation of the others. Elements that fail will be automatically retried during the next run. Recalculations are performed asynchronously, without blocking users.
+### Cálculo de embeddings {#calculating-embeddings}
 
-These calculations can be performed **on demand** or **scheduled at regular intervals** using the scheduler in the 4D Embedding Studio component.
+Los embeddings se calculan enviando una solicitud al modelo de IA, que devuelve el resultado de la vectorización, el cual se almacena a continuación en el atributo `4D.Vector` de la dataclass. 4D gestiona automáticamente esta operación y la optimiza calculando únicamente los vectores necesarios. Cada vector se procesa de forma independiente. Así, un error en un elemento no interrumpe el recálculo de los demás. Los elementos que fallen se reintentarán automáticamente en la siguiente ejecución. Los recálculos se realizan de forma asíncrona, sin bloquear a los usuarios.
+ 
+Estos cálculos pueden realizarse **bajo demanda** o **programarse a intervalos regulares** mediante el planificador del componente 4D Embedding Studio. 
 
-**Note:** You can also customize embedding calculations per dataclass or entity using the [4D Embedding Studio API](#api-guide).
+**Nota:** también puede personalizar los cálculos de embeddings por dataclass o por entidad utilizando la [API de 4D Embedding Studio](#api-guide).
 
-#### On demand
+#### Bajo demanda {#on-demand}
 
-To launch an embedding calculation, select **Run now** in the menu at the bottom of the 4D Embedding Studio window. This item is disabled if the datastore does not contain any embedding to calculate. When started, you can select **Cancel run** at any moment.
+Para lanzar un cálculo de embeddings, seleccione **Ejecutar ahora** en el menú situado en la parte inferior de la ventana de 4D Embedding Studio. Este elemento está desactivado si el datastore no contiene ningún embedding por calcular. Una vez iniciado, puede seleccionar **Cancelar ejecución** en cualquier momento. 
 
-#### Backups periódicos
+#### Planificador {#scheduler}
 
-You can configure the 4D Embedding Studio component scheduler to adjust the calculation frequency to suit your application’s needs.
+Puede configurar el planificador del componente 4D Embedding Studio para ajustar la frecuencia de cálculo a las necesidades de su aplicación. 
 
-**Important:** The scheduler needs a 4D worker process to run. You can start it manually for testing purposes (**Start now** button in the scheduler dialog box) but to make sure a worker is available every times the application opens, you need to configure it. Puede:
-
-- select the **Execute "On Host Database Event" method of the components** option in the [project Settings](https://developer.4d.com/docs/settings/security#options)
-- or write the following code in your startup code:
+**Importante:** el planificador necesita un proceso worker de 4D para ejecutarse. Puede iniciarlo manualmente con fines de prueba (botón **Iniciar ahora** en el cuadro de diálogo del planificador), pero para asegurarse de que haya un worker disponible cada vez que se abra la aplicación, debe configurarlo. Puede:
+- seleccionar la opción **Ejecutar el método "On Host Database Event" de los componentes** en las [Propiedades del proyecto](https://developer.4d.com/docs/settings/security#options)
+- o escribir el siguiente código en su código de inicio:
 
 ```4d
   //at startup
 cs.EmbeddingStudio.Scheduler.me.start()
 ```
 
-The scheduler allows you can set the time interval between two calculations. Select the tab corresponding to your needs and click **Save**.
+El planificador le permite definir el intervalo de tiempo entre dos cálculos. Seleccione la pestaña correspondiente a sus necesidades y haga clic en **Guardar**.
+- **Nunca**: el planificador está desactivado y nunca se ejecuta
+- **A intervalos regulares**: define el intervalo de tiempo entre cada cálculo a partir de una hora especificada. 
+- **Una vez al día**: el cálculo se realiza todos los días a una hora determinada.
 
-- **Never**: the scheduler is off and never runs
-- **At regular interval**: set the time interval between each calculation starting from a specified time.
-- **Once a day**: the calculation takes place every day at a specific time
-  starting from a specific time.
 
-### Building queries with embeddings
+### Creación de consultas con embeddings {#building-queries-with-embeddings}
 
-Once you have defined embeddings in your datastore, you can start [querying your dataclasses using AI-based features](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity). You just need to make sure that you use the same model for your embedding definition and in the query string.
+Una vez que haya definido embeddings en su datastore, puede empezar a [consultar sus dataclasses utilizando funcionalidades basadas en IA](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity). Solo debe asegurarse de utilizar el mismo modelo en la definición de su embedding y en la cadena de consulta.
 
-For example, assuming that:
+Por ejemplo, suponiendo que:
 
-• you have defined a `4D.Vector` attribute named "product_vector" in the Products dataclass using a sentence: "The {name} is in the {category} category. It has these {features} features and can be used for {usage}."  
-•	you want to find products that "can be used safely outside".
+• ha definido un atributo `4D.Vector` llamado "product_vector" en la dataclass Products utilizando la frase: "The {name} is in the {category} category. It has these {features} features and can be used for {usage}."  
+• desea encontrar los productos que "can be used safely outside". 
 
 Puede escribir:
 
@@ -145,17 +148,18 @@ var $products:=ds.Products.query("product_vector > :1 order by product_vector de
 
 ```
 
-If you use a dirty field, simply add a criterion to exclude vectors waiting to be recalculated:
+Si utiliza un campo dirty, simplemente añada un criterio para excluir los vectores que esperan ser recalculados:
 
 ```4d
 var $products:=ds.Products.query("product_vector > :1 and product_vector_dirty = false order by product_vector desc"; {vector : $vector})
 ```
 
-## API Guide
 
-### Quick start
+## Guía de la API {#api-guide}
 
-**1. Configure your vectors** in `Settings/embeddings.json`:
+### Inicio rápido {#quick-start-1}
+
+**1. Configure sus vectores** en `Settings/embeddings.json`:
 
 ```json
 {
@@ -172,7 +176,7 @@ var $products:=ds.Products.query("product_vector > :1 and product_vector_dirty =
 }
 ```
 
-**2. Run the full pipeline** (all definitions, all records):
+**2. Ejecute el pipeline completo** (todas las definiciones, todos los registros):
 
 ```4d
 var $p:=cs.EmbeddingStudio.Process.new()
@@ -183,29 +187,33 @@ If ($r.success)
 End if
 ```
 
-**3. Process a single entity on save** (e.g. in a trigger or REST hook):
+**3. Procese una sola entidad al guardar** (por ejemplo, en un trigger o un hook REST):
 
 ```4d
 var $p:=cs.EmbeddingStudio.Process.new()
 $p.processEntity($entity)
 ```
 
-### Class reference
 
-| Class                                           | Descripción                                                                                                                                                                            |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Process](Classes/Process.md)                   | Main orchestrator — entry point for all batch and entity operations.                                                                                                   |
-| [Scheduler](Classes/Scheduler.md)               | Automated recalculation scheduler — background task, force/cancel, and runtime status.                                                                                 |
-| [StudioEmbedder](Classes/StudioEmbedder.md)     | Renders and embeds on demand using your saved definitions — e.g. to build a search query vector. Nothing is persisted. |
-| [Settings](Classes/Settings.md)                 | Loads and saves the `embeddings.json` configuration file.                                                                                                              |
-| [Definition](Classes/Definition.md)             | Describes one vector field: dataclass, field name, model alias, and phrase template.                                                                   |
-| [Embedder](Classes/Embedder.md)                 | Thin wrapper around the AIKit embeddings API with retry/backoff logic.                                                                                                 |
-| [EmbedderResult](Classes/EmbedderResult.md)     | Typed wrapper normalizing API responses — vectors, usage metrics, rate-limit state.                                                                                    |
-| [ProcessResult](Classes/ProcessResult.md)       | Returned by every batch function — statistics and error breakdown.                                                                                                     |
-| [ProcessError](Classes/ProcessError.md)         | Typed entry in `ProcessResult.errors` — scope, severity, code, ref, message, retryable.                                                                                |
-| [ProcessErrorCode](Classes/ProcessErrorCode.md) | Singleton catalogue of machine-readable error codes and their default severity/retryability.                                                                           |
-| [Phrase](Classes/Phrase.md)                     | Lightweight `{variable}` template engine used to build text from entity attributes.                                                                                    |
 
-### Ver también
+### Referencia de clases {#class-reference}
 
-Blog post: [Vectorize your data effortlessly with 4D Embedding Studio](https://blog.4d.com/vectorize-your-data-effortlessly-with-4d-vector-studio)
+| Clase | Descripción |
+|---|---|
+| [Process](Classes/Process.md) | Orquestador principal: punto de entrada para todas las operaciones por lotes y por entidad. |
+| [Scheduler](Classes/Scheduler.md) | Planificador de recálculo automatizado: tarea en segundo plano, forzar/cancelar y estado en tiempo de ejecución. |
+| [StudioEmbedder](Classes/StudioEmbedder.md) | Genera y calcula embeddings bajo demanda utilizando sus definiciones guardadas, por ejemplo para construir el vector de una consulta de búsqueda. No se persiste nada. |
+| [Settings](Classes/Settings.md) | Carga y guarda el archivo de configuración `embeddings.json`. |
+| [Definition](Classes/Definition.md) | Describe un campo vector: dataclass, nombre del campo, alias de modelo y plantilla de frase. |
+| [Embedder](Classes/Embedder.md) | Envoltorio ligero de la API de embeddings de AIKit con lógica de reintento/backoff. |
+| [EmbedderResult](Classes/EmbedderResult.md) | Envoltorio tipado que normaliza las respuestas de la API: vectores, métricas de uso, estado de la limitación de velocidad. |
+| [ProcessResult](Classes/ProcessResult.md) | Devuelto por cada función por lotes: estadísticas y desglose de errores. |
+| [ProcessError](Classes/ProcessError.md) | Entrada tipada en `ProcessResult.errors`: ámbito, severidad, código, ref, mensaje, reintentable. |
+| [ProcessErrorCode](Classes/ProcessErrorCode.md) | Catálogo singleton de códigos de error legibles por máquina y su severidad/capacidad de reintento por defecto. |
+| [Phrase](Classes/Phrase.md) | Motor de plantillas `{variable}` ligero utilizado para construir texto a partir de los atributos de una entidad. |
+
+
+
+### Ver también {#see-also}
+
+Artículo del blog: [Vectorize your data effortlessly with 4D Embedding Studio](https://blog.4d.com/vectorize-your-data-effortlessly-with-4d-vector-studio)
