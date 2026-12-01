@@ -1,4 +1,4 @@
-﻿---
+---
 id: component-list
 title: COMPONENT LIST
 slug: /commands/component-list
@@ -45,6 +45,7 @@ Para maiores informações sobre componentes 4D, por favor consulte [esta págin
 ## Ver também 
 
 [PLUGIN LIST](../commands/plugin-list)  
+[Project dependencies](../commands/project-dependencies)
 
 ## Propriedades
 

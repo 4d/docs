@@ -73,6 +73,12 @@ A list of components being compiled is displayed in the Compiler window. If an e
 - Components with at least one warning can be unfolded to display the list of warnings.
 - Components wihout errors cannot be unfolded.
 
+:::note
+
+Se seus componentes precisarem ser compilados em uma ordem de dependência, considere usar o comando [`Project dependencies`](../commands/project-dependencies) com o comando [`Compile project`](../commands/compile-project) para organizar uma sequência ordenada de compilação de componentes.
+
+:::
+
 #### Requisitos
 
 To be eligible for compilation from the host project, a component must comply with the following requirements:
