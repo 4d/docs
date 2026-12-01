@@ -9,14 +9,14 @@ title: リリースノート
 
 #### ハイライト
 
-- More control over [drop-down lists](../FormObjects/dropdownList_Overview.md) look and feel:
-  - [new `popup` and `pull-down` flyout options](../FormObjects/properties_Display.md#flyout-mode); new [`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) and [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) commands.
-  - item attributes are now [customizable through properties](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries) like `selectable` or `color` and rendered on Windows (*Fluent UI*) and macOS; new *selectable* parameter supported by [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) and [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties).
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R6): 4D 21 R6 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2024/178/release-note-version-20r6/))。
+- [ドロップダウンリスト](../FormObjects/dropdownList_Overview.md) の見た目と感覚をより細かく制御できるようになりました:
+  - [新しい`popup` および `pull-down` フライアウトオプション](../FormObjects/properties_Display.md#フライアウトモード); 新しい[`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) および [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) コマンドが追加されました。
+  - 項目の属性は、例えば`selectable` あるいは `color` などは[プロパティを通してカスタマイズ可能](../FormObjects/dropdownList_Overview.md#オブジェクトエントリで項目をカスタマイズ) になり、Windows (*Fluent UI*) およびmacOS 上でレンダリングされるようになりました。また[`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) および [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties) コマンドにおいて新しい*selectable* 引数がサポートされるようになりました。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R6): 4D 21 R6 で修正されたバグのリストです)。
 
 #### 動作の変更
 
-- In a [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) or [hierachical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) used as a [drop-down list](../FormObjects/dropdownList_Overview.md), item attributes (style, color...) are now rendered on Windows (*Fluent UI*) and macOS. It was only supported with [menus](../Menus/overview.md) in previous releases.
+- In a [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) or [hierarchical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) used as a [drop-down list](../FormObjects/dropdownList_Overview.md), item attributes (style, color...) Windows (*Fluent UI*) およびmacOS でレンダリングされるようになりました。以前のリリースでは、[メニュー](../Menus/overview.md) においてのみサポートされていました。
 - [パーミッションの継承](../ORDA/privileges.md#継承されたパーミッション): 関数のパーミッションは、そのリストに含まれていない各アクションを、シングルトンまたはデータクラスから、その次にデータストアから継承するようになりました。また**promote** パーミッションは**execute** の権限を付与することはありません。以前は、権限のみが定義されていたシングルトン関数の**promote** パーミッションは、データストアの**execute** パーミッションへとフォールバックしていました。これは、データストア上で実行が許可されていた全てのセッション(例えばREST 経由など)に対して、制限された関数が公開されてしまう可能性がありました。昇格された関数を権限が呼び出せるようにするためには、関数の**execute** パーミッションに追加してください。
 
 ## 4D 21 R5
@@ -41,7 +41,7 @@ title: リリースノート
 - 多くのフォームオブジェクトにおいて利用可能な新しい["境界線カラー" プロパティ](../FormObjects/properties_BackgroundAndBorder.md#border-color)。 [`OBJECT SET RGB COLORS`](../commands/object-set-rgb-colors) および [`OBJECT GET RGB COLORS`](../commands/object-get-rgb-colors) コマンドは新しい*borderColor* 引数をサポートします。
 - 4Dメソッドまたはクラスを作成または開くときに4D コードエディターを開くかVS Code を開くかを自動的に決定する[新しい**コードエディター** 設定](../Preferences/methods.md#コードエディター)。
 - エンティティ内の埋め込みを作成および管理を可能にするのを手助けするための[新しい**4D Embedding Studio** コンポーネント](../embedding-studio/overview.md)。
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R5): 4D 21 R5 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2024/178/release-note-version-20r5/))。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R5): 4D 21 R5 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2026/254/release-note-version-21r5/))。
 
 #### 動作の変更
 
@@ -119,7 +119,7 @@ title: リリースノート
 - [コンポーネントのアイコンをカスタマイズできる](../Extensions/develop-components.md#custom-icon) ようになりました。
 - 4D AIKit component: 新しい [ファイル API](../aikit/Classes/OpenAIFilesAPI.md) クラスを使用することで **ファイルアップロード** 機能を実装できます。
 - [**デザインモードを検索**](../Project/search-replace.md#コンポーネント内を検索) および [**コンテンツを置換**](../Project/search-replace.md#コンテンツを置換) 機能は編集可能なコンポーネントをサポートするようになりました。
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R2): 4D 21 R2 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2023/349/release-note-version-20r2/))。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R2): 4D 21 R2 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2026/54/release-note-version-21r2/))。
 
 #### デベロッパー・プレビュー
 

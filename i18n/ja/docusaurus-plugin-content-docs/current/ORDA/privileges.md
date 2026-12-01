@@ -326,50 +326,50 @@ Qodly Studio for 4D においては、ログインモードはRoles and Privileg
 | 4D が無効なエントリをドロップした場合 | リソースは引き続き閉じられたままです                                                                                                                                                                                                                             | リソースはロックにフォールバックし、閉じられたままになります                                                                                        |
 | 重要                   | [強制ログイン](../REST/authUsers.md#force-login-mode) が使用されておらず、かつ[HTTP リクエストはんどら](../WebServer/http-request-handler.md) がログイン前に呼び出されていない限り、ログイン関数を含めて公開されているリソースへのアクセスを、一般的には`guest` などに明示的に付与します。このモードにおいては、Qodly Studio のロールレビューは現在不正確なものとなっています。 | ロックする権限を決して(管理者ロールを含めて)ロールに対して割り当ててはいけません。                                                         |
 
-Both approaches close access by default and follow the same inheritance and replacement rules. A lock privilege makes the lock visible in the editor; restricted mode requires no extra privilege.
+どちらのアプローチもデフォルトではアクセスを制限しており、同じ継承と置き換えのルールに従います。ロック権限はエディター内でロックが表示され、制限モードの場合には追加の権限は必要ありません。
 
-#### Open everything, restrict gradually
+#### 全てを解放して徐々に制限していく
 
-Set unrestricted mode (`"restrictedByDefault": false`), grant `guest` read access to `ds`, then restrict sensitive dataclasses with dataclass-level permissions.
+無制限モード(`"restrictedByDefault": false`) を設定し、`guest` に`ds` への読み取りアクセスを付与し、データクラスレベルのパーミッションで機密性の高井データクラスを制限します。
 
-Remember that [guest](#guest-privilege) permissions apply to every session. Without a lock privilege, an invalid entry dropped by 4D leaves the resource open in unrestricted mode.
+[ゲスト](#guest-権限) パーミッションは全てのセッションに適用されるということに注意してください。ロック機構なしでは、4D が無効なエントリをドロップした場合、リソースは無制限モードで開いたまになってしまいます。
 
 #### 推奨される設定{#recommended-configuration}
 
-Use these settings as a starting point:
+以下の設定を参考にしてください:
 
-- **Development**: Set both properties to `false` for easier access while developing and debugging. Apply restrictions gradually as needed.
-- **Production**: Set `restrictedByDefault` and [`forceLogin`](../REST/authUsers.md#force-login-mode) to `true` so that users must authenticate and resource access must be explicitly granted.
+- **開発段階**: 開発およびデバッグの際のアクセスをしやすくするために、両方のプロパティを`false` に設定してください。必要に応じて徐々に制限を適用していってください。
+- **製品環境(本番環境)**: `restrictedByDefault` および [`forceLogin`](../REST/authUsers.md#強制ログインモード) を `true` に設定し、ユーザーの認証を必須とし、またリソースへのアクセスは明示的に付与されなければならないように設定してください。
 
-## Permission errors
+## パーミッションエラー
 
 ### `Roles_Errors.json` ファイル
 
-4D parses `roles.json` at startup. Restart the application for changes to take effect.
+4D は`roles.json` を起動時に解析します。変更を適用するためにはアプリケーションを再起動してください。
 
-If parsing fails, 4D writes the errors to `Roles_Errors.json` in the project's [`Logs` folder](../Project/architecture.md#logs). It deletes this file after `roles.json` is corrected.
+解析に失敗した場合、4D はプロジェクトの[`Logs` フォルダ](../Project/architecture.md#logs)内の`Roles_Errors.json` ファイル内にエラーを記録します。このファイルは、`roles.json` が修正されると削除されます。
 
-Check at startup, especially in production, whether `Roles_Errors.json` exists. Its presence indicates a parsing error, and permissions may not be enforced as intended. たとえば、次のように書くことができます:
+起動時、特に製品環境(本番環境)においては、`Roles_Errors.json` が存在するかどうかをチェックするようにしてください。このファイルが存在する場合には解析エラーが起きたことを示唆し、パーミッションが想定通りに適用されていない可能性があります。たとえば、次のように書くことができます:
 
 ```4d title="/Sources/DatabaseMethods/onStartup.4dm"
 If (Not(File("/LOGS/"+"Roles_Errors.json").exists))
 ...
-Else // you can prevent the project to open
- ALERT("The roles.json file is malformed or contains inconsistencies, the application will quit.")
+Else // プロジェクトが開くのを拒否する
+ ALERT("roles.json ファイルが不正であるか不整合性が含まれているため、アプリケーションは終了します。")
  QUIT 4D
 End if
 ```
 
-Permission errors are returned as follows:
+パーミッションエラーは以下のように返されます:
 
-| パス                                    | read / create / update / drop refused                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | execute refused                                                                                                                               |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| REST                                  | HTTP 401 with message                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | **HTTP 500** with message (singleton: "Bad permission...") |
-| Code (web session) | Read: error 1557 (dataclass) or 1607 (attribute). Create: error 1608 when assigning an attribute to a new entity if create is restricted by a permission; in restricted mode without permission, `save()` returns `success: false` and `statusText: "Permission Error"`. Update/drop: error 1557 when loading the entity (both require read). | Error 1561                                                                                                                                    |
+| パス                                | 読み出し / 作成 / 更新 / 削除 が拒否された                                                                                                                                                                                                                                                                                                                                  | 実行が拒否された                                                                                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| REST                              | HTTP 401 (メッセージ付き)                                                                                                                                                                                                                                                                                                                       | メッセージ付きの**HTTP 500** (singleton: "Bad permission...") |
+| コード(Web セッション) | 読み出し: エラー1557 (データクラス) または 1607 (属性)。作成: 作成がパーミッションにより制限されている場合に、新規エンティティの属性に代入をしようとした場合にはエラー1608。パーミッションのない制限モードの場合、`save()` は`success: false` および `statusText: "Permission Error"`のエラーステータスを返します。更新/削除: エンティティをロードする際にエラー1557(どちらも読み出しが必要になります)。 | エラー 1561                                                                                                                                 |
 
 ## 例題
 
-This example grants a broad set of permissions through a `manager` privilege, while the `payroll` privilege grants read access to the sensitive `Salaries` dataclass.
+以下の例では`manager` 権限に対して幅広いパーミッションを付与する一方で、`payroll` 権限に対しては機密性の高い`Salaries` データクラスに対する読み出しアクセス権を付与します。
 
 ```json title="roles.json"
 {
@@ -404,7 +404,7 @@ This example grants a broad set of permissions through a `manager` privilege, wh
 
 ```
 
-Here are the resulting rules:
+この場合、結果は以下のルールに従います:
 
 | Session              | Read Salaries                                                                                 | Create Salaries                                                                    | Update/drop Salaries                          | Read other dataclasses |
 | -------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------- |

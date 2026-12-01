@@ -140,7 +140,7 @@ RB-1762-1
 
 [OBJECT Get format](../commands/object-get-format) - [OBJECT SET FORMAT](../commands/object-set-format)
 
-## Flyout mode
+## フライアウトモード
 
 This property allows you to specify how a [Drop down list](./dropdownList_Overview.md) will be displayed at runtime.
 
@@ -152,22 +152,13 @@ On Windows, this property is only supported with [**Fluent UI** rendered forms](
 
 Three flyout mode options are available. For example, with this drop-down menu:
 
-変数が 1 のとき、列は昇順で並べ替えられており、並べ替え矢印が表示されています。
-![](../assets/en/FormObjects/dropdown-1.png)  
-![](../assets/en/FormObjects/sorticon1.png)  
-![](../assets/en/FormObjects/sorticon1.png)
+![](../assets/en/FormObjects/dropdown-1.png)
 
 - **Pop-up** - The drop-down list overlaps the area and moves up or down depending on the selected value.  
-  変数が 1 のとき、列は昇順で並べ替えられており、並べ替え矢印が表示されています。
-  ![](../assets/en/FormObjects/dropdown-2.png)  
-  ![](../assets/en/FormObjects/sorticon1.png)  
-  ![](../assets/en/FormObjects/sorticon1.png)
+  ![](../assets/en/FormObjects/dropdown-2.png)
 
 - **Pull-down** - The drop-down list always opens below the area, whatever the selected value. The current value stays visible.
-  変数が 1 のとき、列は昇順で並べ替えられており、並べ替え矢印が表示されています。
-  ![](../assets/en/FormObjects/dropdown-3.png)  
-  ![](../assets/en/FormObjects/sorticon1.png)  
-  ![](../assets/en/FormObjects/sorticon1.png)
+  ![](../assets/en/FormObjects/dropdown-3.png)
 
 - **Automatic (legacy)** mode (default) - When this options is selected, the flyout mode depends on the OS and the [data source type](./dropdownList_Overview.md#drop-down-list-types) of the drop-down menu:
   - on Windows, hierarchical lists always use pull-down mode and non-hierarchical lists or other datasource types always use pop-up mode;

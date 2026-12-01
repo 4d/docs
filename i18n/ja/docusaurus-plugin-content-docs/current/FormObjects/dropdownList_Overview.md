@@ -86,7 +86,7 @@ Form.myDrop.currentValue //"oranges"
 Form.myDrop.index //3
 ```
 
-### Customizing items with object entries
+### オブジェクトエントリで項目をカスタマイズ
 
 :::note 互換性
 
@@ -173,10 +173,7 @@ Form.myDrop.currentValue:="Select a level"
 
 ユーザーによって項目が選択されると:
 
-変数が 1 のとき、列は昇順で並べ替えられており、並べ替え矢印が表示されています。
-![](../assets/en/FormObjects/dropdown-example-2.png)  
-![](../assets/en/FormObjects/sorticon1.png)  
-![](../assets/en/FormObjects/sorticon1.png)
+![](../assets/en/FormObjects/dropdown-example-2.png)
 
 ```4d
 //Form.myDrop.currentValue = "Normal"

@@ -221,28 +221,28 @@ La paleta Inspector muestra las propiedades de la estructura.
 
 Se pueden definir las siguientes propiedades:
 
-- **Background Picture:** You can add or modifiy the background picture used as well as its display format. To add or modify the picture, click on the **Open** button or right-click in the preview area and choose **Open** from the context menu; then select the file containing the picture to be displayed. You can use any picture format. The selected picture is displayed immediately in the preview area and in the editor window.
-  To change the display format of the picture, choose a value from the Picture Format menu. The formats provided are the standard picture display formats of 4D.
-  To delete a custom picture, click on the **Clear** button or right-click in the preview area and choose **Clear** from the context menu.
-- **Fill Color:** You can change the color used for the background of the editor window. To do this, click in the color selection area and choose a color from the selection menu.
+- **Imagen de fondo:** puede añadir o modificar la imagen de fondo utilizada, así como su formato de visualización. Para añadir o modificar la imagen, haga clic en el botón **Abrir** o haga clic derecho en el área de vista previa y elija **Abrir** del menú contextual; luego seleccione el archivo que contiene la imagen a mostrar. Puede utilizar cualquier formato de imagen. La imagen seleccionada se muestra inmediatamente en el área de vista previa y en la ventana del editor.
+  Para cambiar el formato de visualización de la imagen, seleccione un valor en el menú de formatos de imagen. Los formatos que se ofrecen son los formatos de visualización de imágenes estándar de 4D.
+  Para eliminar una imagen personalizada, haga clic en el botón **Limpiar** o haga clic derecho en el área de vista previa y seleccione **Limpiar** del menú contextual.
+- **Color de fondo:** puede cambiar el color usado para el fondo de la ventana del editor. Para ello, haga clic en el área de selección de colores y elija un color en el menú de selección.
 - **Default Font:** To change the default font used for table and field names, choose a value from this menu. You can also use the Size menu to change the default font size.
 
 ## Buscar en la estructura
 
-4D lets you carry out searches directly in the Structure editor window. Searches can be among the following elements:
+4D le permite realizar búsquedas directamente en la ventana del editor de estructuras. Las búsquedas pueden estar entre los siguientes elementos:
 
-- Table names and/or field names
-- Table numbers
+- Nombres de tablas y/o nombres de campos
+- Números de tabla
 
-To perform a search, enter a text or table number in the **Search** field of the Structure editor. As you type, a bar appears below where you can specify search options:
+Para realizar una búsqueda, introduzca un texto o un número de tabla en el campo **Buscar** del editor de estructuras. A medida que escribe, aparece una barra debajo donde puede especificar las opciones de búsqueda:
 
 ![](../assets/en/Develop/structure-search.png)
 
-- **Scope**: *Tables & fields* or *Tables* (i.e. tables only).
-- **Types**:
-  - *Contains* (default): typing "le" finds "Table", "Letter", etc.
-  - *Starts with*: typing "pa" finds "paper", "paid", but not "repair".
-  - *Number*: typing "2" finds tables numbered 2, 12, 20, etc.
+- **Alcance**: *Tablas y campos* o *Tablas* (es decir, sólo tablas).
+- **Tipos**:
+  - *Contiene* (por defecto): tecleando "le" encuentra "Table", "Letter", etc.
+  - *Comienza por*: escribir "pa" encuentra "papel", "pagado", pero no "reparar".
+  - *Número*: tecleando "2" encuentra tablas numeradas 2, 12, 20, etc.
 
-Searches are performed in real time as you type. Tables and fields that match are highlighted. If nothing is found, the search area turns red. To exit **Search** mode, click the **X** button in the search bar or delete all the characters in the search area.
+Las búsquedas se realizan en tiempo real a medida que escribe. Las tablas y los campos que coinciden aparecen resaltados. Si no se encuentra nada, el área de búsqueda se vuelve roja. Para salir del modo **Buscar**, haga clic en el botón **X** de la barra de búsqueda o elimine todos los caracteres del área de búsqueda.
 

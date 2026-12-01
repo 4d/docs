@@ -73,40 +73,39 @@ Exemple :
 
 ```
 
-Le bloc de commentaires respecte les règles suivantes :
+Le bloc de commentaires est régi par les règles suivantes :
 
-- It is made of `//` lines and/or a `/* */` block. Each line of a `/* */` block is handled like a `//` line, and the `/*` and `*/` markers are not displayed.
-- Dans le cas d'une fonction de classe ou d'un constructeur, le commentaire doit être placé immédiatement au-dessus de la déclaration. A blank line between the comment block and the declaration breaks the association: only the signature is displayed.
-- Each comment block is associated only with the next declaration, even when it is written right after the code of the previous function.
-- Only the saved code is read: after you edit a comment, the code assistance shows the new text once the class is saved.
-- The text is displayed as plain text: Markdown markers such as `**` or `*` are shown as written.
+- Il est composé de lignes `//` et/ou d'un bloc `/* */`. Chaque ligne d'un bloc `/* */` est traitée comme une ligne `//`, et les marqueurs `/*` et `*/` ne s'affichent pas.
+- Dans le cas d'une fonction de classe ou d'un constructeur, le commentaire doit être placé immédiatement au-dessus de la déclaration. Une ligne vide entre le bloc de commentaires et la déclaration rompt cette association : seule la signature s'affiche.
+- Chaque bloc de commentaires n'est associé qu'à la déclaration suivante, même s'il est écrit juste après le code de la fonction précédente.
+- Seul le code enregistré est pris en compte : lorsque vous modifiez un commentaire, l'aide à la rédaction affiche le nouveau texte seulement une fois la classe enregistrée.
+- Le texte s'affiche sous forme de texte brut : les balises Markdown telles que `**` ou `*` s'affichent telles qu'elles ont été saisies.
 
 #### Exemple 1
 
-You want to document a function and its parameter so that they are displayed in the code editor:
+Vous souhaitez documenter une fonction et ses paramètres afin qu'ils s'affichent dans l'éditeur de code :
 
 ```4d
-// Class: Invoice
+// Classe : Invoice
 
-// Returns the price with taxes
-// The rate is a percentage
-// $rate: tax rate to apply (20 for 20%)
+// Renvoie le prix TTC
+// $rate: taux de taxe à appliquer (20 pour 20 %)
 Function priceWithTaxes($rate : Real) : Real
 	return This.price*(1+($rate/100))
 ```
 
-When you type `$invoice.priceWithTaxes(` in a method, the help displays the signature with:
+Lorsque vous tapez `$invoice.priceWithTaxes(` dans une méthode, l'aide affiche la signature avec :
 
 ```
-Returns the price with taxes
-The rate is a percentage
+Renvoie le prix TTC
+Le taux est taxe en pourcentage
 
-$rate: tax rate to apply (20 for 20%)
+$rate: taux de taxe à appliquer (20 pour 20 %)
 ```
 
 #### Exemple 2
 
-You want to document a class constructor with a `/* */` block:
+Vous souhaitez documenter le constructeur d'une classe à l'aide d'un bloc `/* */` :
 
 ```4d
 // Class: Counter
@@ -128,10 +127,6 @@ Vous pouvez afficher :
 ![tips](../assets/en/Concepts/comments-tips.png)
 
 ## Commentaires pour des fonctionnalités spécifiques
-
-### Outil MCP
-
-Lorsqu'une fonction est publiée en tant qu'**outil MCP** (*MCP tool*), ses commentaires servent à fournir une [description du code de l'outil MCP](../WebServer/mcp-server.md#describing-the-tools), y compris les balises de comportement MCP.
 
 ### Marqueurs de navigation dans le code
 
