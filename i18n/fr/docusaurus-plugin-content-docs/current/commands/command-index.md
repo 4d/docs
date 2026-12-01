@@ -884,6 +884,7 @@ title: Commandes par nom
 [`Process info`](../commands/process-info) - **nouveau 4D 20 R7**<br/>
 [`Process number`](../commands/process-number) - **modifié 4D 20 R7**<br/>
 [`Process state`](../commands/process-state)<br/>
+[`Project dependencies`](../commands/project-dependencies) **nouveau 4D 21 R6**<br/>
 [`PUSH RECORD`](../commands/push-record)<br/>
 
 <a id="Q"><b>Q</b></a>

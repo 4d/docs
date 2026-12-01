@@ -45,6 +45,7 @@ Pour plus d'informations sur les composants 4D, reportez-vous à [cette page](..
 ## Voir aussi 
 
 [PLUGIN LIST](../commands/plugin-list)  
+[Project dependencies](../commands/project-dependencies)
 
 ## Propriétés
 

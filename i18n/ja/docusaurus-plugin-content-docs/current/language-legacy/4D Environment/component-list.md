@@ -45,6 +45,7 @@ displayed_sidebar: docs
 ## 参照 
 
 [PLUGIN LIST](../commands/plugin-list)  
+[Project dependencies](../commands/project-dependencies)
 
 ## プロパティ
 
