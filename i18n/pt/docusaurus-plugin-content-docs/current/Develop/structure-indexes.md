@@ -21,16 +21,19 @@ Campos indexados são exibidos em **negrito** no editor de Estrutura.
 
 ## Tipos de índices
 
-O 4D oferece diferentes tipos de índices. A escolha entre os diferentes tipos geralmente depende do resultado esperado e do tipo de dado presente no campo. Existem quatro tipos principais de índices:
+O 4D oferece diferentes tipos de índices. A escolha entre os diferentes tipos geralmente depende do resultado esperado e do tipo de dado presente no campo. Existem vários tipos principais de índices:
 
-- **Índices padrão:** São índices de campo único usados para acelerar operações padrão de banco de dados (buscas e ordenações). O 4D permite que você escolha a arquitetura interna desse tipo de índice (exceto para campos Object): B-Tree ou Cluster B-Tree.
-- **Índices compostos:** Este índice armazena os valores combinados de dois ou mais campos que frequentemente são buscados juntos, por exemplo LastName+FirstName.
+- **Índices padrão:** São índices de campo único usados para acelerar operações padrão de banco de dados (buscas e ordenações). 
+- **Índices compostos:** Estes índices armazenam os valores combinados de dois ou mais campos que frequentemente são buscados juntos, por exemplo LastName+FirstName.
 - **Índices de palavras-chave:** Esses índices estão disponíveis apenas para campos dos tipos Alpha, Text e Picture. Eles são destinados a facilitar buscas rápidas dentro de textos ou, no caso de imagens, entre as palavras-chave associadas às imagens.
-- **Índices vetoriais**: Esses índices são projetados para acelerar consultas baseadas em IA em campos Object que armazenam [embeddings](./field-properties.md#4dvector-class).  
+- **Índices padrão de Object:** Apenas para campos do tipo Object. Esses índices armazenam todos os caminhos em campos Object.
+- **Índices vetoriais**: Apenas para campos do tipo Object. Esses índices são projetados para acelerar consultas baseadas em IA em campos Object que armazenam [embeddings](./field-properties.md#4dvector-class).  
 
 ### Índices padrão
 
-Um índice padrão é destinado a acelerar operações de banco de dados (um índice padrão refere-se a um índice genérico, em oposição a um índice de palavras-chave ou composto). O 4D oferece dois tipos de arquiteturas para índices padrão: B-Tree e Cluster B-Tree.
+Um índice padrão é destinado a acelerar operações de banco de dados (um *índice padrão* refere-se a um índice genérico, em oposição a um *índice de palavras-chave* ou *índice composto*, que são especializados).
+
+Para índices padrão associados a dados escalares, o 4D oferece dois tipos de arquiteturas: B-Tree e Cluster B-Tree.
 
 - **B-Tree:** Índice padrão do tipo B-Tree. Este tipo de índice multipropósito atende à maioria das necessidades de indexação.
 - **Cluster B-Tree:** Índice do tipo B-Tree usando clusters. Esta arquitetura é mais eficiente quando o índice não contém um grande número de chaves, ou seja, quando os mesmos valores ocorrem frequentemente nos dados.
@@ -41,8 +44,9 @@ Um índice B-Tree associado a um campo do tipo Text armazena os primeiros 1024 c
 
 :::
 
-Ao escolher a arquitetura do índice, o 4D também oferece a opção Automático. Nesse caso, o 4D seleciona automaticamente a arquitetura de acordo com o tipo de dado em questão.
-A opção **Automático** é a única disponível para campos do tipo Object, exceto se você associar uma classe 4D.Vector ao campo ([veja abaixo](#vector-index)). De fato, com a opção **Automático**, todos os caminhos de atributos são indexados automaticamente.
+Ao selecionar um índice para campos de dados escalares, o 4D também oferece a opção **Automático**. Nesse caso, o 4D seleciona automaticamente a arquitetura de acordo com o tipo de dado em questão.
+
+
 
 ### Índices compostos
 
@@ -52,7 +56,7 @@ O 4D aproveita automaticamente os índices compostos durante consultas e ordena�
 
 No editor de estrutura, índices compostos só podem ser criados usando a caixa de diálogo de criação de índice. Para uma descrição detalhada dessa caixa de diálogo, consulte a seção “Criando um índice” abaixo.
 
-### Índice de palavras-chave
+### Índices de palavras-chave
 
 Você pode usar um tipo específico de índice com campos Alpha, Text e Picture: um índice de palavras-chave.
 
@@ -74,6 +78,11 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 Isso funciona da mesma forma para todos os comandos de consulta e ordenação: [`QUERY BY FORMULA`](../commands/query-by-formula), [`QUERY SELECTION`](../commands/query-selection), [`ORDER BY`](../commands/order-by), etc.
 
 
+### Índice padrão de Object
+
+O índice padrão de Object está disponível para qualquer campo do tipo Object, independentemente de o campo ter uma classe definida ou não. Quando selecionado, todos os caminhos de atributos são indexados automaticamente.
+
+
 ### Índice vetorial
 
 Um índice vetorial pode ser associado a um campo do tipo Object que foi configurado como uma [classe](./field-properties.md#4dvector-class) `4D.Vector`. Nesse caso, as seguintes opções estão disponíveis:
@@ -83,9 +92,14 @@ Um índice vetorial pode ser associado a um campo do tipo Object que foi configu
 - **Cosine**: o índice vetorial é otimizado para cálculos de [similaridade cosseno](../API/VectorClass.md#understanding-the-different-vector-computations).
 - **Dot**: o índice vetorial é otimizado para cálculos de [similaridade por produto escalar](../API/VectorClass.md#understanding-the-different-vector-computations).
 - **Euclidean**: o índice vetorial é otimizado para cálculos de [distância euclidiana](../API/VectorClass.md#understanding-the-different-vector-computations).
-- **Automatic**: tipo padrão de índice para campo Object ([veja acima](#standard-indexes)). Você pode selecionar esse tipo de índice para tratar vetores nulos, ele será usado automaticamente nesse caso.
 
 Você pode selecionar um ou mais tipos de índice para seus campos vetoriais, o índice apropriado será usado automaticamente dependendo do cálculo realizado. Por razões de otimização, recomenda-se selecionar apenas os tipos de índice necessários.
+
+:::tip
+
+Selecionar o índice [**Padrão de Object**](#object-standard) além do(s) índice(s) vetorial(is) pode acelerar significativamente o processamento, especialmente quando o campo contém vetores nulos.
+
+:::
 
 
 :::tip Post relacionado no blog
@@ -110,7 +124,7 @@ O botão ![](../assets/en/Develop/index-list.png) da barra de ferramentas no edi
 
 A Lista de Índices pode ser usada para visualizar as principais propriedades dos índices:
 
-- **Tipo:** Tipo de índice. Cada tipo de índice (B-tree, Cluster B-tree, Keyword, Euclidean, Cosine, Dot) é representado por um ícone diferente.  
+- **Tipo:** Tipo de índice. Cada tipo de índice (Automático, B-tree, Cluster B-tree, Keyword, Padrão de Object, Euclidean, Cosine, Dot) é representado por um ícone diferente.  
 - **Descrição:** Tabela e campo(s) do índice. Para um índice composto, esta lista contém todos os campos do índice.  
 - **Nome:** Nome do índice. Esta propriedade é usada em particular pelos comandos da linguagem. Você pode alterar ou adicionar um nome de índice clicando duas vezes nesta coluna.
 
@@ -127,15 +141,15 @@ Dois comandos adicionais estão disponíveis no menu associado ao botão de ferr
 
 Para criar um **índice padrão** diretamente:
 
-1. Selecione um campo e escolha um valor no menu "Índice" da **paleta do Inspetor**. 
-**OU**  
+1. Selecione um campo e escolha um valor no menu "Índice" da **paleta do Inspetor**.   
+**OU**   
 Clique com o botão direito no campo e selecione um valor no submenu **Índice>** do menu de contexto.
 
 Para criar um **índice composto** ou qualquer outro tipo de índice usando a caixa de diálogo de criação de índice:
 
-1. Selecione vários campos mantendo pressionada a tecla **Shift** (para seleção adjacente) ou **Ctrl** (Windows) ou **Command** (macOS) e clique com o botão direito em um dos campos e selecione **Novo Índice Composto...** no menu de contexto.
-**OU**  
-Selecione **Novo Índice...** no menu de contexto da tabela ou selecione **Índice** no menu de adicionar objetos da barra de ferramentas do editor de Estrutura.  
+1. Selecione vários campos mantendo pressionada a tecla **Shift** (para seleção adjacente) ou **Ctrl** (Windows) ou **Command** (macOS) e clique com o botão direito em um dos campos e selecione **Novo Índice Composto...** no menu de contexto.   
+**OU**   
+Selecione **Novo Índice...** no menu de contexto da tabela ou selecione **Índice** no menu de adicionar objetos da [barra de ferramentas do editor de Estrutura](./structure-editor.md#toolbar).  
 
 
 
@@ -150,7 +164,7 @@ Ela contém os seguintes elementos:
 - **Tipo:** Menu de seleção para o tipo de índice a ser criado. Se você mantiver a opção "Automático", o 4D escolherá automaticamente o tipo de índice de acordo com o conteúdo do campo.  
 - **Lista de Campos:** Esta área é usada para especificar o(s) campo(s) associado(s) ao índice. Pode conter um campo por padrão, dependendo da seleção atual no editor.
 
-Para adicionar um campo ao índice, clique no botão **[+]**. A lista de campos da tabela selecionada será exibida para que você possa indicar o campo a ser adicionado ao índice.
+Para adicionar um campo ao índice, clique no botão **[+]**. Os campos da tabela selecionada que são compatíveis com o tipo de índice selecionado serão listados para que você possa escolher o campo a ser adicionado ao índice.
 
 - Se você quiser criar um índice composto, adicione cada campo a ser incluído no índice sucessivamente. Uma vez que a lista esteja completa, você pode reordenar os campos usando os botões de seta ou arrastando e soltando.  
 - Se você criar um índice composto baseado em campos de chave primária, certifique-se de colocar os campos na mesma ordem na chave primária e no índice.  
@@ -164,11 +178,13 @@ Depois que o índice estiver configurado, clique em **OK** para gerar o índice.
 
 Você pode excluir índices que não são mais úteis a qualquer momento. Isso pode ser feito diretamente no editor de Estrutura ou usando a janela [Lista de Índices](#index-list).
 
-Para excluir um índice padrão no editor de Estrutura:
+Para excluir um índice padrão no editor de Estrutura
 
-1. Selecione o campo associado ao índice que deseja excluir e escolha **Nenhum** ou desmarque a opção **Índice de Palavras-chave** (para um índice de palavras-chave) no menu Índice da **paleta do Inspetor**
-**OU**  
-Clique com o botão direito no campo associado ao índice e escolha **Nenhum** ou desmarque a opção **Palavras-chave** no submenu **Índice>** do menu de contexto.
+1. Clique com o botão direito no campo associado ao índice que deseja excluir e desmarque o nome do índice correspondente no submenu **Índice>** do menu de contexto.   
+**OU**    
+Clique duas vezes no campo associado ao índice e escolha **Nenhum** no menu Padrão ou desmarque a opção de índice correspondente.
+
+Índices associados a campos **Únicos** não podem ser excluídos diretamente, você deve primeiro desmarcar o atributo **Único** para o campo.
 
 A exclusão (e visualização) de um índice composto só pode ser feita a partir da janela Lista de Índices, veja acima.
 
