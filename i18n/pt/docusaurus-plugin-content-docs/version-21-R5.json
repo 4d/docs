@@ -1,7 +1,7 @@
 {
   "version.label": {
-    "message": "Próximo",
-    "description": "The label for version current"
+    "message": "21 R5 BETA",
+    "description": "The label for version 21-R5"
   },
   "sidebar.docs.category.Getting Started": {
     "message": "Começando",
@@ -32,7 +32,7 @@
     "description": "The label for category 'Debugging' in sidebar 'docs'"
   },
   "sidebar.docs.category.Settings": {
-    "message": "Settings",
+    "message": "Propriedades",
     "description": "The label for category 'Settings' in sidebar 'docs'"
   },
   "sidebar.docs.category.Preferences": {
@@ -484,15 +484,15 @@
     "description": "The generated-index page description for category Qodly Studio in sidebar docs"
   },
   "sidebar.docs.category.REST API": {
-    "message": "REST API",
+    "message": "API REST",
     "description": "The label for category 'REST API' in sidebar 'docs'"
   },
   "sidebar.docs.category.REST API.link.generated-index.title": {
-    "message": "REST API",
+    "message": "API REST",
     "description": "The generated-index page title for category 'REST API' in sidebar 'docs'"
   },
   "sidebar.docs.category.REST API.link.generated-index.description": {
-    "message": "Exposing your datastore to REST and using the REST API.",
+    "message": "Expondo seu datastore em REST e usando a API REST.",
     "description": "The generated-index page description for category 'REST API' in sidebar 'docs'"
   },
   "sidebar.docs.category.Exposing your datastore in REST": {
@@ -556,7 +556,7 @@
     "description": "The label for category 'Data Security' in sidebar 'docs'"
   },
   "sidebar.docs.category.Database Methods": {
-    "message": "Database Methods",
+    "message": "Métodos base",
     "description": "The label for category 'Database Methods' in sidebar 'docs'"
   },
   "sidebar.docs.category.Date and Time": {
@@ -860,7 +860,7 @@
     "description": "The generated-index page title for category Data Security in sidebar docs"
   },
   "sidebar.docs.category.Database Methods.link.generated-index.title": {
-    "message": "Database Methods",
+    "message": "Métodos base",
     "description": "The generated-index page title for category 'Database Methods' in sidebar 'docs'"
   },
   "sidebar.docs.category.Date and Time.link.generated-index.title": {
@@ -1148,11 +1148,11 @@
     "description": "The label for the doc item 'Labels' in sidebar 'docs', linking to the doc Desktop/labels"
   },
   "sidebar.docs.category.Project & IDE": {
-    "message": "Project & IDE",
+    "message": "Projeto & IDE",
     "description": "The label for category 'Project & IDE' in sidebar 'docs'"
   },
   "sidebar.docs.category.Project & IDE.link.generated-index.title": {
-    "message": "Project & IDE",
+    "message": "Projeto & IDE",
     "description": "The generated-index page title for category 'Project & IDE' in sidebar 'docs'"
   },
   "sidebar.docs.category.Code & Methods": {
@@ -1160,15 +1160,15 @@
     "description": "The label for category 'Code & Methods' in sidebar 'docs'"
   },
   "sidebar.docs.category.Application Preferences": {
-    "message": "Application Preferences",
+    "message": "Preferências da aplicação",
     "description": "The label for category 'Application Preferences' in sidebar 'docs'"
   },
   "sidebar.docs.category.Commands by theme": {
-    "message": "Commands by theme",
+    "message": "Comandos por tema",
     "description": "The label for category 'Commands by theme' in sidebar 'docs'"
   },
   "sidebar.docs.category.Commands by theme.link.generated-index.title": {
-    "message": "Commands by theme",
+    "message": "Comandos por tema",
     "description": "The generated-index page title for category 'Commands by theme' in sidebar 'docs'"
   },
   "sidebar.docs.category.Extensions.link.generated-index.title": {
@@ -1176,15 +1176,15 @@
     "description": "The generated-index page title for category 'Extensions' in sidebar 'docs'"
   },
   "sidebar.docs.category.Extending 4D applications": {
-    "message": "Extending 4D applications",
+    "message": "Extensão das aplicações 4D",
     "description": "The label for category 'Extending 4D applications' in sidebar 'docs'"
   },
   "sidebar.docs.category.Document Elements": {
-    "message": "Document Elements",
+    "message": "Elementos do documento",
     "description": "The label for category 'Document Elements' in sidebar 'docs'"
   },
   "sidebar.docs.category.Document Elements.link.generated-index.title": {
-    "message": "Document Elements",
+    "message": "Elementos do documento",
     "description": "The generated-index page title for category 'Document Elements' in sidebar 'docs'"
   },
   "sidebar.docs.link.4D Qodly Pro": {
@@ -1204,7 +1204,7 @@
     "description": "The label for link 'Build4D' in sidebar 'docs', linking to 'https://github.com/4d/Build4D'"
   },
   "sidebar.docs.doc.Log Files": {
-    "message": "Log Files",
+    "message": "Arquivos de log",
     "description": "The label for the doc item 'Log Files' in sidebar 'docs', linking to the doc Debugging/debugLogFiles"
   },
   "sidebar.docs.category.form-events-commands": {
@@ -1272,11 +1272,11 @@
     "description": "The label for category 'Commands' in sidebar 'docs'"
   },
   "sidebar.docs.category.import-export-writepro": {
-    "message": "Import and Export",
+    "message": "Importação e exportação",
     "description": "The label for category 'Import and Export' in sidebar 'docs'"
   },
   "sidebar.docs.category.import-export-writepro.link.generated-index.title": {
-    "message": "Import and Export",
+    "message": "Importação e exportação",
     "description": "The generated-index page title for category 'Import and Export' in sidebar 'docs'"
   },
   "sidebar.docs.category.WritePro-commands": {
@@ -1292,15 +1292,15 @@
     "description": "The label for the doc item 'Sessions' in sidebar 'docs', linking to the doc Desktop/desktop-sessions"
   },
   "sidebar.docs.category.Exploring Projects": {
-    "message": "Exploring Projects",
+    "message": "Explorando projetos",
     "description": "The label for category 'Exploring Projects' in sidebar 'docs'"
   },
   "sidebar.docs.category.Database Structure": {
-    "message": "Database Structure",
+    "message": "Estrutura da base de dados",
     "description": "The label for category 'Database Structure' in sidebar 'docs'"
   },
   "sidebar.docs.category.Methods & Classes": {
-    "message": "Methods & Classes",
+    "message": "Métodos e classes",
     "description": "The label for category 'Methods & Classes' in sidebar 'docs'"
   },
   "sidebar.docs.category.4D-Environment-key": {
@@ -1324,7 +1324,7 @@
     "description": "The label for category 'Boolean' in sidebar 'docs'"
   },
   "sidebar.docs.category.Cache-Management-key": {
-    "message": "Cache Management",
+    "message": "Gerenciamento de cache",
     "description": "The label for category 'Cache Management' in sidebar 'docs'"
   },
   "sidebar.docs.category.Collections-key": {
@@ -1336,7 +1336,7 @@
     "description": "The label for category 'Communications' in sidebar 'docs'"
   },
   "sidebar.docs.category.Compiler-key": {
-    "message": "Compiler",
+    "message": "Compilador",
     "description": "The label for category 'Compiler' in sidebar 'docs'"
   },
   "sidebar.docs.category.Data-Entry-key": {
@@ -1352,7 +1352,7 @@
     "description": "The label for category 'Date and Time' in sidebar 'docs'"
   },
   "sidebar.docs.category.Design-Object-Access-key": {
-    "message": "Design Object Access",
+    "message": "Acesso a objetos de design",
     "description": "The label for category 'Design Object Access' in sidebar 'docs'"
   },
   "sidebar.docs.category.Drag-and-Drop-key": {
@@ -1364,7 +1364,7 @@
     "description": "The label for category 'Entry Control' in sidebar 'docs'"
   },
   "sidebar.docs.category.File-and-Folder-key": {
-    "message": "File and Folder",
+    "message": "Arquivo e pasta",
     "description": "The label for category 'File and Folder' in sidebar 'docs'"
   },
   "sidebar.docs.category.Form-Events-key": {
@@ -1380,11 +1380,11 @@
     "description": "The label for category 'Formulas' in sidebar 'docs'"
   },
   "sidebar.docs.category.Graphs-key": {
-    "message": "Graphs",
+    "message": "Gráficos",
     "description": "The label for category 'Graphs' in sidebar 'docs'"
   },
   "sidebar.docs.category.Hierarchical-Lists-key": {
-    "message": "Hierarchical Lists",
+    "message": "Listas hierárquicas",
     "description": "The label for category 'Hierarchical Lists' in sidebar 'docs'"
   },
   "sidebar.docs.category.HTTP-key": {
@@ -1392,7 +1392,7 @@
     "description": "The label for category 'HTTP' in sidebar 'docs'"
   },
   "sidebar.docs.category.Import-and-Export-key": {
-    "message": "Import and Export",
+    "message": "Importação e exportação",
     "description": "The label for category 'Import and Export' in sidebar 'docs'"
   },
   "sidebar.docs.category.Interruptions-key": {
@@ -1440,19 +1440,19 @@
     "description": "The label for category 'Named Selections' in sidebar 'docs'"
   },
   "sidebar.docs.category.Objects-(Forms)-key": {
-    "message": "Objects (Forms)",
+    "message": "Objetos (Formulários)",
     "description": "The label for category 'Objects (Forms)' in sidebar 'docs'"
   },
   "sidebar.docs.category.Objects-(Language)-key": {
-    "message": "Objects (Language)",
+    "message": "Objetos (Linguagem)",
     "description": "The label for category 'Objects (Language)' in sidebar 'docs'"
   },
   "sidebar.docs.category.On-a-Series-key": {
-    "message": "On a Series",
+    "message": "Em uma série",
     "description": "The label for category 'On a Series' in sidebar 'docs'"
   },
   "sidebar.docs.category.Pasteboard-key": {
-    "message": "Pasteboard",
+    "message": "Área de transferência",
     "description": "The label for category 'Pasteboard' in sidebar 'docs'"
   },
   "sidebar.docs.category.Pictures-key": {
@@ -1460,7 +1460,7 @@
     "description": "The label for category 'Pictures' in sidebar 'docs'"
   },
   "sidebar.docs.category.Printing-key": {
-    "message": "Printing",
+    "message": "Impressão",
     "description": "The label for category 'Printing' in sidebar 'docs'"
   },
   "sidebar.docs.category.Process-(Communications)-key": {
@@ -1476,19 +1476,19 @@
     "description": "The label for category 'Processes' in sidebar 'docs'"
   },
   "sidebar.docs.category.Queries-key": {
-    "message": "Queries",
+    "message": "Pesquisas",
     "description": "The label for category 'Queries' in sidebar 'docs'"
   },
   "sidebar.docs.category.Quick-Report-key": {
-    "message": "Quick Report",
+    "message": "Relatório rápido",
     "description": "The label for category 'Quick Report' in sidebar 'docs'"
   },
   "sidebar.docs.category.Record-Locking-key": {
-    "message": "Record Locking",
+    "message": "Bloqueio de registros",
     "description": "The label for category 'Record Locking' in sidebar 'docs'"
   },
   "sidebar.docs.category.Records-key": {
-    "message": "Records",
+    "message": "Registros",
     "description": "The label for category 'Records' in sidebar 'docs'"
   },
   "sidebar.docs.category.Relations-key": {
@@ -1512,7 +1512,7 @@
     "description": "The label for category 'Sets' in sidebar 'docs'"
   },
   "sidebar.docs.category.Spell-Checker-key": {
-    "message": "Spell Checker",
+    "message": "Corretor ortográfico",
     "description": "The label for category 'Spell Checker' in sidebar 'docs'"
   },
   "sidebar.docs.category.SQL-key": {
@@ -1524,11 +1524,11 @@
     "description": "The label for category 'String' in sidebar 'docs'"
   },
   "sidebar.docs.category.Structure-Access-key": {
-    "message": "Structure Access",
+    "message": "Acesso à estrutura",
     "description": "The label for category 'Structure Access' in sidebar 'docs'"
   },
   "sidebar.docs.category.Styled-Text-key": {
-    "message": "Styled Text",
+    "message": "Texto com estilo",
     "description": "The label for category 'Styled Text' in sidebar 'docs'"
   },
   "sidebar.docs.category.Subrecords-key": {
@@ -1540,11 +1540,11 @@
     "description": "The label for category 'SVG' in sidebar 'docs'"
   },
   "sidebar.docs.category.System-Documents-key": {
-    "message": "System Documents",
+    "message": "Documentos do sistema",
     "description": "The label for category 'System Documents' in sidebar 'docs'"
   },
   "sidebar.docs.category.System-Environment-key": {
-    "message": "System Environment",
+    "message": "Ambiente do sistema",
     "description": "The label for category 'System Environment' in sidebar 'docs'"
   },
   "sidebar.docs.category.Table-key": {
@@ -1552,7 +1552,7 @@
     "description": "The label for category 'Table' in sidebar 'docs'"
   },
   "sidebar.docs.category.Tools-key": {
-    "message": "Tools",
+    "message": "Ferramentas",
     "description": "The label for category 'Tools' in sidebar 'docs'"
   },
   "sidebar.docs.category.Transactions-key": {
@@ -1588,7 +1588,7 @@
     "description": "The label for category 'Web Services (Client)' in sidebar 'docs'"
   },
   "sidebar.docs.category.Web-Services-(Server)-key": {
-    "message": "Web Services (Server)",
+    "message": "Web Services (Servidor)",
     "description": "The label for category 'Web Services (Server)' in sidebar 'docs'"
   },
   "sidebar.docs.category.Windows-key": {
@@ -1624,7 +1624,7 @@
     "description": "The label for link '4D Qodly Pro' in sidebar 'docs', linking to 'https://developer.4d.com/qodly/'"
   },
   "sidebar.docs.category.Commands by theme.link.generated-index.description": {
-    "message": "4D commands by theme",
+    "message": "Comandos 4D por tema",
     "description": "The generated-index page description for category 'Commands by theme' in sidebar 'docs'"
   },
   "sidebar.docs.doc.Standard actions": {
@@ -1647,8 +1647,20 @@
     "message": "Legacy data access based upon records, selections, and sets.",
     "description": "The generated-index page description for category 'Records & Selections (legacy data access)' in sidebar 'docs'"
   },
+  "sidebar.docs.category.Records & Selections": {
+    "message": "Registros e seleções",
+    "description": "The label for category 'Records & Selections' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Records & Selections.link.generated-index.title": {
+    "message": "Registros e seleções",
+    "description": "The generated-index page title for category 'Records & Selections' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Records & Selections.link.generated-index.description": {
+    "message": "Acesso legado aos dados baseado em registros, seleções e conjuntos.",
+    "description": "The generated-index page description for category 'Records & Selections' in sidebar 'docs'"
+  },
   "sidebar.docs.category.Server & Admin": {
-    "message": "Server & Admin",
+    "message": "Servidor & Admin",
     "description": "The label for category 'Server & Admin' in sidebar 'docs'"
   },
   "sidebar.docs.category.Server & Admin.link.generated-index.title": {
@@ -1664,11 +1676,11 @@
     "description": "The label for category '4D Server' in sidebar 'docs'"
   },
   "sidebar.docs.category.Administration Window": {
-    "message": "Administration Window",
+    "message": "Janela de administração",
     "description": "The label for category 'Administration Window' in sidebar 'docs'"
   },
   "sidebar.docs.category.Windows Features": {
-    "message": "Windows Features",
+    "message": "Funcionalidades do Windows",
     "description": "The label for category 'Windows Features' in sidebar 'docs'"
   }
 }
