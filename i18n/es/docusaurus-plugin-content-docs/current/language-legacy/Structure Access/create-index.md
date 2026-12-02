@@ -13,7 +13,7 @@ displayed_sidebar: docs
 | --- | --- | --- | --- |
 | tabla | Table | &#8594; | Tabla para la cual crear un índice |
 | arrayCampos | Pointer array | &#8594; | Puntero(s) a el/los campo(s) a indexar |
-| tipoIndice | Integer | &#8594; | Tipo de índice a crear: -1 = Palabras claves, 0 = por defecto, 1 = B-Tree estándar, 3 = B-Tree cluster, 4 = Coseno, 5 = Producto escalar, 6 = Euclídeo |
+| tipoIndice | Integer | &#8594; | Tipo de índice a crear: -1 = Palabras claves, 0 = por defecto, 1 = B-Tree estándar, 3 = B-Tree cluster, 4 = Coseno, 5 = Producto escalar, 6 = Euclídeo, 7 = Estándar objeto |
 | nombreIndice | Text | &#8594; | Nombre del índice a crear |
 | * | Operador | &#8594; | Si pasa = indexación asincrónica |
 </div>
@@ -24,6 +24,7 @@ displayed_sidebar: docs
 
 |Versión|Cambios|
 |---|---|
+|21 R6|Nuevo valor de índice estándar para objetos|
 |21 R5|Soporte para índices vectoriales Cosine, Dot y Euclidean|
 |11 SQL|Creado por|
 
@@ -36,7 +37,7 @@ El comando <!--REF #_command_.CREATE INDEX.Summary-->**CREATE INDEX** crea un í
 
 El índice se crea para la tabla *laTabla* utilizando uno o más campos designados por el array de punteros *arrayCampos*. Este array contiene una sola línea si quiere crear un índice simple y dos o más cuando quiere crear un índice compuesto (excepto en el caso de un índice de palabras claves). En el caso de los índices compuestos, el orden de los campos en el array es importante durante la construcción del índice.
 
-El parámetro *tipoIndice* permite definir el tipo de índice a crear. Puede pasar una de las siguientes constantes, que se encuentran en el tema “*Tipo de índice*”:
+El parámetro *tipoIndice* permite definir el [tipo de índice](../../Develop/structure-indexes.md#tipos-de-índices) a crear. Puede pasar una de las siguientes constantes:
 
 | Constante            | Tipo         | Valor | Comentario                                                                                                                                                                                                             |
 | -------------------- | ------------ | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,6 +48,7 @@ El parámetro *tipoIndice* permite definir el tipo de índice a crear. Puede pas
 | Vector cosine index | Entero largo | 4 | Índice optimizado para consultas de IA que utilizan la [similitud coseno](../../API/VectorClass.md#cosinesimilarity) |
 | Vector dot index | Entero largo | 5 | Índice optimizado para consultas de IA que utilizan la [similitud del producto escalar](../../API/VectorClass.md#dotsimilarity) |
 | Vector euclidean index | Entero largo | 6 | Índice optimizado para consultas de IA que utilizan la [distancia euclídea](../../API/VectorClass.md#euclideandistance) |
+| Object standard index | Entero largo | 7 | Índice estándar para campos objeto |
 
 :::note
 
