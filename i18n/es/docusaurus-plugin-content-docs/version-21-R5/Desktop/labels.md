@@ -26,7 +26,7 @@ Cuando crea un diseño de etiqueta satisfactorio, puede guardarlo en disco para 
 Para abrir el editor de etiquetas:
 
 - En el entorno Diseño, elija **Etiquetas...** en el menú **Herramientas** o en el menú asociado al botón "Herramientas" en la barra de herramientas de 4D.
-  O
+O
 - En una aplicación, llame al comando [`PRINT LABEL`](../commands/print-label).
 
 ![](../assets/en/Desktop/label-wizard.png)
@@ -60,11 +60,11 @@ Utilice esta área para diseñar su zona de etiquetas colocando y posicionando t
 
 - Puede arrastrar los campos a la etiqueta.
 - También puede concatenar dos campos soltando el segundo campo sobre el primero. Se separan automáticamente con un espacio.<br/>
-  ![](../assets/en/Desktop/label-concat.png)<br/>
-  Si mantiene presionada la tecla **Mayús**, se separan con un retorno de carro. Esto le permite crear, por ejemplo, etiquetas de direcciones utilizando varios campos superpuestos (Dirección1, Dirección2, etc.), sin producir una línea vacía cuando una dirección sólo requiere un campo.
+![](../assets/en/Desktop/label-concat.png)<br/>
+Si mantiene presionada la tecla **Mayús**, se separan con un retorno de carro. Esto le permite crear, por ejemplo, etiquetas de direcciones utilizando varios campos superpuestos (Dirección1, Dirección2, etc.), sin producir una línea vacía cuando una dirección sólo requiere un campo.
 - Puede añadir una fórmula a la etiqueta seleccionando la herramienta **Fórmula** ![](../assets/en/Desktop/label-tool6.png) (o eligiendo **Herramienta>Fórmula** en el menú contextual) y dibujando un área. Aparecerá el **Editor de fórmulas**:
-  ![](../assets/en/Desktop/label-formula1.png)<br/>
-  Por ejemplo, puede aplicar un formato a un campo utilizando el comando [`String`](../commands/string):<br/>
+![](../assets/en/Desktop/label-formula1.png)<br/>
+Por ejemplo, puede aplicar un formato a un campo utilizando el comando [`String`](../commands/string):<br/>
 
 ![](../assets/en/Desktop/label-formula2.png)<br/>
 
@@ -77,7 +77,7 @@ Tenga en cuenta que sólo puede introducir métodos "permitidos" para la base de
 - Puedes arrastrar y soltar archivos imagen, así como archivos de etiquetas (archivos ".4lbp") desde el escritorio del sistema operativo.
 
 - Para modificar el área, haga doble clic en el contenido para pasar al modo edición. Al hacer doble clic en campos o fórmulas, aparece el **Editor de fórmulas**, que permite eliminar o modificar elementos:
-  ![](../assets/en/Desktop/label-formula.png)
+![](../assets/en/Desktop/label-formula.png)
 
 ### Formulario a utilizar
 
@@ -135,17 +135,17 @@ Esta página contiene los controles para imprimir etiquetas en función de los r
 - **Líneas** y **Columnas**: defina el número de etiquetas a imprimir por "línea" y "columna" en cada hoja. Estos parámetros determinan las dimensiones de las etiquetas cuando la opción "Dimensiones automáticas" está activada.
 - **Etiquetas por registro**: define el número de copias a imprimir para cada etiqueta (las copias se imprimen consecutivamente).
 - **Formato de impresión...**: formato de la página en la que se imprimirá la hoja de etiquetas. Cuando hace clic en este botón, aparece el cuadro de diálogo de configuración de la impresora seleccionada en su sistema. Por defecto, la hoja de etiquetas se genera basándose en una página A4 en modo retrato.
-  **Nota:** la hoja creada por el editor se basa en la página lógica de la impresora, es decir, la página física (por ejemplo, una hoja A4) menos los márgenes que no se pueden utilizar a cada lado de la hoja. Los márgenes de la página física se representan por las líneas azules en el área de vista previa.
+**Nota:** la hoja creada por el editor se basa en la página lógica de la impresora, es decir, la página física (por ejemplo, una hoja A4) menos los márgenes que no se pueden utilizar a cada lado de la hoja. Los márgenes de la página física se representan por las líneas azules en el área de vista previa.
 - **Unidad**: modifica las unidades en las que especifica las medidas de la etiqueta y de la página de etiqueta. Puede utilizar puntos, milímetros, centímetros o pulgadas.
 - **Dimensiones automáticas**: indica que 4D calcula automáticamente el tamaño de las etiquetas (es decir, los parámetros Ancho y Alto) según los valores definidos en todos los demás parámetros. Cuando esta opción está marcada, el tamaño de las etiquetas se recalcula cada vez que se modifica un parámetro en la página. Los parámetros Ancho y Alto ya no pueden ajustarse manualmente.
 - **Ancho** y **Alto**: define la altura y el ancho de cada etiqueta manualmente. No se pueden editar cuando la opción **Dimensionamiento automático** está marcada.
 - **Márgenes** (Superior, Derecho, Izquierdo, Inferior): define los márgenes de su hoja. Estos márgenes son simbolizados por líneas azules en el área de vista previa. Al hacer clic en **Aplicar los márgenes de la impresora** con el fin de replicar, en el área de vista previa, la información de margen proporcionada por la impresora seleccionada (estos valores pueden ser modificados).
 - **Intervalos**: defina el espacio vertical y/o horizontal entre las líneas y columnas de las etiquetas.
 - **Método**: permite activar un método específico que se ejecutará al momento de la impresión. Por ejemplo, puede ejecutar un método que publique la fecha y la hora en que se imprimió cada etiqueta. Esta funcionalidad también es útil cuando se imprimen etiquetas usando un formulario tabla dedicado, en cuyo caso se pueden llenar variables a partir de un método.
-  Para ser elegible para el procesamiento de etiquetas, un método proyecto debe cumplir con las siguientes condiciones:
+Para ser elegible para el procesamiento de etiquetas, un método proyecto debe cumplir con las siguientes condiciones:
   - debe ser "permitido" para la base de datos (los métodos permitidos dependen de los [parámetros del proyecto](../settings/security.md#options) y el comando [`SET ALLOWED METHODS`](../commands/set-allowed-methods), de lo contrario no se mostrará en el menú **Aplicación**.
   - debe tener la opción [Compartido por componentes y base de datos local](../Project/project-method-properties.md#shared-by-components-and-host-database).
-    Ver también [este ejemplo](#printing-labels-using-forms-and-methods-example) a continuación.
+Ver también [este ejemplo](#printing-labels-using-forms-and-methods-example) a continuación.
 
 :::note
 
@@ -163,8 +163,8 @@ Las opciones **Para cada: Registro o Etiqueta** permiten especificar si ejecutar
 Puede utilizar formularios de tabla dedicados y métodos proyecto para imprimir etiquetas con variables calculadas. Este ejemplo explica como configurar los diferentes elementos.
 
 1. En un formulario tabla dedicado, añada su(s) campo(s) de etiqueta y su(s) variable(s).
-   Aquí, en una tabla llamada "etiqueta", sumamos la variable *myVar*:
-   ![](../assets/en/Desktop/label-example1.png)
+Aquí, en una tabla llamada "etiqueta", sumamos la variable *myVar*:
+![](../assets/en/Desktop/label-example1.png)
 
 2. Crea un método proyecto llamado `setMyVar` con el siguiente código:
 
@@ -183,10 +183,10 @@ Puede utilizar formularios de tabla dedicados y métodos proyecto para imprimir 
 ```
 
 5. Abre el editor de etiquetas y use su formulario:
-   ![](../assets/en/Desktop/label-example2.png)
+![](../assets/en/Desktop/label-example2.png)
 
 6. En la página Diseño, seleccione el método:
-   ![](../assets/en/Desktop/label-example3.png)
+![](../assets/en/Desktop/label-example3.png)
 
 Luego puede imprimir sus etiquetas:
 ![](../assets/en/Desktop/label-example4.png)

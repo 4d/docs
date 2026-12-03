@@ -212,5 +212,5 @@ El tiempo de espera de la sesión QUIC se utiliza automáticamente para supervis
 - Si la conexión no se restablece antes de que se agote el tiempo de espera de la sesión QUIC, la sesión se cierra.
   - En caso de que el servidor cierre una sesión remota, se registra una entrada de advertencia en el [registro de diagnóstico](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt).
   - En caso de que se cierre una sesión del servidor desde un equipo remoto, aparece un cuadro de diálogo de advertencia para que el usuario pueda reiniciar la aplicación remota o salir:
-    ![](../assets/en/Desktop/remote-not-responding.png)
+  ![](../assets/en/Desktop/remote-not-responding.png)
 

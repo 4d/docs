@@ -5,36 +5,36 @@ title: EmbedderResult
 
 # EmbedderResult
 
-Typed wrapper for `Embedder.embed()` and `Embedder.embedBatch()` responses. Normalizes OpenAI's snake_case API keys (`prompt_tokens`, `total_tokens`) to camelCase properties, and flattens the nested rate-limit structure into direct properties.
+Wrapper tipado para las respuestas de `Embedder.embed()` y `Embedder.embedBatch()`. Normaliza las claves snake_case de la API de OpenAI (`prompt_tokens`, `total_tokens`) en propiedades camelCase y aplana la estructura anidada de limitación de velocidad en propiedades directas.
 
-A single class handles both single and batch results — `embed()` populates `.vector`, `embedBatch()` populates `.vectors`.
+Una sola clase gestiona tanto los resultados individuales como los de lote: `embed()` rellena `.vector` y `embedBatch()` rellena `.vectors`.
 
 ## Propiedades
 
-### Embedding results
+### Resultados de embedding
 
-| Propiedad | Tipo                      | Por defecto | Descripción                                                                    |
-| --------- | ------------------------- | ----------- | ------------------------------------------------------------------------------ |
-| `vector`  | 4D.Vector | Null        | Single embedding result. Null for batch calls. |
-| `vectors` | Collection                | `[]`        | Batch embedding results.                                       |
+| Propiedad | Tipo       | Por defecto | Descripción                                                              |
+| --------- | ---------- | ----------- | ------------------------------------------------------------------------ |
+| `vector`  | 4D.Vector  | Null        | Resultado de un embedding individual. Null para las llamadas por lotes.  |
+| `vectors` | Collection | `[]`        | Resultados de embedding por lotes.                                       |
 
-### Token usage
+### Uso de tokens
 
-| Propiedad      | Tipo    | Por defecto | Descripción                                                          |
-| -------------- | ------- | ----------- | -------------------------------------------------------------------- |
-| `promptTokens` | Integer | `0`         | Input tokens consumed.                               |
-| `totalTokens`  | Integer | `0`         | Total tokens consumed (in + out). |
+| Propiedad      | Tipo    | Por defecto | Descripción                                    |
+| -------------- | ------- | ----------- | ---------------------------------------------- |
+| `promptTokens` | Integer | `0`         | Tokens de entrada consumidos.                  |
+| `totalTokens`  | Integer | `0`         | Total de tokens consumidos (entrada + salida). |
 
-### Rate-limit state
+### Estado de la limitación de velocidad
 
-| Propiedad           | Tipo    | Por defecto | Descripción                                                                                                         |
-| ------------------- | ------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| `remainingTokens`   | Integer | `-1`        | Tokens left in the current window. `-1` = unknown.                                  |
-| `remainingRequests` | Integer | `-1`        | Requests left in the current window. `-1` = unknown.                                |
-| `limitTokens`       | Integer | `0`         | TPM ceiling for the account.                                                                        |
-| `limitRequests`     | Integer | `0`         | RPM ceiling for the account.                                                                        |
-| `resetTokens`       | Text    | `""`        | Time until token bucket refills (e.g. `"6m0s"`). |
-| `resetRequests`     | Text    | `""`        | Time until request bucket refills (e.g. `"1s"`). |
+| Propiedad           | Tipo    | Por defecto | Descripción                                                                         |
+| ------------------- | ------- | ----------- | ----------------------------------------------------------------------------------- |
+| `remainingTokens`   | Integer | `-1`        | Tokens restantes en la ventana actual. `-1` = desconocido.                          |
+| `remainingRequests` | Integer | `-1`        | Peticiones restantes en la ventana actual. `-1` = desconocido.                      |
+| `limitTokens`       | Integer | `0`         | Límite de TPM (tokens por minuto) de la cuenta.                                     |
+| `limitRequests`     | Integer | `0`         | Límite de RPM (peticiones por minuto) de la cuenta.                                 |
+| `resetTokens`       | Text    | `""`        | Tiempo hasta que se rellene el bucket de tokens (p. ej. `"6m0s"`).                  |
+| `resetRequests`     | Text    | `""`        | Tiempo hasta que se rellene el bucket de peticiones (p. ej. `"1s"`).                |
 
 ## Class constructor
 
@@ -47,12 +47,12 @@ var $result:=cs.EmbedderResult.new($aikitResult; False)   // single
 var $result:=cs.EmbedderResult.new()
 ```
 
-| Argumento   | Tipo    | Descripción                                                                                                  |
-| ----------- | ------- | ------------------------------------------------------------------------------------------------------------ |
-| *resultado* | Object  | An object with `.vector`/`.vectors`, `.usage`, `.rateLimit` (duck-typed). |
-| *isBatch*   | Boolean | `True` to read `.vectors`, `False` to read `.vector`.                                        |
+| Argumento   | Tipo    | Descripción                                                                                      |
+| ----------- | ------- | ------------------------------------------------------------------------------------------------ |
+| *result*    | Object  | Un objeto con `.vector`/`.vectors`, `.usage`, `.rateLimit` (duck typing).                        |
+| *isBatch*   | Boolean | `True` para leer `.vectors`, `False` para leer `.vector`.                                        |
 
-The constructor accepts any object that exposes the expected shape — it does not require a specific class. This makes it easy to construct in tests.
+El constructor acepta cualquier objeto que exponga la estructura esperada; no requiere una clase específica. Esto facilita su construcción en las pruebas.
 
 ## Utilización
 
@@ -75,6 +75,6 @@ $r.resetTokens       // → "6m0s"
 
 ## Ver también
 
-- [Embedder](Embedder.md) — creates EmbedderResult instances
-- [ProcessResult](ProcessResult.md) — run-level report that accumulates EmbedderResult usage
-- [Rate Limiting](../RateLimit.md) — how the pipeline uses rate-limit fields for throttling and batch sizing
+- [Embedder](Embedder.md) — crea instancias de EmbedderResult
+- [ProcessResult](ProcessResult.md) — informe a nivel de ejecución que acumula el uso de EmbedderResult
+- [Limitación de velocidad](../RateLimit.md) — cómo utiliza el pipeline los campos de limitación de velocidad para la regulación y el dimensionamiento de lotes

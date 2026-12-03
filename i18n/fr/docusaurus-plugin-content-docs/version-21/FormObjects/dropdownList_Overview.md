@@ -160,7 +160,7 @@ Vous pouvez construire automatiquement une liste déroulante en utilisant une [a
 - Utilisation d'une action standard qui affiche une sous-liste d'éléments, par exemple `backgroundColor`. Cette fonctionnalité nécessite que :
   - une zone de texte stylée (zone [4D Write Pro](writeProArea_overview.md) ou [input](input_overview.md) avec propriété [multistyle](properties_Text.md#multi-style)) soit présente dans le formulaire comme cible de l'action standard.
   - la propriété [focusable](properties_Entry.md#focusable) n'est pas attribuée à la liste déroulante.
-    Lors de l'exécution, la liste déroulante affichera une liste automatique de valeurs, par exemple les couleurs d'arrière-plan. Vous pouvez remplacer cette liste automatique par une liste personnalisée en associant à l'objet une énumération dans laquelle chaque élément a lui-même été assigné à une action standard.
+Lors de l'exécution, la liste déroulante affichera une liste automatique de valeurs, par exemple les couleurs d'arrière-plan. Vous pouvez remplacer cette liste automatique par une liste personnalisée en associant à l'objet une énumération dans laquelle chaque élément a lui-même été assigné à une action standard.
 
 > Cette fonctionnalité ne peut pas être utilisée avec une liste déroulante hiérarchique.
 

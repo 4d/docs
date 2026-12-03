@@ -149,8 +149,6 @@ title: アーキテクチャー
 
 DerivedData フォルダーには、処理を最適化するため 4D が内部的に使用するキャッシュデーターが格納されます。これらは必要に応じて自動的に生成・再生成されます。このフォルダーは無視してかまいません。
 
-When the project is compiled, 4D also generates in this folder the `syntaxMCP.json` file, which contains the [MCP tool metadata](../WebServer/mcp-server.md#mcp-tool-metadata) of the `exposed MCP Function` class functions. This file is not used if a `syntaxMCP.json` file exists in the [`Resources`](#resources) folder.
-
 ## `Libraries`
 
 > このフォルダーは macOS でのみ使用されます。
@@ -161,11 +159,10 @@ Libraries フォルダーには、macOS 上で [Apple Silicon用にコンパイ�
 
 Resources フォルダーには、追加のカスタムプロジェクトリソースファイルやフォルダーが格納されます。アプリケーションインターフェースの翻訳やカスタマイズに必要なファイルはすべてここに格納します (ピクチャー、テキスト、XLIFF ファイルなど)。 4D は自動のメカニズムによってフォルダー内のファイル (とくに XLIFF ファイルおよびスタティックピクチャー) を扱います。リモートモードにおいては、サーバーとすべてのクライアントマシン間でファイルを共有することが Resources フォルダーによって可能です。  (*4D Server リファレンスマニュアル* の [リソースフォルダーの管理](https://doc.4d.com/4Dv18/4D/18/Managing-the-Resources-folder.300-4672420.ja.html) を参照ください)。
 
-| 内容                             | 説明                                                                                                                                                                                                                                                                                                                                                                                                                                               | 形式      |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| *項目*                           | プロジェクトリソースファイルとフォルダー                                                                                                                                                                                                                                                                                                                                                                                                                             | 様々      |
-| Images/Library/*item*          | ピクチャーライブラリの個別ピクチャーファイル(\*)。各アイテムの名称がファイル名となります。名称が重複する場合には、名称に番号が追加されます。                                                                                                                                                                                                                                                                                                                                                      | picture |
-| syntaxMCP.json | Custom descriptions of the [MCP tools](../WebServer/mcp-server.md#mcp-tool-metadata), written after compilation. If this file exists, it is applied over the `Project/DerivedData/syntaxMCP.json` file generated at compilation: it can only override the descriptions of tools and of their parameters, the rest comes from the generated file. The compiler never modifies it. | JSON    |
+| 内容                    | 説明                                                                                          | 形式      |
+| --------------------- | ------------------------------------------------------------------------------------------- | ------- |
+| *項目*                  | プロジェクトリソースファイルとフォルダー                                                                        | 様々      |
+| Images/Library/*item* | ピクチャーライブラリの個別ピクチャーファイル(\*)。各アイテムの名称がファイル名となります。名称が重複する場合には、名称に番号が追加されます。 | picture |
 
 (\*) .4db バイナリーデータベースから変換されたプロジェクトの場合のみ
 
@@ -178,8 +175,8 @@ Data フォルダーには、データファイルのほか、データに関わ
 | data.4dd(\*) | レコードとして入力されたデータと、レコードに属するデータが格納されたデータファイルです。 4D プロジェクトを開くと、アプリケーションはカレントデータファイルをデフォルトで開きます。このファイルの場所や名称を変更した場合は、[*データファイルを開く* ダイアログボックス](../GettingStarted/creating.md)が表示され、使用するデータファイルを選択するか、新しいデータファイルを作成できます。                                                                                                                                                                     | binary |
 | data.journal                    | データベースがログファイルを使用する場合のみ作成されます。ログファイルは2つのバックアップ間のデータ保護を確実なものにするために使用されます。データに対して実行されたすべての処理が、このファイルに順番に記録されます。つまりデータに対して操作がおこなわれるたびに、データ上の処理 (操作の実行) とログファイル上の処理 (操作の記録) という 2つの処理が同時に発生します。ログファイルはユーザーの処理を妨げたり遅くしたりすることなく、独立して構築されます。データベースは 1つのログファイルしか同時に使用できません。ログファイルにはレコードの追加・更新・削除やトランザクションなどの処理が記録されます。ログファイルはデータベースが作成される際にデフォルトで生成されます。 | binary |
 | data.Match                      | (内部用) テーブル番号に対応する UUID                                                                                                                                                                                                                                                                                                                                             | XML    |
-| data.4DIndx                     | Standard [index file](../Develop/structure-indexes.md#standard-indexes)                                                                                                                                                                                                                                                                                                               | binary |
-| data.4DVI                       | Folder containing [database vector indexes](../Develop/structure-indexes.md#vector-index). Every vector index is stored in a dedicated subfolder.                                                                                                                                                                                                     | folder |
+| data.4DIndx                     | 標準[インデックス](../Develop/structure-indexes.md#標準インデックス)                                                                                                                                                                                                                                                                                                                                  | binary |
+| data.4DVI                       | [データベースベクトルインデックス](../Develop/structure-indexes.md#ベクトルインデックス) を格納したフォルダ。全てのベクトルインデックスは専用のサブフォルダに保存されています。                                                                                                                                                                                                                                                                            | folder |
 
 (\*) .4db バイナリーデータベースからプロジェクトに変換した場合、データファイルは変換による影響を受けません。このデータファイルの名称を変更して移動させることができます。
 

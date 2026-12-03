@@ -25,7 +25,7 @@ title: ラベル
 ラベルエディターは、次のように開きます:
 
 - デザインモードでは、**ツール**メニュー、あるいは4Dツールバーにあるツールボタンのメニューから\*\*ラベル...\*\*を選択します。
-  OR
+OR
 - アプリケーションモードでは、 [`PRINT LABEL`](../commands-legacy/print-label.md) コマンドを使用します。
 
 ![](../assets/en/Desktop/label-wizard.png)
@@ -59,11 +59,11 @@ title: ラベル
 
 - ラベルにはフィールドをドラッグすることができます。
 - 一つ目のフィールドの上に他のフィールドをドロップする事で二つのフィールドを結合する事もできます。これらは自動的にスペースで区切られます。<br/>
-  ![](../assets/en/Desktop/label-concat.png)<br/>
-  **Shift** キーを押しながらドロップすると、改行で区切られます。これによって、住所などの複数のフィールドにまたがるラベル(住所1、住所2など)を、住所が一行で済む場合にも無駄な余白行を作らずに作成する事ができることができます。
+![](../assets/en/Desktop/label-concat.png)<br/>
+**Shift** キーを押しながらドロップすると、改行で区切られます。これによって、住所などの複数のフィールドにまたがるラベル(住所1、住所2など)を、住所が一行で済む場合にも無駄な余白行を作らずに作成する事ができることができます。
 - **フォーミュラ** ツール ![](../assets/en/Desktop/label-tool6.png) (あるいはコンテキストメニュー内の **ツール>フォーミュラ**) を選択しながらエリアを描画することで、ラベルにフォーミュラを追加することができます。すると **フォーミュラエディター** が表示されます:
-  ![](../assets/en/Desktop/label-formula1.png)<br/>
-  例えば、 [`String`](../commands/string.md) コマンドを使用してフィールドにフォーマットを適用することができます:<br/>
+![](../assets/en/Desktop/label-formula1.png)<br/>
+例えば、 [`String`](../commands/string.md) コマンドを使用してフィールドにフォーマットを適用することができます:<br/>
 
 ![](../assets/en/Desktop/label-formula2.png)<br/>
 
@@ -76,7 +76,7 @@ title: ラベル
 - OS のデスクトップからピクチャーファイル、またはラベルファイル(".4lbp" ファイル) をドラッグ&ドロップすることができます。
 
 - エリアを変更するには、中身をダブルクリックして編集モードにスイッチして下さい。フィールドやフォーミュラをダブルクリックすると、 **フォーミュラエディター** が表示され、これにより項目を削除や変更することができます:
-  ![](../assets/en/Desktop/label-formula.png)
+![](../assets/en/Desktop/label-formula.png)
 
 ### 使用するフォーム
 
@@ -156,7 +156,7 @@ title: ラベル
 専用のテーブルフォームとプロジェクトメソッドを使用することで、計算された変数を含むラベルを印刷することができます。この単純な例題では、異なる要素の設定の仕方を紹介していきます。
 
 1. 専用のテーブルフォームの中に、自分のラベルフィールドや変数を追加していきます。ここでは、"label" という名前のテーブルフォームに、 *myVar* という名前の変数を追加します:
-   ![](../assets/en/Desktop/label-example1.png)
+![](../assets/en/Desktop/label-example1.png)
 
 2. 以下のコードを持つ `setMyVar` という名前のプロジェクトメソッドを作成します:
 
@@ -175,10 +175,10 @@ title: ラベル
 ```
 
 5. ラベルエディターを開き、使用したいフォームを使用します:
-   ![](../assets/en/Desktop/label-example2.png)
+![](../assets/en/Desktop/label-example2.png)
 
 6. レイアウトページにて、実行するメソッドを選択します:
-   ![](../assets/en/Desktop/label-example3.png)
+![](../assets/en/Desktop/label-example3.png)
 
 そしてラベルを印刷します:
 ![](../assets/en/Desktop/label-example4.png)

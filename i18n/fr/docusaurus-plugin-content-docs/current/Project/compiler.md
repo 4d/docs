@@ -73,6 +73,12 @@ La liste des composants en cours de compilation s'affiche dans la fenêtre du co
 - Les composants comportant au moins un warning peuvent être dépliés pour afficher la liste des warnings.
 - Les composants ne comportant aucune erreur ne peuvent pas être dépliés.
 
+:::note
+
+Si vos composants doivent être compilés selon un ordre de dépendance, pensez à utiliser la commande [`Project dependencies`](../commands/project-dependencies) avec la commande [`Compile project`](../commands/compile-project) afin d'organiser une séquence de compilation ordonnée des composants.
+
+:::
+
 #### Conditions requises
 
 Pour pouvoir être compilé à partir du projet hôte, un composant doit respecter les exigences suivantes :
@@ -297,7 +303,7 @@ Ces deux listes contiennent quatre colonnes :
   - Si la variable est trouvée dans une méthode formulaire, le nom du formulaire est inscrit, précédé du nom de la table et de (MF).
   - Si la variable est trouvée dans une méthode objet, le nom de la méthode objet est inscrit précédé du nom du formulaire, du nom de la table et de la mention (MO).
   - Si la variable est un objet d’un formulaire, sans intervenir dans une quelconque méthode projet, méthode formulaire, trigger ou méthode objet, le nom du formulaire dans lequel elle apparaît est inscrit, précédé de la mention (F).
-    En fin de liste, vous trouvez la taille des variables process et interprocess en octets.
+En fin de liste, vous trouvez la taille des variables process et interprocess en octets.
 
 > Au moment de la compilation, le compilateur ne peut pas déterminer dans quel process une variable process donnée est utilisée. En effet, une variable process peut avoir une valeur différente dans chaque process. Toutes les variables process sont donc systématiquement dupliquées à chaque création de process : il convient de prendre garde à la taille mémoire qu’elles vont occuper. A noter que la taille des variables process est totalement indépendante de celle de la pile des process.
 

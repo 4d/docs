@@ -7,127 +7,130 @@ title: 4D-Embedding-Studio
 
 ## 概要
 
-4D Embedding Studio is a component for defining, processing, and maintaining AI embedding vectors directly in your 4D dataclass entities.
+4D Embedding Studio は、AI エンベディングベクトルを 4D のデータクラスのエンティティ内で直接定義・処理・管理するためのコンポーネントです。
 
-You can use the component without writing a single line of code: select attributes from your dataclasses to construct the sentences to be vectorized and specify the model to use. For each entity, the component calls the embedding API and stores the resulting `4D.Vector` values. Configure the embedding scheduler to (re)calculate the vectors for your data at fixed intervals or on demand.
+コードを 1 行も書かずにコンポーネントを使用できます。データクラスの属性を選択してベクトル化する文章を組み立て、使用するモデルを指定するだけです。エンティティごとに、コンポーネントがエンベディング API を呼び出し、得られた `4D.Vector` 値を保存します。エンベディングのスケジューラーを設定すると、一定の間隔で、またはオンデマンドで、データのベクトルを (再) 計算することができます。
 
-You can then use the ORDA [`query()` by vector feature](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity) to request your data using semantics.
+その後、ORDA の [`query()` のベクトルによる検索機能](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity)を使用して、意味に基づいてデータを検索できます。
 
-If you want to have more control over your embeddings, the component offers an extensive API that allows you to customize each step of the data vectorization process, manage the scheduler, and integrate high-performance RAG (*Retrieval Augmented Generation*) features into your 4D application.
+エンベディングをより細かく制御したい場合、コンポーネントは豊富な API を提供しています。この API を使用して、データのベクトル化処理の各ステップをカスタマイズしたり、スケジューラーを管理したり、高性能な RAG (*Retrieval Augmented Generation*: 検索拡張生成) 機能を 4D アプリケーションに統合したりすることができます。
+
 
 ## 要件
 
-- [4D-AIKit](https://github.com/4d/4D-AIKit) (loaded automatically as a dependency).
-- 4D project (21 R5 or later) with the following configuration:
-  - a valid model alias
-  - a dataclass with a `4D.Vector` attribute (object field at the database level).
+- [4D-AIKit](https://github.com/4d/4D-AIKit) (依存関係として自動的に読み込まれます)。
+- 次の構成を持つ 4D プロジェクト (21 R5 以降):
+  - 有効なモデルエイリアス
+  - `4D.Vector` 属性 (データベースレベルではオブジェクトフィールド) を持つデータクラス
 
-## Quick Start
 
-**1. Add a field of type Object to the table and associate it with the `4D.Vector` class.**  
-**2. Select **Embedding Studio...** in the **Design** menu to display the Embedding Studio window.**
+## クイックスタート
 
-![menu](../assets/en/embedding-studio/menu.png)
+**1. テーブルにオブジェクト型のフィールドを追加し、`4D.Vector` クラスに関連付けます。**  
+**2. **デザイン** メニューから **Embedding Studio...** を選択して、Embedding Studio ウィンドウを表示します。**  
 
-**3. For each listed `4D.Vector` attribute, write a descriptive phrase based upon attributes of the dataclass.**  
-Use the contextual menu to insert appropriate attributes.  
-This phrase will be vectorized for every entity.  
-**4. Select a model alias (or create a new one).**  
-**5. Select "Execute now" to launch the vectorization of your data or configure the scheduler.**
+![menu](../assets/en/embedding-studio/menu.png)  
 
-## User Guide
+**3. 一覧に表示された `4D.Vector` 属性ごとに、データクラスの属性に基づいた説明文を記述します。**  
+コンテキストメニューを使用して、適切な属性を挿入できます。  
+この文章が、すべてのエンティティに対してベクトル化されます。  
+**4. モデルエイリアスを選択します (または新規に作成します)。**   
+**5. "今すぐ実行" を選択してデータのベクトル化を開始するか、スケジューラーを設定します。**   
 
-### Configuring the dataclass
 
-To use the 4D Embedding Studio interface, you need to create at least one object attribute associated to a `4D.Vector` class in your datastore. This must be done at the database level (only storage attributes can be embeddings).
+## ユーザーガイド
 
-In the Structure editor, add an Object field to the dataclass (table) whose entities you want to query using AI and enter ["4D.Vector" as class](https://developer.4d.com/docs/Develop/structure-fields#class).
+### データクラスの設定
 
-#### Dirty-flag support
+4D Embedding Studio のインターフェースを使用するには、データストア内に `4D.Vector` クラスに関連付けられたオブジェクト属性を少なくとも 1 つ作成する必要があります。この作業はデータベースレベルで行う必要があります (エンベディングにできるのはストレージ属性のみです)。
 
-In a production application, data is rarely static. If an embedding is based on an attribute value that has changed (e.g. a product description), it becomes obsolete and could no longer be relevant. By default, 4D automatically invalidates and flags for recalculation affected embeddings.
+ストラクチャーエディターで、AI を使用して検索したいエンティティのデータクラス (テーブル) にオブジェクトフィールドを追加し、["4D.Vector" をクラスとして](https://developer.4d.com/docs/Develop/structure-fields#class)入力します。
 
-If you do not use a dirty-flag field (see below), 4D simply replaces any invalidated vector by `Null`. It is therefore no longer used in searches until its next calculation. This option is suitable for applications that prioritize strict consistency: it is better to return no results than to rely on an embedding that no longer matches the current data.
+#### ダーティフラグのサポート {#dirty-flag-support}
 
-Or, you can add a Boolean field named `<vectorName>_dirty` (e.g. "myVector_dirty") to the structure. In this case, when an update is required, this field is set to `True`, and the associated vector is retained until it is recalculated. Your application can then choose to continue using this vector temporarily or exclude it using a filter on `dirty = False`. The flag is cleared automatically after a successful save.
-This strategy promotes service continuity while allowing you to precisely identify vectors awaiting recalculation. If your business logic requires full control, you can also disable automatic invalidation and manage this lifecycle yourself.
+実運用のアプリケーションでは、データが静的であることはほとんどありません。エンベディングが、変更された属性値 (例: 商品の説明) に基づいている場合、そのエンベディングは古くなり、もはや適切ではなくなる可能性があります。デフォルトでは、4D は影響を受けるエンベディングを自動的に無効化し、再計算が必要であることを示すフラグを設定します。
 
-*Note: Certain modifications, such as a model changes, require vectors to be replaced immediately.*
+ダーティフラグフィールド (後述) を使用しない場合、4D は無効化されたベクトルを単に `Null` に置き換えます。そのため、次に計算されるまで、そのベクトルは検索に使用されません。このオプションは、厳密な一貫性を重視するアプリケーションに適しています。現在のデータと一致しなくなったエンベディングに頼るよりも、結果を返さない方が望ましいためです。
 
-### Creating an embedding
+あるいは、`<vectorName>_dirty` (例: "myVector_dirty") という名前のブール型フィールドをストラクチャーに追加することもできます。この場合、更新が必要になると、このフィールドが `True` に設定され、関連するベクトルは再計算されるまで保持されます。アプリケーションでは、このベクトルを一時的に使用し続けるか、`dirty = False` のフィルターを使用して除外するかを選択できます。このフラグは、保存が正常に完了すると自動的にクリアされます。
+この方法により、サービスの継続性が向上すると同時に、再計算待ちのベクトルを正確に特定することができます。ビジネスロジックで完全な制御が必要な場合は、自動無効化を無効にして、このライフサイクルを自分で管理することもできます。
 
-When you select **Embedding Studio...** in the **Design** menu, the Embedding Studio window is displayed.
+*注記: モデルの変更など、一部の変更では、ベクトルを直ちに置き換える必要があります。* 
 
-The list on the left side shows all `4D.Vector` class attributes defined in the datastore. You can add as many vector attributes as you want per dataclass.
 
-A check mark (✓) in the Dirty Flag column indicates that a [`<vectorName>_dirty` boolean field](#dirty-flag-support) is associated to the vector field.
+### エンベディングの作成
 
-**Note:** Any change in the database structure will require that you restart the 4D application so that the 4D Embedding Studio lists up-to-date values.
+**デザイン** メニューから **Embedding Studio...** を選択すると、Embedding Studio ウィンドウが表示されます。
 
-#### Writing a descriptive sentence
+左側のリストには、データストア内で定義されているすべての `4D.Vector` クラス属性が表示されます。データクラスごとに、ベクトル属性をいくつでも追加できます。
 
-To create or edit an embedding, select the attribute to configure in this list and write the embedding definition in the "Descriptive sentence" area on the right side. Use the associated menu to build the sentence and to add references to dataclass available attributes with the `{attribute_name}` syntax.
+ダーティフラグ列のチェックマーク (✓) は、[`<vectorName>_dirty` ブール型フィールド](#dirty-flag-support)がそのベクトルフィールドに関連付けられていることを示します。  
 
-The sentence must build a text that describes the entity just like a human would do it. The embedding could then capturate the semantics and not only attribute values.
+**注記:** データベースストラクチャーを変更した場合は、4D Embedding Studio が最新の値を一覧表示するように、4D アプリケーションを再起動する必要があります。
 
-For example, for a `Product` dataclass with many attributes such as name and category, you could write:
+#### 説明文の記述
+
+エンベディングを作成または編集するには、このリストで設定する属性を選択し、右側の "説明文" エリアにエンベディングの定義を記述します。関連付けられたメニューを使用して文章を組み立て、`{attribute_name}` 構文でデータクラスの利用可能な属性への参照を追加します。
+
+文章は、人間が説明するのと同じように、エンティティを説明するテキストを組み立てる必要があります。そうすることで、エンベディングは属性値だけでなく意味も捉えることができます。
+
+例えば、名前やカテゴリーなど多くの属性を持つ `Product` データクラスの場合、次のように記述できます:
 "The {name} product is a {category} from the {brand} brand. Description: {description}. Key features: {features}."
 
 ![menu](../assets/en/embedding-studio/studio-interface.png)
 
-### Selecting a model
 
-Once you have defined your vector attribute, choose the model to use for generating the embedding. The list of models includes the **model aliases** you defined in the [Project Settings](https://developer.4d.com/docs/settings/ai#model-aliases).
+### モデルの選択
 
-The choice of model is important because it determines the relevance and quality of your embeddings. You’ll also need to provide this model with every query on the dataclass data so that the comparison is performed using the same model.
+ベクトル属性を定義したら、エンベディングの生成に使用するモデルを選択します。モデルの一覧には、[プロジェクト設定](https://developer.4d.com/docs/settings/ai#model-aliases)で定義した**モデルエイリアス**が含まれます。
 
-### Auto-invalidate on save
+モデルの選択は、エンベディングの関連性と品質を左右するため重要です。また、データクラスのデータに対するクエリのたびに、比較が同じモデルを使用して行われるよう、このモデルを指定する必要があります。 
 
-When this option is checked (default), embeddings are automatically invalidated when at least one of their definition attributes has been modified and the entity was successfully saved.
+### 保存時に自動無効化
 
-However, you might want to handle invalidation in a custom way using the [4D Embedding Studio API](#api-guide). In this case, uncheck this option to disable the automatic mechanism.
+このオプションがチェックされている場合 (デフォルト)、エンベディングの定義に使用されている属性のうち少なくとも 1 つが変更され、エンティティが正常に保存されると、そのエンベディングは自動的に無効化されます。
 
-### Calculating embeddings
+ただし、[4D Embedding Studio API](#api-guide) を使用して、無効化を独自の方法で処理したい場合もあります。その場合は、このオプションのチェックを外して自動の仕組みを無効にします。
 
-Embeddings are calculated by sending a request to the AI model, which then returns the vectorization result, which is subsequently stored in the `4D.Vector` attribute in the dataclass. 4D automatically handles this operation and optimizes it by calculating only the necessary vectors. Each vector is processed independently. Thus, an error on one element does not interrupt the recalculation of the others. Elements that fail will be automatically retried during the next run. Recalculations are performed asynchronously, without blocking users.
+### エンベディングの計算
 
-These calculations can be performed **on demand** or **scheduled at regular intervals** using the scheduler in the 4D Embedding Studio component.
+エンベディングは、AI モデルにリクエストを送信することで計算されます。モデルはベクトル化の結果を返し、その結果がデータクラスの `4D.Vector` 属性に保存されます。4D はこの操作を自動的に処理し、必要なベクトルのみを計算することで最適化します。各ベクトルは個別に処理されます。そのため、ある要素でエラーが発生しても、他の要素の再計算は中断されません。失敗した要素は、次回の実行時に自動的に再試行されます。再計算は非同期で実行され、ユーザーを妨げることはありません。
+ 
+これらの計算は、**オンデマンド**で実行することも、4D Embedding Studio コンポーネントのスケジューラーを使用して**一定の間隔で**実行するようスケジュールすることもできます。
 
-**Note:** You can also customize embedding calculations per dataclass or entity using the [4D Embedding Studio API](#api-guide).
+**注記:** [4D Embedding Studio API](#api-guide) を使用して、データクラスまたはエンティティごとにエンベディングの計算をカスタマイズすることもできます。
 
-#### On demand
+#### オンデマンド
 
-To launch an embedding calculation, select **Run now** in the menu at the bottom of the 4D Embedding Studio window. This item is disabled if the datastore does not contain any embedding to calculate. When started, you can select **Cancel run** at any moment.
+エンベディングの計算を開始するには、4D Embedding Studio ウィンドウ下部のメニューから **今すぐ実行** を選択します。データストアに計算対象のエンベディングが存在しない場合、この項目は無効になります。開始後は、いつでも **実行をキャンセル** を選択できます。
 
 #### スケジューラー
 
-You can configure the 4D Embedding Studio component scheduler to adjust the calculation frequency to suit your application’s needs.
+4D Embedding Studio コンポーネントのスケジューラーを設定して、アプリケーションのニーズに合わせて計算の頻度を調整できます。
 
-**Important:** The scheduler needs a 4D worker process to run. You can start it manually for testing purposes (**Start now** button in the scheduler dialog box) but to make sure a worker is available every times the application opens, you need to configure it. これには、次の二つの方法があります:
-
-- select the **Execute "On Host Database Event" method of the components** option in the [project Settings](https://developer.4d.com/docs/settings/security#options)
-- or write the following code in your startup code:
+**重要:** スケジューラーの実行には 4D ワーカープロセスが必要です。テスト目的で手動で開始することもできます (スケジューラーのダイアログボックスの **今すぐ開始** ボタン) が、アプリケーションを開くたびにワーカーが利用可能な状態にするには、設定が必要です。これには、次の二つの方法があります:
+- [プロジェクト設定](https://developer.4d.com/docs/settings/security#options)で **コンポーネントの "On Host Database Event" メソッドを実行** オプションを選択します。
+- または、スタートアップコードに次のコードを記述します:
 
 ```4d
   //at startup
 cs.EmbeddingStudio.Scheduler.me.start()
 ```
 
-The scheduler allows you can set the time interval between two calculations. Select the tab corresponding to your needs and click **Save**.
+スケジューラーでは、2 回の計算の間隔を設定できます。ニーズに合ったタブを選択し、**保存** をクリックします。
+- **なし**: スケジューラーはオフになり、実行されません。
+- **一定間隔**: 指定した時刻を起点として、計算の間隔を設定します。
+- **1 日 1 回**: 毎日、指定した時刻に計算が行われます。
 
-- **Never**: the scheduler is off and never runs
-- **At regular interval**: set the time interval between each calculation starting from a specified time.
-- **Once a day**: the calculation takes place every day at a specific time
-  starting from a specific time.
 
-### Building queries with embeddings
+### エンベディングを使用したクエリの作成
 
-Once you have defined embeddings in your datastore, you can start [querying your dataclasses using AI-based features](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity). You just need to make sure that you use the same model for your embedding definition and in the query string.
+データストアにエンベディングを定義したら、[AI ベースの機能を使用してデータクラスを検索](https://developer.4d.com/docs/API/DataClassClass#query-by-vector-similarity)できます。エンベディングの定義とクエリ文字列で、同じモデルを使用するようにしてください。
 
-For example, assuming that:
+例えば、次のような場合を考えます:
 
-• you have defined a `4D.Vector` attribute named "product_vector" in the Products dataclass using a sentence: "The {name} is in the {category} category. It has these {features} features and can be used for {usage}."  
-•	you want to find products that "can be used safely outside".
+• Products データクラスに "product_vector" という名前の `4D.Vector` 属性を定義しており、次の文章を使用している: "The {name} is in the {category} category. It has these {features} features and can be used for {usage}."  
+• "can be used safely outside" (屋外で安全に使用できる) 製品を検索したい。
 
 以下のように書くことができます:
 
@@ -145,17 +148,18 @@ var $products:=ds.Products.query("product_vector > :1 order by product_vector de
 
 ```
 
-If you use a dirty field, simply add a criterion to exclude vectors waiting to be recalculated:
+ダーティフィールドを使用している場合は、再計算待ちのベクトルを除外する条件を追加するだけです:
 
 ```4d
 var $products:=ds.Products.query("product_vector > :1 and product_vector_dirty = false order by product_vector desc"; {vector : $vector})
 ```
 
-## API Guide
 
-### Quick start
+## API ガイド {#api-guide}
 
-**1. Configure your vectors** in `Settings/embeddings.json`:
+### クイックスタート
+
+**1. ベクトルを設定します** (`Settings/embeddings.json` 内):
 
 ```json
 {
@@ -172,7 +176,7 @@ var $products:=ds.Products.query("product_vector > :1 and product_vector_dirty =
 }
 ```
 
-**2. Run the full pipeline** (all definitions, all records):
+**2. パイプライン全体を実行します** (すべての定義、すべてのレコード):
 
 ```4d
 var $p:=cs.EmbeddingStudio.Process.new()
@@ -183,29 +187,33 @@ If ($r.success)
 End if
 ```
 
-**3. Process a single entity on save** (e.g. in a trigger or REST hook):
+**3. 保存時に単一のエンティティを処理します** (例: トリガーや REST フック内):
 
 ```4d
 var $p:=cs.EmbeddingStudio.Process.new()
 $p.processEntity($entity)
 ```
 
-### Class reference
 
-| Class                                           | 説明                                                                                                                                                                                     |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Process](Classes/Process.md)                   | Main orchestrator — entry point for all batch and entity operations.                                                                                                   |
-| [Scheduler](Classes/Scheduler.md)               | Automated recalculation scheduler — background task, force/cancel, and runtime status.                                                                                 |
-| [StudioEmbedder](Classes/StudioEmbedder.md)     | Renders and embeds on demand using your saved definitions — e.g. to build a search query vector. Nothing is persisted. |
-| [Settings](Classes/Settings.md)                 | Loads and saves the `embeddings.json` configuration file.                                                                                                              |
-| [Definition](Classes/Definition.md)             | Describes one vector field: dataclass, field name, model alias, and phrase template.                                                                   |
-| [Embedder](Classes/Embedder.md)                 | Thin wrapper around the AIKit embeddings API with retry/backoff logic.                                                                                                 |
-| [EmbedderResult](Classes/EmbedderResult.md)     | Typed wrapper normalizing API responses — vectors, usage metrics, rate-limit state.                                                                                    |
-| [ProcessResult](Classes/ProcessResult.md)       | Returned by every batch function — statistics and error breakdown.                                                                                                     |
-| [ProcessError](Classes/ProcessError.md)         | Typed entry in `ProcessResult.errors` — scope, severity, code, ref, message, retryable.                                                                                |
-| [ProcessErrorCode](Classes/ProcessErrorCode.md) | Singleton catalogue of machine-readable error codes and their default severity/retryability.                                                                           |
-| [Phrase](Classes/Phrase.md)                     | Lightweight `{variable}` template engine used to build text from entity attributes.                                                                                    |
+
+### クラスリファレンス
+
+| クラス                                             | 説明                                                                      |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| [Process](Classes/Process.md)                   | メインのオーケストレーター — すべてのバッチ操作およびエンティティ操作のエントリーポイントです。                       |
+| [Scheduler](Classes/Scheduler.md)               | 自動再計算スケジューラー — バックグラウンドタスク、強制実行/キャンセル、および実行時ステータスを管理します。                 |
+| [StudioEmbedder](Classes/StudioEmbedder.md)     | 保存済みの定義を使用して、オンデマンドでレンダリングとエンベディングを行います (例: 検索クエリのベクトルの作成)。何も永続化されません。 |
+| [Settings](Classes/Settings.md)                 | 設定ファイル `embeddings.json` を読み込み、保存します。                                  |
+| [Definition](Classes/Definition.md)             | 1 つのベクトルフィールドを記述します: データクラス、フィールド名、モデルエイリアス、および文章テンプレート。                |
+| [Embedder](Classes/Embedder.md)                 | リトライ/バックオフ処理を備えた、AIKit エンベディング API の薄いラッパーです。                          |
+| [EmbedderResult](Classes/EmbedderResult.md)     | API レスポンスを正規化する型付きラッパー — ベクトル、使用量メトリクス、レート制限の状態。                        |
+| [ProcessResult](Classes/ProcessResult.md)       | すべてのバッチ関数が返します — 統計情報とエラーの内訳。                                           |
+| [ProcessError](Classes/ProcessError.md)         | `ProcessResult.errors` 内の型付きエントリー — スコープ、重大度、コード、参照、メッセージ、再試行可否。         |
+| [ProcessErrorCode](Classes/ProcessErrorCode.md) | 機械可読なエラーコードと、そのデフォルトの重大度・再試行可否を集約したシングルトンのカタログです。                       |
+| [Phrase](Classes/Phrase.md)                     | エンティティの属性からテキストを組み立てるために使用される、軽量な `{variable}` テンプレートエンジンです。            |
+
+
 
 ### 参照
 
-Blog post: [Vectorize your data effortlessly with 4D Embedding Studio](https://blog.4d.com/vectorize-your-data-effortlessly-with-4d-vector-studio)
+ブログ記事: [Vectorize your data effortlessly with 4D Embedding Studio](https://blog.4d.com/vectorize-your-data-effortlessly-with-4d-vector-studio)

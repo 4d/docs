@@ -88,10 +88,10 @@ L'identifiant du gestionnaire est le couple [motif + un verbe parmi la liste des
 Les motifs d'URL peuvent être fournis sous forme de **préfixes** ou en utilisant des **expressions régulières** (*regex*).
 
 - Pour déclarer un motif de préfixe, utilisez le nom de propriété "pattern" dans le fichier HTTPHandlers.json. Les préfixes sont considérés comme des expressions régulières contenant déjà un `/` initial et final.  
-  Ex : `"pattern" : "docs"` ou `"pattern" : "docs/invoices"`
+Ex : `"pattern" : "docs"` ou `"pattern" : "docs/invoices"`
 
 - Pour déclarer un motif d'expression régulière, utilisez le nom de la propriété "regexPattern" dans le fichier HTTPHandlers.json. Les motifs d'expressions régulières sont traités directement.
-  Ex: `"regexPattern" : "/docs/.+/index\.html"`
+Ex: `"regexPattern" : "/docs/.+/index\.html"`
 
 Les propriétés "Pattern" et "regexPattern" ne peuvent pas être utilisées dans la même définition de gestionnaire (dans ce cas, seule la propriété "regexPattern" est prise en compte).
 

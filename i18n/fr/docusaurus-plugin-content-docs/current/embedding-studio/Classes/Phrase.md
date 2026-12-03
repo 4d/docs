@@ -5,22 +5,22 @@ title: Phrase
 
 # Phrase
 
-The `Phrase` class is a lightweight template engine: a template with `{variable}` placeholders is compiled once, then rendered efficiently against different data objects.
+La classe `Phrase` est un moteur de modèles léger : un modèle de phrase contenant des marqueurs `{variable}` est compilé une seule fois, puis rendu efficacement à partir de différents objets de données.
 
 ## Propriétés
 
-| Nom de propriété | Type       | Description                                                                                                            |
-| ---------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `template`       | Text       | Computed — returns the original template string.                                                       |
-| `keys`           | Collection | Computed — returns the variable names found in the template, dot-notation keys joined back to strings. |
+| Nom de propriété | Type       | Description                                                                                                                                       |
+| ---------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `template`       | Text       | Calculée — retourne la chaîne du modèle d'origine.                                                                                                |
+| `keys`           | Collection | Calculée — retourne les noms de variables trouvés dans le modèle, les clés en notation pointée étant reconstituées sous forme de chaînes. |
 
 ## Class constructor
 
-Compile a template. Compilation walks the template once and extracts static parts and variable paths.
+Compile un modèle de phrase. La compilation parcourt le modèle une seule fois et en extrait les parties statiques et les chemins des variables.
 
-| Nom de l'argument | Type | Description                                                |
-| ----------------- | ---- | ---------------------------------------------------------- |
-| *template*        | Text | Template string with `{variable}` markers. |
+| Nom de l'argument | Type | Description                                                         |
+| ----------------- | ---- | ------------------------------------------------------------------- |
+| *template*        | Text | Chaîne du modèle contenant des marqueurs `{variable}`. |
 
 ```4d
 var $tpl:=cs.EmbeddingStudio.Phrase.new("Hello {firstName}, you study at {schoolName}.")
@@ -33,12 +33,12 @@ $tpl.keys // → ["firstName"; "schoolName"]
 
 **render**(*data* : Object) : Text
 
-Render the compiled template by replacing variables with values from *data*. Missing keys produce an empty string.
+Rend le modèle compilé en remplaçant les variables par les valeurs de *data*. Les clés manquantes produisent une chaîne vide.
 
-| Argument                | Type   | Description                                                                                            |
-| ----------------------- | ------ | ------------------------------------------------------------------------------------------------------ |
-| *data*                  | Object | A plain object or a 4D.Entity whose fields supply the variable values. |
-| Résultat de la fonction | Text   | The rendered text.                                                                     |
+| Argument                | Type   | Description                                                                                                       |
+| ----------------------- | ------ | ----------------------------------------------------------------------------------------------------------------- |
+| *data*                  | Object | Un objet simple ou une 4D.Entity dont les champs fournissent les valeurs des variables. |
+| Résultat de la fonction | Text   | Le texte rendu.                                                                                                   |
 
 ```4d
 var $text:=$tpl.render({firstName: "Alice"; school: {name: "MIT"}})
@@ -52,21 +52,21 @@ $text:=$tpl.render(ds.Students.first())
 
 **validate**(*dataclass* : 4D.DataClass ; *options* : Object) : Object
 
-Validate that all keys in the phrase can be resolved against the given dataclass. Walks dot-notation paths through N:1 / 1:1 relations.
+Vérifie que toutes les clés de la phrase peuvent être résolues par rapport à la dataclass donnée. Parcourt les chemins en notation pointée à travers les relations N:1 / 1:1.
 
-| Argument                | Type                         | Description                                                                                                                           |
-| ----------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| *dataclass*             | 4D.DataClass | The dataclass to validate against.                                                                                    |
-| *options*               | Object                       | Optional validation flags (see below). All default to `False` — storage kind only. |
-| Résultat de la fonction | Object                       | `{success: Boolean, errors: Collection of {key, message}}`.                                                           |
+| Argument                | Type                         | Description                                                                                                                         |
+| ----------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| *dataclass*             | 4D.DataClass | La dataclass par rapport à laquelle valider.                                                                        |
+| *options*               | Object                       | Indicateurs de validation facultatifs (voir ci-dessous). Tous valent `False` par défaut — type storage uniquement. |
+| Résultat de la fonction | Object                       | `{success: Boolean, errors: Collection of {key, message}}`.                                                                         |
 
 #### Options
 
-| Champ             | Type    | Par défaut | Description                                                                                           |
-| ----------------- | ------- | ---------- | ----------------------------------------------------------------------------------------------------- |
-| `allowRelations`  | Boolean | `False`    | Allow dot-notation paths through N:1 / 1:1 relations. |
-| `allowCalculated` | Boolean | `False`    | Allow calculated attributes.                                                          |
-| `allowAlias`      | Boolean | `False`    | Allow alias attributes.                                                               |
+| Champ             | Type    | Par défaut | Description                                                                                  |
+| ----------------- | ------- | ---------- | -------------------------------------------------------------------------------------------- |
+| `allowRelations`  | Boolean | `False`    | Autorise les chemins en notation pointée à travers les relations N:1 / 1:1. |
+| `allowCalculated` | Boolean | `False`    | Autorise les attributs calculés.                                                             |
+| `allowAlias`      | Boolean | `False`    | Autorise les attributs alias.                                                                |
 
 ```4d
 var $tpl:=cs.EmbeddingStudio.Phrase.new("{firstName} at {school.name}")
@@ -81,27 +81,27 @@ $v:=$tpl.validate(ds.Students; {allowRelations: True})
 // $v.success → True
 ```
 
-#### Rejected shapes
+#### Formes rejetées {#rejected-shapes}
 
-Regardless of options:
+Quelles que soient les options :
 
-- Attributes that do not exist on the dataclass.
-- Attributes whose class ID is `4D.Vector`.
-- 1:N relations (`relatedEntities`) as the final key.
-- Intermediate segments that are not relations (when dot-notation is used).
+- Les attributs qui n'existent pas dans la dataclass.
+- Les attributs dont l'ID de classe est `4D.Vector`.
+- Les relations 1:N (`relatedEntities`) en tant que clé finale.
+- Les segments intermédiaires qui ne sont pas des relations (lorsque la notation pointée est utilisée).
 
-### attributs()
+### attributes()
 
 **attributes**(*dataclass* : 4D.DataClass) : Collection
 
-Resolves each phrase key against *dataclass* and returns an ordered Collection of ORDA attribute descriptor objects, one per key in the same order as `.keys`. For dot-notation paths, traverses N:1 relations to reach the final attribute. Pushes `Null` for any key whose path cannot be resolved (unknown attribute or non-relation intermediate segment).
+Résout chaque clé de la phrase par rapport à *dataclass* et retourne une collection ordonnée d'objets descripteurs d'attributs ORDA, un par clé, dans le même ordre que `.keys`. Pour les chemins en notation pointée, traverse les relations N:1 pour atteindre l'attribut final. Ajoute `Null` pour toute clé dont le chemin ne peut pas être résolu (attribut inconnu ou segment intermédiaire qui n'est pas une relation).
 
-| Argument                | Type                         | Description                                                                                  |
-| ----------------------- | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| *dataclass*             | 4D.DataClass | The dataclass to resolve attributes against.                                 |
-| Résultat de la fonction | Collection                   | Ordered collection of ORDA attribute objects (or `Null`). |
+| Argument                | Type                         | Description                                                                        |
+| ----------------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
+| *dataclass*             | 4D.DataClass | La dataclass par rapport à laquelle résoudre les attributs.        |
+| Résultat de la fonction | Collection                   | Collection ordonnée d'objets attribut ORDA (ou `Null`). |
 
-Each resolved entry is an ORDA attribute descriptor with `.name`, `.kind`, and more — see [DataClass.attributeName](https://developer.4d.com/docs/API/DataClassClass#attributename).
+Chaque entrée résolue est un descripteur d'attribut ORDA avec `.name`, `.kind`, etc. — voir [DataClass.attributeName](https://developer.4d.com/docs/API/DataClassClass#attributename).
 
 ```4d
 var $tpl:=cs.EmbeddingStudio.Phrase.new("{firstName} graduated from {school.name}")
@@ -113,5 +113,5 @@ var $attrs:=$tpl.attributes(ds.Students)
 
 ## Voir également
 
-- [Definition](Definition.md) — holds a `Phrase`.
-- [StudioEmbedder.render()](StudioEmbedder.md#render) — renders a phrase for an entity, non-persisting.
+- [Definition](Definition.md) — contient une `Phrase`.
+- [StudioEmbedder.render()](StudioEmbedder.md#render) — rend une phrase pour une entité, sans persistance.

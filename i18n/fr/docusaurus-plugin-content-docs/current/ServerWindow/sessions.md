@@ -185,5 +185,5 @@ Un délai d'expiration de la session QUIC est automatiquement utilisé pour gér
 - Si la connexion n'est pas rétablie avant l'expiration du délai de la session QUIC, celle-ci est fermée.
   - Dans le cas d'une session distante fermée depuis le serveur, une ligne de warning est enregistrée dans le [journal de diagnostic](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt).
   - Dans le cas d'une session serveur fermée à partir d'une machine distante, une boîte de dialogue d'avertissement est affichée afin que l'utilisateur puisse redémarrer l'application distante ou quitter :  
-    ![](../assets/en/Desktop/remote-not-responding.png)
+  ![](../assets/en/Desktop/remote-not-responding.png)
 

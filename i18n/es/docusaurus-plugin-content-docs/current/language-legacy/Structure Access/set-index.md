@@ -12,7 +12,7 @@ displayed_sidebar: docs
 | Parámetro | Tipo |  | Descripción |
 | --- | --- | --- | --- |
 | unField | Field | &#8594; | Campo del cual crear o borrar el índice |
-| index | Boolean, Integer | &#8594; | True = crear el índice, False = borrar el índice, o<br/>Crear un índice del tipo: -1 = Palabras claves, 0 = por defecto, 1 = B-Tree estándar, 3 = B-Tree cluster, 4 = Coseno, 5 = Producto escalar, 6 = Euclídeo |
+| index | Boolean, Integer | &#8594; | True = crear el índice, False = borrar el índice, o<br/>Crear un índice del tipo: -1 = Palabras claves, 0 = por defecto, 1 = B-Tree estándar, 3 = B-Tree cluster, 4 = Coseno, 5 = Producto escalar, 6 = Euclídeo, 7 = Estándar objeto |
 | * | Operator | &#8594; | Si se pasa * indexación asincrónica |
 </div>
 <!-- END REF-->
@@ -22,6 +22,7 @@ displayed_sidebar: docs
 
 |Versión|Cambios|
 |---|---|
+|21 R6|Nuevo valor de índice estándar para objetos|
 |21 R5|Soporte para índices vectoriales Cosine, Dot y Euclidean|
 |11 SQL|Modificado|
 |<6|Creado|
@@ -31,14 +32,13 @@ displayed_sidebar: docs
 
 ## Nota de compatibilidad 
 
-<!--REF #_command_.SET INDEX.Summary-->**SET INDEX**, aunque es un comando heredado, todavía es totalmente compatible y puede permanecer en su aplicación, no es necesario volver a escribir el código existente.<!-- END REF--> Sin embargo, sería mejor utilizar [CREATE INDEX](../commands/create-index) y [DELETE INDEX](../commands/delete-index) para administrar los índices porque brindan más funcionalidades.
+**SET INDEX**, aunque es un comando heredado, todavía es totalmente compatible y puede permanecer en su aplicación, no es necesario volver a escribir el código existente. Sin embargo, sería mejor utilizar [CREATE INDEX](../commands/create-index) y [DELETE INDEX](../commands/delete-index) para administrar los índices porque brindan más funcionalidades.
 
 ## Descripción 
 
-El comando **SET INDEX** acepta dos sintaxis:
-
+<!--REF #_command_.SET INDEX.Summary-->El comando **SET INDEX** acepta dos sintaxis:  
 * Si pasa un booleano en el parámetro *index*, el comando crea o borra el índice para el campo que pasó en *campo*.
-* Si pasa un entero el parámetro *index*, el comando crea un índice del tipo especificado.
+* Si pasa un entero el parámetro *index*, el comando crea un índice del tipo especificado.<!-- END REF-->
 
 **index = Booleano**
 
@@ -46,7 +46,7 @@ Para indexar el campo, pase True en *index*. El comando crea un índice del tipo
 Si pasa False en *index*, el comando borrará todos los índices estándar (es decir, no compuestos ni palabras claves) asociados al campo. Si el índice no existe, el comando no hace nada.
 
 **index = Entero**  
-En este caso, el comando crea un índice del tipo especificado por *campo*. Puede pasar una de las siguientes constantes, que se encuentran en el tema “*Tipo de índice*”:
+En este caso, el comando crea un [índice del tipo especificado](../../Develop/structure-indexes.md#tipos-de-índices) por *campo*. Puede pasar una de las siguientes constantes:
 
 | Constante            | Tipo         | Valor | Comentario                                                                                                                                                                                               |
 | -------------------- | ------------ | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -57,6 +57,7 @@ En este caso, el comando crea un índice del tipo especificado por *campo*. Pued
 | Vector cosine index | Entero largo | 4 | Índice optimizado para consultas de IA que utilizan la [similitud coseno](../../API/VectorClass.md#cosinesimilarity) |
 | Vector dot index | Entero largo | 5 | Índice optimizado para consultas de IA que utilizan la [similitud del producto escalar](../../API/VectorClass.md#dotsimilarity) |
 | Vector euclidean index | Entero largo | 6 | Índice optimizado para consultas de IA que utilizan la [distancia euclídea](../../API/VectorClass.md#euclideandistance) |
+| Object standard index | Entero largo | 7 | Índice estándar para campos objeto |
 
 :::note
 

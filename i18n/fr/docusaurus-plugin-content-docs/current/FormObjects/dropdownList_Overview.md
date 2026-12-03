@@ -5,9 +5,16 @@ title: Liste déroulante
 
 Les listes déroulantes sont des objets de formulaire qui permettent à l'utilisateur de sélectionner un élément dans une liste. Vous gérez les éléments qui apparaissent dans les listes déroulantes à l’aide d'un objet, d'un tableau, d’une énumération ou d'une action standard.
 
-Sous macOS, les listes déroulantes sont aussi parfois appelées "pop-up menu". Les deux noms font référence aux mêmes objets. Comme le montre l'exemple suivant, l'apparence de ces objets peut différer légèrement selon la plateforme :
+Sous macOS, les listes déroulantes sont aussi parfois appelées "pop-up menu". Les deux noms font référence aux mêmes objets. Comme le montre l'exemple suivant, l'apparence de ces objets peut varier légèrement selon la plate-forme et le [mode de menu déroulant](./properties_Display.md#flyout-mode) sélectionné :
 
-![](../assets/en/FormObjects/popupDropdown_appearance.png)
+- macOS avec le mode "pop-up" :  
+  ![](../assets/en/FormObjects/dropdown-mac.png)
+
+- Windows avec mode "pull-down" ([rendu FluentUI](../FormEditor/forms.md#fluent-ui-rendering) requis):  
+  ![](../assets/en/FormObjects/dropdown-windows.png)
+
+- Windows (rendu classic) :  
+  ![](../assets/en/FormObjects/dropdown-windows-classic.png)
 
 ## Types de listes déroulantes
 
@@ -28,21 +35,33 @@ Vous pouvez créer différents types de listes déroulantes avec différentes fo
 
 > Cette fonctionnalité n'est disponible que dans les projets 4D.
 
+<details><summary>Historique</summary>
+
+| Release | Modifications                                      |
+| ------- | -------------------------------------------------- |
+| 21 R6   | Prise en charge des éléments stylés et modifiables |
+
+</details>
+
 Un [objet](Concepts/dt_object.md) encapsulant une [collection](Concepts/dt_collection.md) peut être utilisé comme source de données d'une liste déroulante. Cet objet doit avoir les propriétés suivantes :
 
-| Propriété      | Type                   | Description                                                                                                                                                                                                                                                                              |
-| -------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `values`       | Collection             | Obligatoire - Collection de valeurs scalaires. Toutes les valeurs doivent être du même type. Types pris en charge: <li>numériques</li><li>dates</li><li>heures</li>Si vide ou non définie, la liste déroulante est vide. |
-| `index`        | number                 | Indice de l'élément sélectionné (valeur comprise entre 0 et `collection.length-1`). Si vous passez -1, `currentValue` est affiché sous la forme d'un texte exemple                                                                                    |
-| `currentValue` | identique à Collection | Élément actuellement sélectionné (utilisé comme texte exemple si passé par code)                                                                                                                                                                                      |
+| Propriété      | Type                                          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `values`       | Collection                                    | Obligatoire - Collection des éléments utilisés pour établir la liste. Les éléments peuvent être soit des valeurs scalaires, soit des objets ([voir ci-dessous](#customizing-items-with-object-entries)). Les valeurs scalaires doivent toutes être d'un même type de données parmi les valeurs sélectionnables (`text`, `integer`, `boolean`, `date` ou `time`). Si cette propriété est vide ou non définie, la liste déroulante n'affiche aucun élément. |
+| `index`        | number                                        | Index de l'élément sélectionné dans la collection complète de `values` (numérotée à partir de 0). Les éléments non sélectionnables et les éléments de séparation conservent leur position et sont pris en compte dans `index`. Si vous passez -1, `currentValue` est affiché sous la forme d'un texte exemple                                                                                                                                                                                                |
+| `currentValue` | Même type scalaire que la valeur sélectionnée | Élément scalaire actuellement sélectionné (utilisé comme texte exemple si passé par code). Pour les éléments de type objet, il s'agit de la propriété `value` de l'élément, et non de l'objet dans son ensemble.                                                                                                                                                                                                                                                                                             |
 
-Si l'objet contient d'autres propriétés, elles sont ignorées.
+Les propriétés supplémentaires situées au niveau supérieur de l'objet source de données sont ignorées par le moteur de rendu du menu déroulant.
 
 Pour initialiser l'objet associé à la liste déroulante, vous pouvez :
 
 - Entrer une liste de valeurs par défaut dans les propriétés de l'objet en sélectionnant `<Static List>` dans le thème [Data Source](properties_DataSource.md) de la liste des propriétés. Les valeurs par défaut sont chargées automatiquement dans un objet.
 
-- Exécuter le code qui crée l'objet et ses propriétés. Par exemple, si "myList" est la [variable](properties_Object.md#variable-or-expression) associée à la liste déroulante, vous pouvez écrire dans l'événement formulaire [On Load](Events/onLoad.md) :
+- Exécuter le code qui crée l'objet et ses propriétés.
+
+#### Exemple avec valeurs scalaires
+
+Si "Form.myDrop" est l'[expression](properties_Object.md#variable-or-expression) associée à la liste déroulante, vous pouvez écrire dans l'événement formulaire [On Load](Events/onLoad.md) :
 
 ```4d
 // Form.myDrop est la source de données de l'objet formulaire
@@ -65,6 +84,100 @@ Après que l'utilisateur sélectionne une valeur :
 Form.myDrop.values // ["apples","nuts","pears","oranges","carrots"]
 Form.myDrop.currentValue //"oranges"
 Form.myDrop.index //3
+```
+
+### Personnalisation des éléments avec des objets
+
+:::note Compatibilité
+
+Sous Windows, la personnalisation des éléments n'est disponible que dans les formulaires affichés avec [Fluent UI](../FormEditor/forms.md#fluent-ui-rendering).
+
+:::
+
+Au sein de la collection d'objets `values`, chaque élément peut être un objet définissant la présentation et le comportement de l'article de la liste :
+
+| Propriété de l'élément | Type                                      | Description                                                                                                                                                                                                                                                   |
+| ---------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `values[].value`       | Text, Integer, Boolean, Date, ou Time     | Valeur scalaire représentée par l'élément. Si l'élément est sélectionnable, elle peut devenir `currentValue`. Si ce paramètre est omis et que `separator` n'est pas `true`, l'élément s'affiche sans libellé. |
+| `values[].selectable`  | Boolean                                   | Optionnel. Par défaut : `true`. Lorsque la valeur est `false`, l'élément est visible mais ne peut pas être sélectionné.                                                                       |
+| `values[].picture`     | 4D.File, Picture, ou Text | Icône/image optionnelle. Une valeur de texte doit être un chemin d'image valide.                                                                                                                                              |
+| `values[].fontWeight`  | Text                                      | Optionnel. "normal" ou "bold".                                                                                                                                                                                                |
+| `values[].fontStyle`   | Text                                      | Optionnel. "normal" ou "italic".                                                                                                                                                                                              |
+| `values[].color`       | Text ou Integer                           | Couleur du texte optionnelle. Prend en charge les noms de couleurs CSS, les chaînes de couleurs en hexadécimal, les chaînes RVB et les valeurs RVB sous forme d'entiers.                                                      |
+| `values[].separator`   | Boolean                                   | Optionnel. Par défaut : `false`. Lorsque la valeur est `true`, l'élément est affiché sous forme de séparateur et toutes les autres propriétés de l'élément sont ignorées.                     |
+
+:::tip Article(s) de blog sur le sujet
+
+[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+
+:::
+
+#### Règles de rendu et de priorité
+
+- Si `separator = true`, l'élément est toujours affiché sous la forme d'un séparateur non sélectionnable. Dans ce cas, `value`, `selectable`, `picture`, `color`, `fontWeight` et `fontStyle` sont ignorés.
+- Une valeur texte scalaire "-" est interprétée comme un séparateur (par compatibilité). Un "-" utilisé comme propriété `.value` dans une entrée d'objet est interprété comme un libellé standard et non comme un séparateur.
+- Si `value` est omis et que `separator` n'est pas égal à `true`, l'élément n'a pas de libellé de texte.
+- Les propriétés `color`, `fontWeight` et `fontStyle` ne s'appliquent que lorsqu'une `value` est affichée.
+- Si `selectable` est omis, il est considéré comme `true`.
+- Les éléments non sélectionnables et les éléments séparateurs restent dans la collection `values` et conservent leurs positions d'index d'origine.
+
+#### Notes de plate-forme concernant les éléments non sélectionnables
+
+Lorsque `selectable` vaut "false" :
+
+- Sous **Windows**, si la propriété `color` est explicitement définie, cette couleur s'affiche telle quelle ; si la propriété `color` n'est pas définie, l'élément s'affiche en gris.
+- Sous **macOS**, les éléments non sélectionnables sont affichés avec un effet de transparence, même lorsque la propriété `color` est définie.
+
+#### Emplacement de l'image
+
+Pour les éléments non séparateurs comportant une `picture` :
+
+- Éléments alignés à gauche ou au centre : l'image s'affiche à gauche de la valeur.
+- Éléments alignés à droite : l'image s'affiche à droite de la valeur.
+- Si `value` est omis, l'image s'affiche seule.
+
+:::note Limitation technique
+
+Sous Windows ou macOS, l'image s'affiche toujours **à gauche** lorsque la source de données est une liste hiérarchique.
+
+:::
+
+#### Exemple avec valeurs scalaires et objets
+
+```4d
+// Form.myDrop est la source de données de l'objet formulaire
+
+Form.myDrop := New object
+Form.myDrop.values := New collection
+
+// Titre non sélectionnable
+Form.myDrop.values.push({value: "Priority"; selectable: False})
+
+// Éléments sélectionnables avec mise en forme
+Form.myDrop.values.push({value: "Urgent"; picture: File("/RESOURCES/icons/urgent.png"); color: "#C42B1C"; fontWeight: "bold"})
+Form.myDrop.values.push({value: "Normal"; fontWeight: "bold"})
+Form.myDrop.values.push("Low")
+
+// Séparateur visuel
+Form.myDrop.values.push({separator: True})
+
+// Message non sélectionnable
+Form.myDrop.values.push({value: "Information"; selectable: False; fontStyle: "italic"})
+
+// Mode « placeholder »
+Form.myDrop.index:=-1
+Form.myDrop.currentValue:="Select a level"
+```
+
+![](../assets/en/FormObjects/dropdown-example.png)
+
+Après que l'utilisateur sélectionne une valeur :
+
+![](../assets/en/FormObjects/dropdown-example-2.png)
+
+```4d
+//Form.myDrop.currentValue = "Normal"
+//Form.myDrop.index = 2 
 ```
 
 ### Utiliser un tableau
@@ -144,8 +257,6 @@ Lorsque vous avez associé une liste déroulante à une énumération et à un c
 Une liste déroulante hiérarchique a une sous-liste associée à chaque élément de la liste. Voici un exemple de liste déroulante hiérarchique :
 
 ![](../assets/en/FormObjects/popupDropdown_hierar.png)
-
-> Dans les formulaires, les listes déroulantes hiérarchiques sont limitées à deux niveaux.
 
 Vous pouvez affecter la liste hiérarchique à l'objet liste déroulante en utilisant le champ [Enumération](properties_DataSource.md#choice-list) de la liste des propriétés.
 

@@ -12,7 +12,7 @@ displayed_sidebar: docs
 | Parâmetro | Tipo |  | Descrição |
 | --- | --- | --- | --- |
 | campo | Field | &#8594; | campo para o qual criar ou apagar o índice |
-| indice | Boolean, Integer | &#8594; | True = criar índice, False = apagar índice, ou<br/>Criar um índice do tipo: -1 = palavras chaves, 0 = por padrão, 1 = B-Tree padrão, 3 = B-Tree cluster, 4 = Cosine, 5 = Dot, 6 = Euclidean  |
+| indice | Boolean, Integer | &#8594; | True = criar índice, False = apagar índice, ou<br/>Criar um índice do tipo: -1 = palavras chaves, 0 = por padrão, 1 = B-Tree padrão, 3 = B-Tree cluster, 4 = Cosine, 5 = Dot, 6 = Euclidean, 7 = Object standard |
 | * | Operator | &#8594; | Índice assincrônico se * for passado |
 </div>
 <!-- END REF-->
@@ -22,6 +22,7 @@ displayed_sidebar: docs
 
 |Versão|Alterações|
 |---|---|
+|21 R6|Novo valor para índice padrão de objeto|
 |21 R5|Suporte para índices vetoriais Cosine, Dot, Euclidean|
 |11 SQL|Modificado|
 |<6|Criado|
@@ -31,21 +32,20 @@ displayed_sidebar: docs
 
 ## Nota de compatibilidade 
 
-<!--REF #_command_.SET INDEX.Summary-->**SET INDEX**, apesar de ser um comando herdado, ainda é compatível e pode permanecer em sua aplicação, não é necessário voltar a escrever o código existente.<!-- END REF--> Entretanto, é melhor usar [CREATE INDEX](../commands/create-index) y [DELETE INDEX](../commands/delete-index) para administrar os índices porque oferecem mais funcionalidades.
+<!--REF #_command_.SET INDEX.Summary-->**SET INDEX**, apesar de ser um comando herdado, ainda é compatível e pode permanecer em sua aplicação, não é necessário voltar a escrever o código existente. Entretanto, é melhor usar [CREATE INDEX](../commands/create-index) y [DELETE INDEX](../commands/delete-index) para administrar os índices porque oferecem mais funcionalidades.<!-- END REF--> 
 
 ## Descrição 
 
-O comando SET INDEX aceita duas sintaxes:
-
+<!--REF #_command_.SET INDEX.Summary-->O comando SET INDEX aceita duas sintaxes:  
 * Se passa um booleano no parâmetro *índice*, o comando cria ou apaga o índice de campo.
-* Se passa um inteiro no parâmetro *índice*, o comando cria um índice do tipo especificado.
+* Se passa um inteiro no parâmetro *índice*, o comando cria um índice do tipo especificado.<!-- END REF-->
 
 **índice = Booleano**  
 Para indexar o campo, passe True em *índice*. O comando cria um índice do tipo "por padrão". Se o índice já existir, o comando não faz nada.  
 Se passar False em *índice*, o comando apagará todos os índices (não-compostos e não-palavras-chaves) associados ao campo. Se o índice não existir, o comando não faz nada.  
   
 **índice = Inteiro**  
-Nesse caso, o comando cria um índice do tipo especificado por *Campo*. Pode passar uma das seguintes constantes, que são encontradas no tema “*Tipo de Índice*” :
+Nesse caso, o comando cria um [índice do tipo especificado](../../Develop/structure-indexes.md#types-of-indexes) por *Campo*. Pode passar uma das seguintes constantes:
 
 | Constante            | Tipo          | Valor | Comentário    |
 | -------------------- | ------------- | ----- | ----- |
@@ -56,6 +56,7 @@ Nesse caso, o comando cria um índice do tipo especificado por *Campo*. Pode pas
 | Vector cosine index | Inteiro longo | 4    | Índice otimizado para consultas de IA usando [cosine similarity](../../API/VectorClass.md#cosinesimilarity) |
 | Vector dot index | Inteiro longo | 5    | Índice otimizado para consultas de IA usando [dot similarity](../../API/VectorClass.md#dotsimilarity)  |
 | Vector euclidean index | Inteiro longo | 6    | Índice otimizado para consultas de IA usando [euclidean distance](../../API/VectorClass.md#euclideandistance)  |
+| Object standard index | Inteiro longo | 7    | Índice padrão para campos objeto  |
 
 
 :::note

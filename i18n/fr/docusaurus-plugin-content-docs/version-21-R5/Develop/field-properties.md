@@ -1,6 +1,6 @@
 ---
 id: structure-fields
-title: Fields
+title: Champs
 ---
 
 <!-- INCLUDE my.section.id.Desc -->

@@ -13,7 +13,7 @@ displayed_sidebar: docs
 | --- | --- | --- | --- |
 | tabela | Table | &#8594; | Tabela para qual criar um índice |
 | arrayCampos | Pointer array | &#8594; | Ponteiros aos campos a serem indexados |
-| tipoIndice | Integer | &#8594; | Tipo de índice a criar: -1 = Palavra chave, 0 = padrão, 1 = B-Tree padrão, 3 = Cluster B-Tree, 4 = Cosine, 5 = Dot, 6 = Euclidean |
+| tipoIndice | Integer | &#8594; | Tipo de índice a criar: -1 = Palavra chave, 0 = padrão, 1 = B-Tree padrão, 3 = Cluster B-Tree, 4 = Cosine, 5 = Dot, 6 = Euclidean, 7 = Object standard |
 | nomeIndice | Text | &#8594; | Nome de Índice a criar |
 | * | Operador | &#8594; | Se passado = índice assincrônico |
 </div>
@@ -24,6 +24,7 @@ displayed_sidebar: docs
 
 |Versão|Alterações|
 |---|---|
+|21 R6|Object standard index novo valor|
 |21 R5|Suporte para índices vetoriais Cosine, Dot, Euclidean|
 |11 SQL|Criado por|
 
@@ -36,7 +37,7 @@ O comando **CREATE INDEX** <!--REF #_command_.CREATE INDEX.Summary-->cria um ín
 
 O índice é criado para a tabela *minhaTabela* utilizando um ou mais campos determinados pelo array de ponteiros *arrayCampos*. Este array contém apenas uma linha se quiser criar um índice simples e dois ou mais quando quiser criar um índice composto (exceto no caso de um índice de palavras chaves). No caso dos índices compostos, a ordem dos campos no array é importante durante a construção do índice.  
   
-O parâmetro *tipoIndice* permite definir o tipo de índice a criar. Pode passar uma das seguintes constantes, que se encontram no tema *Tipo de Índice*:  
+O parâmetro *tipoIndice* permite definir o [tipo de índice](../../Develop/structure-indexes.md#types-of-indexes) a criar. Pode passar uma das seguintes constantes:  
 
 | Constante            | Tipo          | Valor | Comentário  |
 | -------------------- | ------------- | ----- | ----- |
@@ -47,6 +48,7 @@ O parâmetro *tipoIndice* permite definir o tipo de índice a criar. Pode passar
 | Vector cosine index | Inteiro longo | 4    | Índice otimizado para consultas de IA usando [cosine similarity](../../API/VectorClass.md#cosinesimilarity) |
 | Vector dot index | Inteiro longo | 5    | Índice otimizado para consultas de IA usando [dot similarity](../../API/VectorClass.md#dotsimilarity)  |
 | Vector euclidean index | Inteiro longo | 6    | Índice otimizado para consultas de IA usando [euclidean distance](../../API/VectorClass.md#euclideandistance)  |
+| Object standard index | Inteiro longo | 7    | Índice padrão para campos objeto  |
 
 :::note
 

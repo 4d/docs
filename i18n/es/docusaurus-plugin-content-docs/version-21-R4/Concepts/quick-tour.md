@@ -429,7 +429,7 @@ Las siguientes convenciones se utilizan en la documentación del lenguaje 4D:
 - los caracteres{ }` (llaves) indican parámetros opcionales. For example,`.delete({ option : Integer })\\` means that the *option* parameter may be omitted when calling the function.
 - la palabra clave `any` se utiliza para los parámetros que pueden ser de cualquier valor (número, texto, booleano, fecha, hora, objeto, colección...).
 - when a parameter can accept several types, they are listed and separated by comma, for example: `value : Text, Real, Date, Time`
-  This means the parameter *value* can be Text OR Real OR Date OR Time.
+This means the parameter *value* can be Text OR Real OR Date OR Time.
 - **parámetro variable**: la notación `...param: Type` indica de 0 a un número ilimitado de parámetros del mismo tipo. Por ejemplo, `.concat( value : any { ;...valueN :any }) : Collection` significa que se puede pasar a la función un número ilimitado de valores de cualquier tipo.
 - **grupo variable de parámetros**: la notación `{; ...(param1 : Tipo ; param2 : Tipo)}` indica de 1 a un número ilimitado de grupos de parámetros. Por ejemplo, `COLLECTION TO ARRAY( collection : Collection ; array : Array {; propertyName : Text}{; ...(array : Array ; propertyName : Text) })` significa que se puede pasar al comando un número ilimitado de pares de valores de tipo array/texto.
 

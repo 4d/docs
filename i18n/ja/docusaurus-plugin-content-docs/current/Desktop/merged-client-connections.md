@@ -10,7 +10,7 @@ title: Merged Client Connections
 組み込みクライアントアプリの接続プロシージャーは、専用サーバーが使用不可能な場合にも柔軟に対応します。 4Dクライアントアプリのスタートアップシナリオは、次のとおりです:
 
 1. クライアントアプリ内の "EnginedServer.4DLink" ファイルに有効な接続情報が保存されていた場合、クライアントアプリはその指定されたサーバーアドレスへ接続を試みます。  
-   またはクライアントアプリは検索サービスを使用してサーバーへの接続を試みます (同じサブネット内に公開されたサーバー名に基づいて検索します)。
+ またはクライアントアプリは検索サービスを使用してサーバーへの接続を試みます (同じサブネット内に公開されたサーバー名に基づいて検索します)。
 
 2. これが失敗した場合、クライアントアプリケーションは、アプリケーションのユーザー設定フォルダーに保存されている情報 ("lastServer.xml" ファイル、詳細は後述参照) を使用してサーバーへの接続を試みます。
 3. これが失敗した場合、クライアントアプリケーションは接続エラーダイアログボックスを表示します。
@@ -42,14 +42,14 @@ userPrefs:=Get 4D folder(Active 4D Folder)
 組み込みクライアントアプリがサーバーに接続できない場合、標準のサーバー選択ダイアログボックスを表示するかどうかは設定しておくことができます。 The configuration depends on the value of the [ServerSelectionAllowed](../BuildApplication/client-server.md#serverselectionallowed) XML key on the machine where the application was built:
 
 - **エラーメッセージを表示し、サーバー選択ダイアログボックスを表示させない**。  
-  デフォルトの挙動です。アプリケーションは終了する以外の選択肢がありません。  
-  `ServerSelectionAllowed`: **False** or key omitted
+デフォルトの挙動です。アプリケーションは終了する以外の選択肢がありません。  
+`ServerSelectionAllowed`: **False** or key omitted
 
   ![](../assets/en/Project/connect1.png)
 
 - **エラーメッセージを表示し、サーバー選択ダイアログボックスへのアクセスを可能にする**。  
-  ユーザーは **選択...** ボタンをクリックすることによって、サーバー選択ウィンドウにアクセスできます。  
-  `ServerSelectionAllowed`: **True**
+ユーザーは **選択...** ボタンをクリックすることによって、サーバー選択ウィンドウにアクセスできます。  
+`ServerSelectionAllowed`: **True**
 
   ![](../assets/en/Project/connect2.png)  
   ![](../assets/en/Project/connect3.png)

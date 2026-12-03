@@ -1,24 +1,24 @@
 ---
 id: scheduler
-title: Périodicité
+title: Scheduler
 ---
 
-# Périodicité
+# Scheduler
 
-The `Scheduler` class is the public entry point for the **automated embedding recalculation** service. It maintains a background task that runs the embedding pipeline (see [Process](Process.md)) at a configured interval or a fixed daily time, guarantees that **at most one** recalculation batch runs at a time, and exposes runtime status for administration and monitoring interfaces.
+La classe `Scheduler` est le point d'entrée public du service de **recalcul automatisé des embeddings**. Elle maintient une tâche en arrière-plan qui exécute le pipeline d'embedding (voir [Process](Process.md)) à un intervalle configuré ou à une heure quotidienne fixe, garantit qu'**un seul** lot de recalcul s'exécute à la fois, et expose l'état d'exécution pour les interfaces d'administration et de supervision.
 
-It is a **singleton**, accessed through `cs.EmbeddingStudio.Scheduler.me`.
+C'est un **singleton**, accessible via `cs.EmbeddingStudio.Scheduler.me`.
 
-The scheduler runs two named workers:
+Le planificateur exécute deux workers nommés :
 
-| Worker                     | Rôle                                                                                                                                                            |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EmbeddingStudioScheduler` | Background loop that re-reads the config each cycle, computes the next run and fires when due.                                                  |
-| `EmbeddingStudio`          | Execution worker that runs one recalculation batch (shared with the Studio UI, so scheduled and manual runs are serialized). |
+| Worker | Rôle |
+|--------|------|
+| `EmbeddingStudioScheduler` | Boucle d'arrière-plan qui relit la configuration à chaque cycle, calcule la prochaine exécution et la déclenche lorsqu'elle est due. |
+| `EmbeddingStudio` | Worker d'exécution qui lance un lot de recalcul (partagé avec l'interface Studio, de sorte que les exécutions planifiées et manuelles sont sérialisées). |
 
 ## Configuration
 
-The configuration lives under the `scheduler` key of `Settings/embeddings.json`:
+La configuration se trouve sous la clé `scheduler` de `Settings/embeddings.json` :
 
 ```json
 {
@@ -32,32 +32,32 @@ The configuration lives under the `scheduler` key of `Settings/embeddings.json`:
 }
 ```
 
-| Touche           | Type    | Values / range                            | Description                                                                                                                                                                                                                                                          |
-| ---------------- | ------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mode`           | Text    | `"never"` \| `"interval"` \| `"daily"`    | Scheduling mode. Absent/unknown ⇒ `never` (no automatic run).                                                                                                                                                     |
-| `intervalHours`  | Integer | `1`..`24` | Interval mode only. Out-of-range ⇒ default `3`.                                                                                                                                                                                      |
-| `startFrom`      | Text    | `"reference"` \| `"lastExecution"`        | Interval mode only. Anchor of the interval (see below). Anything other than `"lastExecution"` — including the legacy `"now"` — is normalized to `reference`. Default `reference`. |
-| `startReference` | Text    | `"YYYY-MM-DDThh:mm:ss"`                   | Interval mode with `startFrom = "reference"`. Fixed instant the interval counts from. Absent ⇒ the moment the scheduler was armed, then the current instant.                                                         |
-| `dailyTime`      | Text    | `"HH:MM"`                                 | Daily mode only. Time of day for the recalculation. Default `"00:00"`.                                                                                                                                               |
+| Clé             | Type    | Valeurs / plage                    | Description                                                                 |
+|-----------------|---------|------------------------------------|-----------------------------------------------------------------------------|
+| `mode`          | Text    | `"never"` \| `"interval"` \| `"daily"` | Mode de planification. Absent/inconnu ⇒ `never` (aucune exécution automatique). |
+| `intervalHours` | Integer | `1`..`24`                          | Mode interval uniquement. Hors plage ⇒ valeur par défaut `3`.               |
+| `startFrom`     | Text    | `"reference"` \| `"lastExecution"` | Mode interval uniquement. Ancrage de l'intervalle (voir ci-dessous). Toute valeur autre que `"lastExecution"` — y compris l'ancienne valeur `"now"` — est normalisée en `reference`. Valeur par défaut : `reference`. |
+| `startReference`| Text    | `"YYYY-MM-DDThh:mm:ss"`            | Mode interval avec `startFrom = "reference"`. Instant fixe à partir duquel l'intervalle est compté. Absent ⇒ l'instant où le planificateur a été armé, puis l'instant courant. |
+| `dailyTime`     | Text    | `"HH:MM"`                          | Mode daily uniquement. Heure du jour du recalcul. Valeur par défaut : `"00:00"`. |
 
-**Interval anchoring (`startFrom`)**
+**Ancrage de l'intervalle (`startFrom`)**
 
-- `reference` — **fixed rate**: the interval is anchored on the fixed `startReference` instant, so the slots do not drift whatever a run's duration is. Slots are advanced by `intervalHours` until the first one strictly after now. When `startReference` is absent (a fresh or legacy config), the anchor falls back to the moment the scheduler was armed (`start()`), then to the current instant.
-- `lastExecution` — **fixed delay**: the interval is anchored on the last completed recalculation. If the elapsed time since the last run already exceeds the interval (e.g. after a restart), the run is triggered immediately. If there is no prior run, it runs immediately.
+- `reference` — **débit fixe** : l'intervalle est ancré sur l'instant fixe `startReference`, de sorte que les créneaux ne dérivent pas, quelle que soit la durée d'une exécution. Les créneaux sont avancés de `intervalHours` jusqu'au premier strictement postérieur à l'instant présent. Lorsque `startReference` est absent (configuration neuve ou ancienne), l'ancrage se rabat sur l'instant où le planificateur a été armé (`start()`), puis sur l'instant courant.
+- `lastExecution` — **délai fixe** : l'intervalle est ancré sur le dernier recalcul terminé. Si le temps écoulé depuis la dernière exécution dépasse déjà l'intervalle (par exemple après un redémarrage), l'exécution est déclenchée immédiatement. S'il n'y a aucune exécution précédente, elle s'exécute immédiatement.
 
-The effective configuration is read from the file on **every loop cycle**, so changes take effect without restarting the scheduler.
+La configuration effective est lue dans le fichier à **chaque cycle de la boucle**, de sorte que les modifications prennent effet sans redémarrer le planificateur.
 
-## Starting the scheduler
+## Démarrer le planificateur {#starting-the-scheduler}
 
-Configuring a `mode` is **not enough**: nothing runs until the scheduler is started. There are two ways to get there, and which one applies depends on a single option of your host database.
+Configurer un `mode` **ne suffit pas** : rien ne s'exécute tant que le planificateur n'est pas démarré. Il y a deux façons d'y parvenir, et celle qui s'applique dépend d'une seule option de votre base hôte.
 
-### 1. Automatic — let the host database start it
+### 1. Automatique — laisser la base hôte le démarrer
 
-In the host database, open **Settings > Security** and check **"Execute 'On Host Database Event' method of the components"** (it is *unchecked* by default, for security reasons).
+Dans la base hôte, ouvrez **Settings > Security** et cochez **"Execute 'On Host Database Event' method of the components"** (elle est *décochée* par défaut, pour des raisons de sécurité).
 
-With this option on, 4D Embedding Studio starts the scheduler by itself when the host database opens, and stops it when the host database closes. There is nothing else to write.
+Lorsque cette option est activée, 4D Embedding Studio démarre le planificateur de lui-même à l'ouverture de la base hôte, et l'arrête à sa fermeture. Il n'y a rien d'autre à écrire.
 
-Use [`autoStart()`](#autostart) to check whether the option is on:
+Utilisez [`autoStart()`](#autostart) pour vérifier si l'option est activée :
 
 ```4d
 If (Not(cs.EmbeddingStudio.Scheduler.me.autoStart()))
@@ -66,9 +66,9 @@ If (Not(cs.EmbeddingStudio.Scheduler.me.autoStart()))
 End if
 ```
 
-### 2. Manual — start it from your own code
+### 2. Manuel — le démarrer depuis votre propre code
 
-If you prefer to leave the option off, the scheduler never starts on its own. Call [`start()`](#start) from wherever it suits you — typically the host `On Startup` or `On Server Startup` database method — and [`stop()`](#stop) when the database closes (`On Exit` / `On Server Shutdown`):
+Si vous préférez laisser l'option désactivée, le planificateur ne démarre jamais de lui-même. Appelez [`start()`](#start) où cela vous convient — typiquement dans la méthode base hôte `On Startup` ou `On Server Startup` — et [`stop()`](#stop) à la fermeture de la base (`On Exit` / `On Server Shutdown`) :
 
 ```4d
 // Host "On Server Startup"
@@ -78,17 +78,18 @@ cs.EmbeddingStudio.Scheduler.me.start()
 cs.EmbeddingStudio.Scheduler.me.stop()
 ```
 
-> In client/server, arm the scheduler from `On Server Startup`, not from `On Startup`:
-> `On Startup` runs on every remote client, and the scheduler state is per machine — each
-> client would arm its own loop and run its own batches. If you do call [`start()`](#start)
-> from `On Startup` (single-user setups), guard it with
+> En client/serveur, armez le planificateur depuis `On Server Startup`, et non depuis `On Startup` :
+> `On Startup` s'exécute sur chaque client distant, et l'état du planificateur est propre à
+> chaque machine — chaque client armerait sa propre boucle et exécuterait ses propres lots.
+> Si vous appelez tout de même [`start()`](#start) depuis `On Startup` (configurations
+> mono-utilisateur), protégez l'appel avec
 > `If (Application type#4D Remote mode)`.
 
-`start()` is idempotent, so calling it from several places is harmless.
+`start()` est idempotente ; l'appeler depuis plusieurs endroits est donc sans danger.
 
-### Checking that it really runs
+### Vérifier qu'il s'exécute réellement
 
-[`isStarted()`](#isstarted) tells you whether the background loop is alive right now — the answer to "is my schedule actually being watched?":
+[`isStarted()`](#isstarted) indique si la boucle d'arrière-plan est vivante à cet instant — la réponse à la question "ma planification est-elle réellement surveillée ?" :
 
 ```4d
 var $s:=cs.EmbeddingStudio.Scheduler.me.status()
@@ -103,11 +104,11 @@ End if
 
 **start**() : Boolean
 
-Arms the scheduler and starts the background loop worker if it is not already running. Idempotent — calling it again while already armed simply refreshes the "start from now" anchor.
+Arme le planificateur et démarre le worker de la boucle d'arrière-plan s'il n'est pas déjà en cours d'exécution. Idempotente — l'appeler à nouveau alors qu'il est déjà armé rafraîchit simplement l'ancrage "démarrer à partir de maintenant".
 
-| Résultat | Type    | Description                    |
-| -------- | ------- | ------------------------------ |
-| Résultat | Boolean | Always `True`. |
+| Résultat de la fonction | Type    | Description        |
+|-------------------------|---------|--------------------|
+| result                  | Boolean | Toujours `True`.   |
 
 ```4d
 cs.EmbeddingStudio.Scheduler.me.start()
@@ -117,17 +118,17 @@ cs.EmbeddingStudio.Scheduler.me.start()
 
 **stop**()
 
-Disarms the scheduler and stops the background loop worker. A recalculation batch already in progress is **not** interrupted — it finishes normally (use [`cancel()`](#cancel) to request an early stop).
+Désarme le planificateur et arrête le worker de la boucle d'arrière-plan. Un lot de recalcul déjà en cours n'est **pas** interrompu — il se termine normalement (utilisez [`cancel()`](#cancel) pour demander un arrêt anticipé).
 
 ```4d
 cs.EmbeddingStudio.Scheduler.me.stop()
 ```
 
-### annuler()
+### cancel()
 
 **cancel**()
 
-Requests a **cooperative** cancel of the batch currently running. The running batch is never force-killed; it stops gracefully between two chunks. Has no effect if no batch is running.
+Demande l'annulation **coopérative** du lot en cours d'exécution. Le lot en cours n'est jamais tué de force ; il s'arrête proprement entre deux segments. Sans effet si aucun lot n'est en cours.
 
 ```4d
 cs.EmbeddingStudio.Scheduler.me.cancel()
@@ -137,11 +138,11 @@ cs.EmbeddingStudio.Scheduler.me.cancel()
 
 **force**() : Object
 
-Forces a recalculation **now**, regardless of the schedule. It honors the single-batch rule: if a batch is already running, the forced trigger is skipped (and logged). Non-blocking — the run happens on the execution worker.
+Force un recalcul **immédiatement**, indépendamment de la planification. Elle respecte la règle du lot unique : si un lot est déjà en cours d'exécution, le déclenchement forcé est ignoré (et journalisé). Non bloquante — l'exécution a lieu sur le worker d'exécution.
 
-| Résultat | Type   | Description                                           |
-| -------- | ------ | ----------------------------------------------------- |
-| Résultat | Object | The current [status](#status) object. |
+| Résultat de la fonction | Type   | Description                                  |
+|-------------------------|--------|----------------------------------------------|
+| result                  | Object | L'objet [status](#status) courant.           |
 
 ```4d
 var $status:=cs.EmbeddingStudio.Scheduler.me.force()
@@ -151,11 +152,11 @@ var $status:=cs.EmbeddingStudio.Scheduler.me.force()
 
 **status**() : Object
 
-Returns the current scheduler status, without any input parameter — suitable for administration and monitoring displays.
+Retourne l'état courant du planificateur, sans aucun paramètre d'entrée — adapté aux affichages d'administration et de supervision.
 
-| Résultat | Type   | Description                                          |
-| -------- | ------ | ---------------------------------------------------- |
-| Résultat | Object | See [Status object](#status-object). |
+| Résultat de la fonction | Type   | Description                              |
+|-------------------------|--------|------------------------------------------|
+| result                  | Object | Voir [Objet status](#status-object).     |
 
 ```4d
 var $s:=cs.EmbeddingStudio.Scheduler.me.status()
@@ -164,32 +165,32 @@ If ($s.running)
 End if
 ```
 
-#### Objet statut
+#### Objet status {#status-object}
 
-| Touche                 | Type         | Description                                                                                                                                                                                                       |
-| ---------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`              | Boolean      | `False` when `mode = "never"`.                                                                                                                                                                    |
-| `mode`                 | Text         | Effective mode (`never` \| `interval` \| `daily`).                                                                                                                             |
-| `armed`                | Boolean      | `True` when the background loop is armed (after `start()`, until `stop()`).                                                                                                    |
-| `running`              | Boolean      | `True` while a recalculation batch is in progress.                                                                                                                                                |
-| `batchStart`           | Text \| Null | ISO timestamp of the running batch start (`Null` when idle).                                                                                                                   |
-| `lastExecution`        | Text \| Null | ISO timestamp of the last completed run (`Null` if none yet). Restored from the persisted history after a restart, so it survives the loss of in-memory state. |
-| `lastRunBeforeRestart` | Boolean      | `True` when `lastExecution` was recovered from the history after a restart rather than produced by a run in the current session.                                                                  |
-| `nextRun`              | Text \| Null | ISO timestamp of the next scheduled run (`Null` in `never` mode).                                                                                                              |
-| `lastResult`           | Text \| Null | Result of the last trigger: `started` \| `skipped` \| `completed` \| `failed`.                                                                                                    |
-| `error`                | Text \| Null | Error summary when the last run failed (safe for admin display), else `Null`.                                                                                                  |
-| `started`              | Boolean      | `True` when the background loop is really alive (see [`isStarted()`](#isstarted)).                                                                                             |
-| `autoStart`            | Boolean      | `True` when the host database starts the scheduler by itself (see [`autoStart()`](#autostart)).                                                                                |
+| Clé             | Type          | Description                                                                     |
+|-----------------|---------------|---------------------------------------------------------------------------------|
+| `enabled`       | Boolean       | `False` lorsque `mode = "never"`.                                               |
+| `mode`          | Text          | Mode effectif (`never` \| `interval` \| `daily`).                               |
+| `armed`         | Boolean       | `True` lorsque la boucle d'arrière-plan est armée (après `start()`, jusqu'à `stop()`). |
+| `running`       | Boolean       | `True` tant qu'un lot de recalcul est en cours.                                 |
+| `batchStart`    | Text \| Null  | Horodatage ISO du début du lot en cours (`Null` si inactif).                    |
+| `lastExecution` | Text \| Null  | Horodatage ISO de la dernière exécution terminée (`Null` s'il n'y en a pas encore). Restauré depuis l'historique persistant après un redémarrage, il survit donc à la perte de l'état en mémoire. |
+| `lastRunBeforeRestart` | Boolean | `True` lorsque `lastExecution` a été récupéré depuis l'historique après un redémarrage plutôt que produit par une exécution de la session courante. |
+| `nextRun`       | Text \| Null  | Horodatage ISO de la prochaine exécution planifiée (`Null` en mode `never`).    |
+| `lastResult`    | Text \| Null  | Résultat du dernier déclenchement : `started` \| `skipped` \| `completed` \| `failed`. |
+| `error`         | Text \| Null  | Résumé de l'erreur lorsque la dernière exécution a échoué (sûr pour l'affichage d'administration), sinon `Null`. |
+| `started`       | Boolean       | `True` lorsque la boucle d'arrière-plan est réellement vivante (voir [`isStarted()`](#isstarted)). |
+| `autoStart`     | Boolean       | `True` lorsque la base hôte démarre le planificateur d'elle-même (voir [`autoStart()`](#autostart)). |
 
 ### isStarted()
 
 **isStarted**() : Boolean
 
-Tells whether the scheduler is **effectively running**, i.e. whether its background loop is alive at this very moment. Unlike the `armed` flag of the [status](#status-object), it reflects reality: if the loop was never started, or was killed, the result is `False`.
+Indique si le planificateur est **effectivement en cours d'exécution**, c'est-à-dire si sa boucle d'arrière-plan est vivante à cet instant précis. Contrairement au drapeau `armed` de l'[objet status](#status-object), elle reflète la réalité : si la boucle n'a jamais été démarrée, ou a été tuée, le résultat est `False`.
 
-| Résultat | Type    | Description                                               |
-| -------- | ------- | --------------------------------------------------------- |
-| Résultat | Boolean | `True` when the background loop is alive. |
+| Résultat de la fonction | Type    | Description                                    |
+|-------------------------|---------|------------------------------------------------|
+| result                  | Boolean | `True` lorsque la boucle d'arrière-plan est vivante. |
 
 ```4d
 If (Not(cs.EmbeddingStudio.Scheduler.me.isStarted()))
@@ -201,16 +202,16 @@ End if
 
 **autoStart**() : Boolean
 
-Tells whether the host database authorizes 4D Embedding Studio to start itself, i.e. whether the **"Execute 'On Host Database Event' method of the components"** option is checked in the host **Settings > Security** (see [Starting the scheduler](#starting-the-scheduler)).
+Indique si la base hôte autorise 4D Embedding Studio à démarrer de lui-même, c'est-à-dire si l'option **"Execute 'On Host Database Event' method of the components"** est cochée dans **Settings > Security** de la base hôte (voir [Démarrer le planificateur](#starting-the-scheduler)).
 
-- `True` — the scheduler starts with the host database and stops with it. You have nothing to call.
-- `False` — nothing starts automatically: your code must call [`start()`](#start) and [`stop()`](#stop).
+- `True` — le planificateur démarre avec la base hôte et s'arrête avec elle. Vous n'avez rien à appeler.
+- `False` — rien ne démarre automatiquement : votre code doit appeler [`start()`](#start) et [`stop()`](#stop).
 
-The answer is read from the host structure settings. When they cannot be read, the result is `False` — the safe answer, since starting an already-started scheduler is harmless.
+La réponse est lue dans les paramètres de structure de la base hôte. Lorsqu'ils ne peuvent pas être lus, le résultat est `False` — la réponse la plus sûre, puisque démarrer un planificateur déjà démarré est sans danger.
 
-| Résultat | Type    | Description                                                          |
-| -------- | ------- | -------------------------------------------------------------------- |
-| Résultat | Boolean | `True` when the host starts the scheduler by itself. |
+| Résultat de la fonction | Type    | Description                                                       |
+|-------------------------|---------|-------------------------------------------------------------------|
+| result                  | Boolean | `True` lorsque l'hôte démarre le planificateur de lui-même.       |
 
 ```4d
 var $auto:=cs.EmbeddingStudio.Scheduler.me.autoStart()
@@ -220,11 +221,11 @@ var $auto:=cs.EmbeddingStudio.Scheduler.me.autoStart()
 
 **config**() : Object
 
-Returns the effective scheduler configuration with defaults applied (as resolved from `embeddings.json`).
+Retourne la configuration effective du planificateur avec les valeurs par défaut appliquées (telle que résolue depuis `embeddings.json`).
 
-| Résultat | Type   | Description                                                                                                                             |
-| -------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Résultat | Object | `{mode; intervalHours; startFrom; startReference; dailyTime}` (see [Configuration](#configuration)). |
+| Résultat de la fonction | Type   | Description                                                        |
+|-------------------------|--------|--------------------------------------------------------------------|
+| result                  | Object | `{mode; intervalHours; startFrom; startReference; dailyTime}` (voir [Configuration](#configuration)). |
 
 ```4d
 var $cfg:=cs.EmbeddingStudio.Scheduler.me.config()
@@ -234,17 +235,17 @@ var $cfg:=cs.EmbeddingStudio.Scheduler.me.config()
 
 **saveConfig**( *cfg* : Object ) : Object
 
-Validates, normalizes and **persists** a scheduler configuration to the `scheduler` key of `embeddings.json`, then returns the normalized value. This is the programmatic equivalent of the scheduler settings window: it lets you change the schedule entirely by code, without the GUI. Only the `scheduler` key is written — other keys of the settings file are preserved.
+Valide, normalise et **persiste** une configuration du planificateur dans la clé `scheduler` de `embeddings.json`, puis retourne la valeur normalisée. C'est l'équivalent programmatique de la fenêtre de paramètres du planificateur : elle permet de modifier entièrement la planification par code, sans l'interface graphique. Seule la clé `scheduler` est écrite — les autres clés du fichier de paramètres sont préservées.
 
-The configuration is written **on the server**: in a 4D Server / 4D remote setup the file is always edited on the server machine, so a remote client can safely call this method. Because the loop re-reads the configuration on every cycle, the new schedule takes effect without restarting the scheduler.
+La configuration est écrite **sur le serveur** : dans une configuration 4D Server / 4D distant, le fichier est toujours modifié sur la machine serveur, un client distant peut donc appeler cette méthode en toute sécurité. Comme la boucle relit la configuration à chaque cycle, la nouvelle planification prend effet sans redémarrer le planificateur.
 
-| Paramètres | Type   | Description                                                                                                                                                                                                          |
-| ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| cfg        | Object | Raw configuration `{mode; intervalHours; startFrom; startReference; dailyTime}` (see [Configuration](#configuration)). Missing/out-of-range values are defaulted. |
+| Argument  | Type   | Description                                                                 |
+|-----------|--------|-----------------------------------------------------------------------------|
+| cfg       | Object | Configuration brute `{mode; intervalHours; startFrom; startReference; dailyTime}` (voir [Configuration](#configuration)). Les valeurs manquantes ou hors plage reçoivent leur valeur par défaut. |
 
-| Résultat | Type   | Description                                                      |
-| -------- | ------ | ---------------------------------------------------------------- |
-| Résultat | Object | The normalized configuration that was persisted. |
+| Résultat de la fonction | Type   | Description                                                        |
+|-------------------------|--------|--------------------------------------------------------------------|
+| result                  | Object | La configuration normalisée qui a été persistée.                   |
 
 ```4d
 // Switch to a 6-hour interval counting from the last execution
@@ -261,11 +262,11 @@ cs.EmbeddingStudio.Scheduler.me.saveConfig({mode: "never"})
 
 **nextRun**() : Object
 
-Computes the next scheduled run from the current configuration and state.
+Calcule la prochaine exécution planifiée à partir de la configuration et de l'état courants.
 
-| Résultat | Type           | Description                                                                                                     |
-| -------- | -------------- | --------------------------------------------------------------------------------------------------------------- |
-| Résultat | Object \| Null | `{date : Date; time : Time; timestamp : Text; immediate : Boolean}`, or `Null` in `never` mode. |
+| Résultat de la fonction | Type           | Description                                                                          |
+|-------------------------|----------------|--------------------------------------------------------------------------------------|
+| result                  | Object \| Null | `{date : Date; time : Time; timestamp : Text; immediate : Boolean}`, ou `Null` en mode `never`. |
 
 ```4d
 var $next:=cs.EmbeddingStudio.Scheduler.me.nextRun()
@@ -275,22 +276,22 @@ var $next:=cs.EmbeddingStudio.Scheduler.me.nextRun()
 
 **reload**() : Object
 
-No-op convenience: the configuration is re-read automatically on each loop cycle, so this simply returns the current [status](#status). Provided for callers that want an explicit "config changed, give me the up-to-date status" call.
+Commodité sans effet : la configuration est relue automatiquement à chaque cycle de la boucle, cette fonction retourne donc simplement l'[état](#status) courant. Fournie pour les appelants qui souhaitent un appel explicite du type "la configuration a changé, donne-moi l'état à jour".
 
-| Résultat | Type   | Description                                           |
-| -------- | ------ | ----------------------------------------------------- |
-| Résultat | Object | The current [status](#status) object. |
+| Résultat de la fonction | Type   | Description                          |
+|-------------------------|--------|--------------------------------------|
+| result                  | Object | L'objet [status](#status) courant.   |
 
-## Concurrency & logging
+## Concurrence et journalisation {#concurrency--logging}
 
-- **Single batch** — at any time, at most one recalculation batch runs. A trigger (scheduled or forced) fired while a batch is running is **skipped**, not queued.
-- **Skip traceability** — skipped triggers are logged with their timestamp in the execution history (`Logs/embeddingHistory.json`).
-- **Cooperative cancel** — `cancel()` stops a running batch gracefully between chunks; it is never force-killed.
-- **History** — each run records start/end timestamps, status, token usage and the computed next run date in `Logs/embeddingHistory.json` (see [ProcessResult](ProcessResult.md) for per-run details).
+- **Lot unique** — à tout moment, un seul lot de recalcul s'exécute. Un déclenchement (planifié ou forcé) survenant pendant qu'un lot s'exécute est **ignoré**, et non mis en file d'attente.
+- **Traçabilité des déclenchements ignorés** — les déclenchements ignorés sont journalisés avec leur horodatage dans l'historique d'exécution (`Logs/embeddingHistory.json`).
+- **Annulation coopérative** — `cancel()` arrête proprement un lot en cours entre deux segments ; il n'est jamais tué de force.
+- **Historique** — chaque exécution enregistre ses horodatages de début/fin, son statut, la consommation de tokens et la date de la prochaine exécution calculée dans `Logs/embeddingHistory.json` (voir [ProcessResult](ProcessResult.md) pour le détail de chaque exécution).
 
-### Execution history file
+### Fichier d'historique d'exécution
 
-`Logs/embeddingHistory.json` is written by the pipeline itself (every full `process()` run, scheduled or manual), guarded by a semaphore so concurrent processes never interleave writes. It holds the **current** run at the top level, the one before it under `previous`, and the same pair per definition under `definitions`.
+`Logs/embeddingHistory.json` est écrit par le pipeline lui-même (à chaque exécution complète de `process()`, planifiée ou manuelle), protégé par un sémaphore afin que des processus concurrents n'entrelacent jamais leurs écritures. Il contient l'exécution **courante** au niveau supérieur, la précédente sous `previous`, et la même paire par definition sous `definitions`.
 
 ```json
 {
@@ -319,29 +320,29 @@ No-op convenience: the configuration is re-read automatically on each loop cycle
 }
 ```
 
-| Touche                                             | Type         | Description                                                                                                                                                                                                                             |
-| -------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `startTime` / `endTime`                            | Text \| Null | ISO timestamps of the run, in the scheduler's local base. `endTime` is `null` while a run is in progress.                                                                                               |
-| `status`                                           | Text         | `running` \| `completed` \| `failed`.                                                                                                                                                                                   |
-| `trigger`                                          | Text         | Last event that touched the file: `started` \| `skipped` \| `completed` \| `failed`.                                                                                                                    |
-| `error`                                            | Text \| Null | Summary of the run's errors, or `null`. Never contains an API key.                                                                                                                                      |
-| `nextComputeDate`                                  | Text \| Null | Next scheduled run computed at the end of the run (the `nextComputeDate` option of [Process](Process.md)).                                                                                           |
-| `promptTokens` / `totalTokens`                     | Integer      | Usage for this run alone.                                                                                                                                                                                               |
-| `cumulativePromptTokens` / `cumulativeTotalTokens` | Integer      | Running totals across all recorded runs.                                                                                                                                                                                |
-| `previous`                                         | Object       | Snapshot of the preceding run — the same keys, without `trigger`, `skipped` and `definitions`. Only one generation is kept.                                                                             |
-| `skipped`                                          | Collection   | ISO timestamps of triggers skipped because a batch was already running. Capped at the **last 50**.                                                                                                      |
-| `definitions`                                      | Object       | One entry per definition, keyed `"<dataclassName>.<vectorName>"`, each with its own `startTime`, `endTime`, `status` (`completed` \| `failed` \| `skipped`), `error`, token counters and `previous`. |
+| Clé                      | Type          | Description                                                                                   |
+|--------------------------|---------------|-----------------------------------------------------------------------------------------------|
+| `startTime` / `endTime`  | Text \| Null  | Horodatages ISO de l'exécution, dans la base locale du planificateur. `endTime` vaut `null` tant qu'une exécution est en cours. |
+| `status`                 | Text          | `running` \| `completed` \| `failed`.                                                          |
+| `trigger`                | Text          | Dernier événement ayant touché le fichier : `started` \| `skipped` \| `completed` \| `failed`. |
+| `error`                  | Text \| Null  | Résumé des erreurs de l'exécution, ou `null`. Ne contient jamais de clé d'API.                |
+| `nextComputeDate`        | Text \| Null  | Prochaine exécution planifiée, calculée à la fin de l'exécution (l'option `nextComputeDate` de [Process](Process.md)). |
+| `promptTokens` / `totalTokens` | Integer | Consommation de cette exécution seule.                                                  |
+| `cumulativePromptTokens` / `cumulativeTotalTokens` | Integer | Totaux cumulés sur toutes les exécutions enregistrées.                     |
+| `previous`               | Object        | Instantané de l'exécution précédente — mêmes clés, sans `trigger`, `skipped` ni `definitions`. Une seule génération est conservée. |
+| `skipped`                | Collection    | Horodatages ISO des déclenchements ignorés parce qu'un lot était déjà en cours. Limité aux **50 derniers**. |
+| `definitions`            | Object        | Une entrée par definition, avec pour clé `"<dataclassName>.<vectorName>"`, chacune avec ses propres `startTime`, `endTime`, `status` (`completed` \| `failed` \| `skipped`), `error`, compteurs de tokens et `previous`. |
 
-[`status()`](#status) reads `startTime`, `endTime`, `status`, `trigger`, `error` and `nextComputeDate` back from this file, which is how `lastExecution` survives a server restart.
+[`status()`](#status) relit `startTime`, `endTime`, `status`, `trigger`, `error` et `nextComputeDate` depuis ce fichier, ce qui permet à `lastExecution` de survivre à un redémarrage du serveur.
 
-## Lifecycle
+## Cycle de vie
 
-| Host setting                                                            | What happens                                                                                | What you must do                                                                       |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| **"Execute 'On Host Database Event' method of the components"** checked | The scheduler starts when the host database opens and stops when it closes. | Nothing.                                                               |
-| Option unchecked (default)                           | The scheduler never starts by itself.                                       | Call [`start()`](#start) at startup and [`stop()`](#stop) at shutdown. |
+| Paramètre de l'hôte | Ce qui se passe | Ce que vous devez faire |
+|---------------------|-----------------|-------------------------|
+| **"Execute 'On Host Database Event' method of the components"** cochée | Le planificateur démarre à l'ouverture de la base hôte et s'arrête à sa fermeture. | Rien. |
+| Option décochée (par défaut) | Le planificateur ne démarre jamais de lui-même. | Appeler [`start()`](#start) au démarrage et [`stop()`](#stop) à l'arrêt. |
 
-Ask [`autoStart()`](#autostart) which case you are in, and [`isStarted()`](#isstarted) whether the loop is currently alive. Stopping the scheduler never interrupts a batch in progress — it finishes normally.
+Demandez à [`autoStart()`](#autostart) dans quel cas vous vous trouvez, et à [`isStarted()`](#isstarted) si la boucle est actuellement vivante. Arrêter le planificateur n'interrompt jamais un lot en cours — il se termine normalement.
 
 ## Exemple
 

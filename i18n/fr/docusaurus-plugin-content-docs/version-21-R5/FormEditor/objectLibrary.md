@@ -29,7 +29,7 @@ La fenêtre présente les caractéristiques principales suivantes :
 
 - Zone d'aperçu avec des messages d'aide : la zone centrale affiche un aperçu de chaque objet. Vous pouvez survoler un objet pour obtenir des informations sur celui-ci dans un message d'aide.
 - Vous pouvez filtrer le contenu de la fenêtre en utilisant le menu **Catégories** :
-  ![](../assets/en/FormEditor/library3.png)
+![](../assets/en/FormEditor/library3.png)
 - Pour utiliser un objet de la bibliothèque dans votre formulaire, vous pouvez soit :
   - faire un clic droit sur un objet et sélectionnez **Copier** dans le menu contextuel
   - ou glisser-déposer l'objet de la bibliothèque. L'objet est ensuite ajouté au formulaire.

@@ -27,18 +27,18 @@ Para cifrar los datos por primera vez con el CSM es necesario seguir los siguien
 
 1. En el editor de estructuras, marque el atributo **Encriptable** de cada tabla cuyos datos desee encriptar. Ver la sección "Propiedades de las tablas".
 2. Abra la página de encriptación del CSM.
-   Si abre la página sin defini ninguna tabla como **Encriptable**, se muestra el siguiente mensaje en la página:
-   ![](../assets/en/MSC/MSC_encrypt1.png)
-   En caso contrario, se muestra el siguiente mensaje:
-   ![](../assets/en/MSC/MSC_encrypt2.png)<p>
-   Esto significa que el estado **Encriptable** de al menos una tabla ha sido modificado y el archivo de datos aún no ha sido encriptado.
-   \*\*Nota: \*\*El mismo mensaje se muestra cuando el estado **Encriptable** se ha modificado en un archivo de datos ya encriptado o después de que el archivo de datos haya sido desencriptado (ver más abajo).</p>
+Si abre la página sin defini ninguna tabla como **Encriptable**, se muestra el siguiente mensaje en la página:
+![](../assets/en/MSC/MSC_encrypt1.png)
+En caso contrario, se muestra el siguiente mensaje:
+![](../assets/en/MSC/MSC_encrypt2.png)<p>
+Esto significa que el estado **Encriptable** de al menos una tabla ha sido modificado y el archivo de datos aún no ha sido encriptado.
+\*\*Nota: \*\*El mismo mensaje se muestra cuando el estado **Encriptable** se ha modificado en un archivo de datos ya encriptado o después de que el archivo de datos haya sido desencriptado (ver más abajo).</p>
 3. Haga clic en el botón imagen Cifrar.  
-   ![](../assets/en/MSC/MSC_encrypt3.png)  
-   You will be prompted to enter a passphrase for your data file:
-   ![](../assets/en/MSC/MSC_encrypt4.png)
-   The passphrase is used to generate the data encryption key. Una frase secreta es una versión más segura de una contraseña y puede contener un gran número de caracteres. Por ejemplo, puede introducir una frase de paso como "We all came out to Montreux" o "¡Mi primera gran frase de paso!".
-   Una frase secreta es una versión más segura de una contraseña y puede contener un gran número de caracteres.
+![](../assets/en/MSC/MSC_encrypt3.png)  
+You will be prompted to enter a passphrase for your data file:
+![](../assets/en/MSC/MSC_encrypt4.png)
+The passphrase is used to generate the data encryption key. Una frase secreta es una versión más segura de una contraseña y puede contener un gran número de caracteres. Por ejemplo, puede introducir una frase de paso como "We all came out to Montreux" o "¡Mi primera gran frase de paso!".
+Una frase secreta es una versión más segura de una contraseña y puede contener un gran número de caracteres.
 4. Introduzca para confirmar su frase secreta segura.
 
 A continuación, se inicia el proceso de encriptación. Si el CSM se abrió en modo estándar, la aplicación se reabre en modo mantenimiento.
@@ -60,12 +60,12 @@ Por razones de seguridad, todas las operaciones de mantenimiento del cifrado req
 
 - Si la llave de encriptación de datos ya está cargada en el llavero 4D(1), ésta es reutilizada automáticamente por 4D.
 - Si no se encuentra la llave de encriptación de datos, debe proporcionarla. Se muestra el siguiente diálogo:
-  ![](../assets/en/MSC/MSC_encrypt7.png)
+![](../assets/en/MSC/MSC_encrypt7.png)
 
 En este paso, tiene dos opciones:
 
 - introduzca la frase secreta actual(2) y haga clic en **OK**.
-  O
+O
 - conecte un dispositivo como una llave USB y haga clic en el botón **Escanear dispositivos**.
 
 (1) El llavero 4D almacena todas las llaves de cifrado de datos válidas introducidas durante la sesión de aplicación.  
@@ -90,9 +90,9 @@ Esta operación es útil cuando se necesita cambiar la llave de datos de encript
 1. Haga clic en **Cambiar su frase de contraseña y volver a cifrar los datos**.
 2. Introduzca la llave de encriptación de datos actual.
 3. Ingrese la nueva frase de contraseña (para mayor seguridad, se le solicita ingresarla dos veces):
-   ![](../assets/en/MSC/MSC_encrypt9.png)
-   El archivo de datos se cifra con la nueva llave y se muestra el mensaje de confirmación.
-   ![](../assets/en/MSC/MSC_encrypt8.png)
+![](../assets/en/MSC/MSC_encrypt9.png)
+El archivo de datos se cifra con la nueva llave y se muestra el mensaje de confirmación.
+![](../assets/en/MSC/MSC_encrypt8.png)
 
 ### Desencriptar todos los datos
 

@@ -325,7 +325,7 @@ Chaque formulaire peut définir son propre rendu via la propriété **Apparence 
 - **Hérité** : hérite des propriétés globales de l'application (par défaut),
 - **Classic** : utilise le style classique de Windows,
 - **Fluent UI** : active le rendu moderne basé sur Fluent UI. <br/>
-  ![](../assets/en/FormObjects/fluentui-form.png)
+![](../assets/en/FormObjects/fluentui-form.png)
 
 La [propriété de formulaire JSON](./properties_JSONref.md) correspondante est `fluentUI` avec la valeur undefined (i.e. hérité, valeur par défaut), "true" ou "false".
 

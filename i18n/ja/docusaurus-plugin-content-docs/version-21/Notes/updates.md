@@ -42,7 +42,7 @@ title: リリースノート
 - 4Dランゲージ:
   - 文字列から先頭と末尾のスペースを削除する新しい "trim" 系コマンド: [`Trim`](../commands/trim.md)、[`Trim start`](../commands/trim-start.md)、および[`Trim end`](../commands/trim-end.md)。
   - [`Num`](../commands/num.md) および [`String`](../commands/string.md) コマンドは、異なる基数での変換をサポートするようにアップデートされました。
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21): 4D 21 で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/2025/279/release-note-version-21/))。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21): 4D 21 で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/2026/229/release-note-version-21/))。
 - [**4D Qodly Pro リリースノート**](https://developer.4d.com/qodly/4DQodlyPro/release-notes): Qodly Studio での新機能。
 
 #### 動作の変更
@@ -228,7 +228,7 @@ title: リリースノート
 - RESTリクエスト用の新しい [強制ログインモード](../REST/authUsers.md#強制ログインモード) と、[Qodly Studio for 4D での専用サポート]((developer.4d.com/qodly/4DQodlyPro/force-login))。
 - 新しい [$format](../REST/$format.md) RESTパラメーター。
 - [`Session`](../commands/session.md) オブジェクトはリモートユーザーセッションおよびすトアドプロシージャーセッションにおいても利用可能になりました。
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20_R5): 4D 20 R5 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2024/122/release-note-version-20r5/))。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20_R5): 4D 20 R5 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2024/178/release-note-version-20r5/))。
 
 #### 動作の変更
 

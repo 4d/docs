@@ -830,5 +830,9 @@
   "sidebar.docs.link.qodly-pro-link2": {
     "message": "4D Qodly Pro",
     "description": "The label for link '4D Qodly Pro' in sidebar 'docs', linking to 'https://developer.4d.com/qodly/'"
+  },
+  "sidebar.docs.doc.Desktop sessions": {
+    "message": "Sessions Desktop",
+    "description": "The label for the doc item 'Desktop sessions' in sidebar 'docs', linking to the doc Desktop/desktop-sessions"
   }
 }

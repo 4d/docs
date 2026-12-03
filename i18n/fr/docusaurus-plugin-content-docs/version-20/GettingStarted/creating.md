@@ -116,7 +116,7 @@ Lorsque vous travaillez sur un projet dans 4D, vous pouvez utiliser les éditeur
 Le framework de développement 4D comprend un gestionnaire d'accès aux fichiers pour contrôler l'accès simultané :
 
 - si un fichier ouvert est en lecture seule au niveau de l'OS, une icône de verrouillage est affichée dans l'éditeur :
-  ![](../assets/en/Project/lockicon.png)
+![](../assets/en/Project/lockicon.png)
 - si un fichier ouvert est modifié simultanément à partir de différents emplacements, 4D affiche une boîte de dialogue d'alerte lorsqu'on tente d'enregistrer les modifications :
 
 ![](../assets/en/Project/projectReload.png)

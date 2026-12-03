@@ -175,7 +175,7 @@ title: リストボックス
 - `On Losing Focus` (リストボックスプロパティ)
 - `On Activate` (フォームプロパティ)
 - `On Deactivate` (フォームプロパティ)
-  ...いずれを利用するかは、選択のフォーカス変化を視覚的に表現するかどうか、またどのように表現するかによって異なります。
+...いずれを利用するかは、選択のフォーカス変化を視覚的に表現するかどうか、またどのように表現するかによって異なります。
 
 ##### 例題
 
@@ -286,16 +286,16 @@ End if
 [列ヘッダー変数](properties_Object.md#variable-or-expression)の値を使用すると、列の現在の並べ替え状況 (読み込み) や並べ替え矢印の表示など、追加情報を管理することができます。
 
 - 変数が 0 のとき、列は並べ替えられておらず、矢印は表示されていません。  
-  ![](../assets/en/FormObjects/sorticon0.png)
+![](../assets/en/FormObjects/sorticon0.png)
 
 - 変数が 1 のとき、列は昇順で並べ替えられており、並べ替え矢印が表示されています。
-  ![](../assets/en/FormObjects/sorticon1.png)  
-  ![](../assets/en/FormObjects/sorticon1.png)  
-  ![](../assets/en/FormObjects/sorticon1.png)
+![](../assets/en/FormObjects/sorticon1.png)  
+![](../assets/en/FormObjects/sorticon1.png)  
+![](../assets/en/FormObjects/sorticon1.png)
 
 - 変数が 2 のとき、列は降順で並べ替えられており、並べ替え矢印が表示されています。
-  ![](../assets/en/FormObjects/sorticon2.png)  
-  ![](../assets/en/FormObjects/sorticon2.png)
+![](../assets/en/FormObjects/sorticon2.png)  
+![](../assets/en/FormObjects/sorticon2.png)
 
 > 列ヘッダー変数には、宣言された、あるいは動的な [変数](Concepts/variables.md) のみを使用できます。その他の [式](Concepts/quick-tour.md#式) (例: `Form.sortValue`) はサポートされていません。
 
@@ -569,10 +569,10 @@ Variable 2 も常に表示され、入力できます。 これは二番目の�
 この場合、開発者がコードを使用して配列を空にしたり値を埋めたりしなければなりません。実装する際注意すべき原則は以下のとおりです:
 
 - リストボックスが表示される際、先頭の配列のみ値を埋めます。しかし 2番目の配列を空の値で生成し、リストボックスに展開/折りたたみアイコンが表示されるようにしなければなりません:
-  ![](../assets/en/FormObjects/hierarch15.png)
+![](../assets/en/FormObjects/hierarch15.png)
 
 - ユーザーが展開アイコンをクリックすると `On Expand` イベントが生成されます。 [`LISTBOX GET CELL POSITION`](../commands/listbox-get-cell-position) コマンドはクリックされたセルを返すので、適切な階層を構築します: 先頭の配列に繰り返しの値を設定し、2番目の配列には [`SELECTION TO ARRAY`](../commands/selection-to-array) コマンドから得られる値を設定します。そして[`LISTBOX INSERT ROWS`](../commands/listbox-insert-rows) コマンドを使用して必要なだけ行を挿入します。  
-  ![](../assets/en/FormObjects/hierarch16.png)
+![](../assets/en/FormObjects/hierarch16.png)
 
 - ユーザーが折りたたみアイコンをクリックすると `On Collapse` イベントが生成されます。 [`LISTBOX GET CELL POSITION`](../commands/listbox-get-cell-position) コマンドは該当するセルを返します。そして[`LISTBOX DELETE ROWS`](../commands/listbox-delete-rows) コマンドを使用して必要なだけ行をリストボックスから削除することができます。
 

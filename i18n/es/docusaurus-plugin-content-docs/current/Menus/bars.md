@@ -20,7 +20,7 @@ Para abrir directamente una imagen almacenada en su disco, haga clic en el botó
 
 - Para pegar una imagen desde el portapapeles, seleccione **Pegar**.
 - Para abrir una imagen almacenada en un archivo de disco, seleccione **Abrir**.
-  Si selecciona Abrir, aparecerá una caja de diálogo estándar de Abrir archivo para que pueda seleccionar el archivo de imagen que va a utilizar. Una vez definida, la imagen se muestra en miniatura en la zona. A continuación, se asocia a la barra de menús.
+Si selecciona Abrir, aparecerá una caja de diálogo estándar de Abrir archivo para que pueda seleccionar el archivo de imagen que va a utilizar. Una vez definida, la imagen se muestra en miniatura en la zona. A continuación, se asocia a la barra de menús.
 
 ![](../assets/en/Menus/splash2.png)
 

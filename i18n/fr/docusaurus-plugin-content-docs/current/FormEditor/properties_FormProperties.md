@@ -113,10 +113,10 @@ Le type de formulaire, c'est-à-dire sa destination, définit les caractéristiq
 Chaque table dans une base de données a généralement au moins deux formulaires table. Un pour lister les enregistrements à l'écran et l'autre pour afficher un enregistrement à la fois (utilisé pour la saisie et les modifications) :
 
 - Formulaire de sortie - le formulaire *sortie* ou *liste* affiche une liste d'enregistrements, avec une seule ligne par enregistrement. Les résultats des recherches sont affichés dans un formulaire de sortie et les utilisateurs peuvent double-cliquer sur une ligne pour afficher le formulaire d'entrée pour cet enregistrement.
-  ![](../assets/en/FormObjects/formOutput.png)
+![](../assets/en/FormObjects/formOutput.png)
 
 - Formulaire d'entrée ou formulaire détail - utilisé pour la saisie des données. Il affiche un seul enregistrement par écran et comporte généralement des boutons permettant de sauvegarder et d'annuler les modifications apportées à l'enregistrement et de naviguer d'un enregistrement à l'autre (c'est-à-dire premier enregistrement, dernier enregistrement, enregistrement précédent, enregistrement suivant).
-  ![](../assets/en/FormObjects/formInput.png)
+![](../assets/en/FormObjects/formInput.png)
 
 Les types pris en charge dépendent de la catégorie de formulaire :
 

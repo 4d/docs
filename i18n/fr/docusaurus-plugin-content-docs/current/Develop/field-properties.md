@@ -1,11 +1,11 @@
 ---
 id: structure-fields
-title: Fields
+title: Champs
 ---
 
 <!-- INCLUDE my.section.id.Desc -->
 
-### Class
+### Classe
 
 ![](../assets/en/Develop/inspector-class.png)
 

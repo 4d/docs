@@ -5,9 +5,17 @@ title: Drop-down List
 
 Drop-down lists are form objects that allow the user to select from a list. You manage the items displayed in the drop-down list using an object, an array, a choice list, or a standard action.
 
-On macOS, drop-down lists are also sometimes called "pop-up menu". Both names refer to the same objects. As the following example shows, the appearance of these objects can differ slightly according to the platform:
+On macOS, drop-down lists are also sometimes called "pop-up menu". Both names refer to the same objects. As the following example shows, the appearance of these objects can differ slightly according to the platform and the selected [flyout mode](./properties_Display.md#flyout-mode):
 
-![](../assets/en/FormObjects/popupDropdown_appearance.png)
+- macOS with "pop-up" flyout mode:   
+![](../assets/en/FormObjects/dropdown-mac.png)
+
+- Windows with "pull-down" flyout mode ([FluentUI rendering](../FormEditor/forms.md#fluent-ui-rendering) required):   
+![](../assets/en/FormObjects/dropdown-windows.png)
+
+- Windows (Classic rendering):     
+![](../assets/en/FormObjects/dropdown-windows-classic.png)
+
 
 ## Drop-down list types
 
@@ -28,21 +36,35 @@ You can create different types of drop-down lists with different features. To de
 
 > This feature is only available in 4D projects.
 
+<details><summary>History</summary>
+
+|Release|Changes|
+|---|---|
+|21 R6|Support of styled, editable items|
+
+</details>
+
+
+
 An [object](Concepts/dt_object.md) encapsulating a [collection](Concepts/dt_collection.md) can be used as the data source of a drop-down list. The object must contain the following properties:
 
 |Property|Type|Description|
 |---|---|---|
-|`values`|Collection|Mandatory - Collection of scalar values. All values must be of the same type. Supported types:<li>strings</li><li>numbers</li><li>dates</li><li>times</li>If empty or not defined, the drop-down list is empty|
-|`index`|number|Index of the currently selected item (value between 0 and `collection.length-1`). If you set -1, `currentValue` is displayed as a placeholder string|
-|`currentValue`|same as Collection|Currently selected item (used as placeholder value if set by code)|
+|`values`|Collection|Mandatory - Collection of entries used to build the list. Entries can be either scalar values or objects ([see below](#customizing-items-with-object-entries)). Scalar values must use one consistent data type across selectable values (`text`, `integer`, `boolean`, `date`, or `time`). If empty or undefined, the drop-down displays no items.|
+|`index`|number|Index of the currently selected item in the full `values` collection (0-based). Non-selectable items and separator items keep their position and are counted in `index`. If you set -1, `currentValue` is displayed as a placeholder string|
+|`currentValue`|Same scalar type as selected value|Currently selected scalar value (used as placeholder value if set by code). For object entries, this is the entry's `value` property, not the whole object.|
 
-If the object contains other properties, they are ignored.
+Additional properties at the top level of the data source object are ignored by the drop-down renderer.
 
 To initialize the object associated to the drop-down list, you can:
 
-* Enter a list of default values in the object properties by selecting `\<Static List>` in the [Data Source](properties_DataSource.md) theme of the Property List. The default values are loaded into an object automatically.
+* Enter a list of default values in the object properties by selecting `<Static List>` in the [Data Source](properties_DataSource.md) theme of the Property List. The default values are loaded into an object automatically.
 
-* Execute code that creates the object and its properties. For example, if "myList" is the [variable](properties_Object.md#variable-or-expression) associated to the drop-down list, you can write in the [On Load](Events/onLoad.md) form event:
+* Execute code that creates the object and its properties. 
+
+#### Example with scalar values
+
+If "Form.myDrop" is the [expression](properties_Object.md#variable-or-expression) associated to the drop-down list, you can write in the [On Load](Events/onLoad.md) form event:
 
 ```4d
 // Form.myDrop is the datasource of the form object
@@ -66,6 +88,106 @@ Form.myDrop.values // ["apples","nuts","pears","oranges","carrots"]
 Form.myDrop.currentValue //"oranges"
 Form.myDrop.index //3
 ```
+
+
+### Customizing items with object entries
+
+:::note Compatibility
+
+On Windows, item customization is only available in forms rendererd with [Fluent UI](../FormEditor/forms.md#fluent-ui-rendering).
+
+:::
+
+Inside the `values` collection of objects, each entry can be an object which defines item-level presentation and behavior:
+
+|Item property|Type|Description|
+|---|---|---|
+|`values[].value`|Text, Integer, Boolean, Date, or Time|Scalar value represented by the item. If selectable, this value can become `currentValue`. If omitted and `separator` is not `true`, the item is displayed with no label.|
+|`values[].selectable`|Boolean|Optional. Default: `true`. When `false`, the item is visible but cannot be selected.|
+|`values[].picture`|4D.File, Picture, or Text|Optional icon/picture. A text value must be a valid picture path.|
+|`values[].fontWeight`|Text|Optional. "normal" or "bold".|
+|`values[].fontStyle`|Text|Optional. "normal" or "italic".|
+|`values[].color`|Text or Integer|Optional text color. Supports CSS color names, hexadecimal color strings, RGB strings, and RGB integer values.|
+|`values[].separator`|Boolean|Optional. Default: `false`. When `true`, the item is rendered as a separator and all other item properties are ignored.|
+
+
+:::tip Related blog post
+
+[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+
+:::
+
+
+#### Rendering and precedence rules
+
+- If `separator = true`, the item is always rendered as a non-selectable divider. In this case `value`, `selectable`, `picture`, `color`, `fontWeight`, and `fontStyle` are ignored.
+- A "-" scalar text value is interpreted as a separator (compatibility). A "-" as a `.value` property in an object entry is interpreted as a regular label, not a separator. 
+- If `value` is omitted and `separator` is not `true`, the item has no text label.
+- `color`, `fontWeight`, and `fontStyle` are applied only when a `value` is displayed.
+- If `selectable` is omitted, it behaves as `true`.
+- Non-selectable items and separator items remain in the `values` collection and keep their original index positions.
+
+#### Platform notes for non-selectable items
+
+When `selectable` is false:
+
+- On **Windows**, if `color` is explicitly set, that color is rendered unchanged; if `color` is not set, the item appears gray.
+- On **macOS**, non-selectable items are alpha-blended, including when `color` is set.
+
+#### Picture placement
+
+For non-separator items with a `picture`:
+
+- Left/center-aligned items: picture is displayed on the left of the value.
+- Right-aligned items: picture is displayed on the right of the value.
+- If `value` is omitted, the picture is displayed alone.
+
+:::note Technical limitation
+
+ The picture is always displayed **on the left** with hierarchical list data source on Windows or macOS.
+
+:::
+
+
+#### Example with mixed scalar and object entries
+
+```4d
+// Form.myDrop is the datasource of the form object
+
+Form.myDrop:=New object
+Form.myDrop.values:=New collection
+
+// Non-selectable title
+Form.myDrop.values.push({value: "Priority"; selectable: False})
+
+// Selectable styled items
+Form.myDrop.values.push({value: "Urgent"; picture: File("/RESOURCES/icons/urgent.png"); color: "#C42B1C"; fontWeight: "bold"})
+Form.myDrop.values.push({value: "Normal"; fontWeight: "bold"})
+Form.myDrop.values.push("Low")
+
+// Visual separator
+Form.myDrop.values.push({separator: True})
+
+// Non-selectable message
+Form.myDrop.values.push({value: "Information"; selectable: False; fontStyle: "italic"})
+
+// Placeholder mode
+Form.myDrop.index:=-1
+Form.myDrop.currentValue:="Select a level"
+```
+
+![](../assets/en/FormObjects/dropdown-example.png)
+
+After the user selects a value:
+
+![](../assets/en/FormObjects/dropdown-example-2.png)
+
+```4d
+//Form.myDrop.currentValue = "Normal"
+//Form.myDrop.index = 2 
+```
+
+
 
 ### Using an array
 
@@ -145,7 +267,6 @@ A hierarchical drop-down list has a sublist associated with each item in the lis
 
 ![](../assets/en/FormObjects/popupDropdown_hierar.png)
 
-> In forms, hierarchical drop-down lists are limited to two levels.
 
 You can assign the hierarchical choice list to the drop-down list object using the [Choice List](properties_DataSource.md#choice-list) field of the Property List.
 

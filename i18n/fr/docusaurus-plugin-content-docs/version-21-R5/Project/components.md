@@ -380,10 +380,10 @@ Dans un projet ouvert, vous pouvez ajouter, supprimer, mettre à jour et obtenir
 Pour afficher la fenêtre Dépendances :
 
 - avec 4D, sélectionnez la ligne de menu **Développement/Dépendances du projet** (environnement de développement),<br/>
-  ![dependency-menu](../assets/en/Project/dependency-menu.png)
+![dependency-menu](../assets/en/Project/dependency-menu.png)
 
 - avec 4D Server, sélectionnez la ligne de menu **Fenêtre/Dépendances du projet**.<br/>
-  ![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
+![dependency-menu-server](../assets/en/Project/dependency-menu-server.png)
 
 La fenêtre Dépendances s'affiche alors. Les dépendances sont classées par nom par ordre alphabétique :
 

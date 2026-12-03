@@ -77,7 +77,7 @@ Project フォルダー Project Sources Classes Polygon.4dm
 
 - **クラス** カテゴリーを選択し、![](../assets/en/Users/PlussNew.png) ボタンをクリックします。
 - エクスプローラーウィンドウの下部にあるアクションメニュー、またはクラスグループのコンテキストメニューから **新規クラス...** を選択します。
-  ![](../assets/en/Concepts/newClass.png)
+![](../assets/en/Concepts/newClass.png)
 - エクスプローラーのホームページのコンテキストメニューより **新規** > **クラス...** を選択します。
 
 #### クラスのコードサポート

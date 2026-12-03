@@ -221,7 +221,7 @@ Désigne l'option permettant aux utilisateurs de sélectionner des lignes :
 
 - **Aucun** : Les lignes ne peuvent pas être sélectionnées si ce mode est choisi. Cliquer dans la listbox n'aura aucun effet à moins que l'option [Saisie sur clic unique](properties_Entry.md#single-click-edit) soit activée. Les touches de navigation ne font que faire défiler la liste ; l'événement formulaire `On Selection Change` n'est pas généré.
 - **Ligne unique** : Ce mode permet de sélectionner une ligne à la fois. Un clic sur une ligne la sélectionne. Un **Ctrl+clic** (Windows) ou **Commande+clic** (macOS) sur une ligne fait basculer son état (sélectionné ou non).  
-  Les touches fléchées Haut et Bas sélectionnent l'enregistrement précédent/suivant dans la liste. Les autres touches de navigation font défiler la liste. L'événement formulaire `On Selection Change` est généré chaque fois qu'in change de ligne courante.
+Les touches fléchées Haut et Bas sélectionnent l'enregistrement précédent/suivant dans la liste. Les autres touches de navigation font défiler la liste. L'événement formulaire `On Selection Change` est généré chaque fois qu'in change de ligne courante.
 - **Multilignes** : Ce mode permet de sélectionner simultanément plusieurs lignes.
 
 #### Grammaire JSON

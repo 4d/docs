@@ -5,34 +5,34 @@ title: ProcessResult
 
 # ProcessResult
 
-The `ProcessResult` class is the return value of every batch entry point of [Process](Process.md) (`process`, `processEntity`, `processEntitySelection`). It accumulates statistics, per-error breakdowns, and wall-clock duration.
+La clase `ProcessResult` es el valor devuelto por cada punto de entrada por lotes de [Process](Process.md) (`process`, `processEntity`, `processEntitySelection`). Acumula estadísticas, desgloses por error y la duración real (wall-clock).
 
-The orchestrator never throws out of its public batch API — failures are recorded here and the job continues. The caller decides what to do with them.
+El orquestador nunca lanza excepciones desde su API pública por lotes: los fallos se registran aquí y el trabajo continúa. El llamador decide qué hacer con ellos.
 
 ## Propiedades
 
-| Nombre de la propiedad | Tipo       | Descripción                                                                                                                                                                                                           |
-| ---------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `definitionsProcessed` | Integer    | Number of [Definition](Definition.md) entries processed.                                                                                                                                              |
-| `entitiesConsidered`   | Integer    | Number of entities that passed the "needs recompute" filter.                                                                                                                                          |
-| `entitiesUpdated`      | Integer    | Number of entities whose vector was successfully written and saved.                                                                                                                                   |
-| `entitiesSkipped`      | Integer    | Number of entities that could not be processed: individual embed or save errors, or whole-chunk API failures (those entities are left unchanged for the next run). |
-| `apiCalls`             | Integer    | Number of embeddings API calls made.                                                                                                                                                                  |
-| `promptTokens`         | Integer    | Total prompt tokens consumed across all API calls in this run.                                                                                                                                        |
-| `totalTokens`          | Integer    | Total tokens consumed across all API calls in this run.                                                                                                                                               |
-| `duración`             | Integer    | Total duration of the job in milliseconds.                                                                                                                                                            |
-| `errors`               | Collection | List of [ProcessError](ProcessError.md) entries recorded during the run.                                                                                                                              |
+| Nombre de la propiedad | Tipo       | Descripción                                                                                                                                                                         |
+| ---------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `definitionsProcessed` | Integer    | Número de entradas de [Definition](Definition.md) procesadas.                                                                                                                       |
+| `entitiesConsidered`   | Integer    | Número de entidades que pasaron el filtro "necesita recálculo".                                                                                                                     |
+| `entitiesUpdated`      | Integer    | Número de entidades cuyo vector se escribió y guardó correctamente.                                                                                                                 |
+| `entitiesSkipped`      | Integer    | Número de entidades que no pudieron procesarse: errores individuales de embedding o de guardado, o fallos de la API en un chunk completo (esas entidades se dejan sin cambios para la siguiente ejecución). |
+| `apiCalls`             | Integer    | Número de llamadas a la API de embeddings realizadas.                                                                                                                               |
+| `promptTokens`         | Integer    | Total de tokens de prompt consumidos en todas las llamadas a la API de esta ejecución.                                                                                              |
+| `totalTokens`          | Integer    | Total de tokens consumidos en todas las llamadas a la API de esta ejecución.                                                                                                        |
+| `duration`             | Integer    | Duración total del trabajo en milisegundos.                                                                                                                                         |
+| `errors`               | Collection | Lista de entradas de [ProcessError](ProcessError.md) registradas durante la ejecución.                                                                                              |
 
 ### Propiedades calculadas
 
-| Propiedad  | Tipo    | Descripción                                                                                                                                                 |
-| ---------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `success`  | Boolean | `True` when no `"error"` or `"fatal"` entry was recorded. `"warning"` entries do not fail the run.                          |
-| `hasFatal` | Boolean | `True` when at least one `"fatal"` entry was recorded (e.g. a model became unavailable). |
+| Propiedad  | Tipo    | Descripción                                                                                                  |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `success`  | Boolean | `True` cuando no se registró ninguna entrada `"error"` ni `"fatal"`. Las entradas `"warning"` no hacen fallar la ejecución. |
+| `hasFatal` | Boolean | `True` cuando se registró al menos una entrada `"fatal"` (p. ej., un modelo dejó de estar disponible).      |
 
-### Error entries
+### Entradas de error
 
-Each item in `errors` is a [ProcessError](ProcessError.md) with `scope`, `severity`, `code`, `ref`, `message`, and `retryable`. See [ProcessError](ProcessError.md) for the field meanings and [ProcessErrorCode](ProcessErrorCode.md) for the `code` catalogue.
+Cada elemento de `errors` es un [ProcessError](ProcessError.md) con `scope`, `severity`, `code`, `ref`, `message` y `retryable`. Consulte [ProcessError](ProcessError.md) para el significado de los campos y [ProcessErrorCode](ProcessErrorCode.md) para el catálogo de `code`.
 
 ## Funciones
 
@@ -40,29 +40,29 @@ Each item in `errors` is a [ProcessError](ProcessError.md) with `scope`, `severi
 
 **errorsByScope**( $scope : Text ) : Collection
 
-Errors filtered by `scope` (`"pipeline"`, `"definition"`, `"chunk"`, `"entity"`).
+Errores filtrados por `scope` (`"pipeline"`, `"definition"`, `"chunk"`, `"entity"`).
 
 ### errorsByCode()
 
 **errorsByCode**( $code : Integer ) : Collection
 
-Errors filtered by machine-readable code — see [ProcessErrorCode](ProcessErrorCode.md).
+Errores filtrados por código legible por máquina; vea [ProcessErrorCode](ProcessErrorCode.md).
 
 ### retryableErrors()
 
 **retryableErrors**() : Collection
 
-Errors flagged `retryable` — re-running the operation could plausibly succeed.
+Errores marcados como `retryable`: volver a ejecutar la operación podría tener éxito.
 
 ### toObject()
 
 **toObject**() : Object
 
-Returns a plain object suitable for logging or JSON serialization.
+Devuelve un objeto simple adecuado para el registro (logging) o la serialización JSON.
 
-| Argumento | Tipo   | Descripción                                             |
-| --------- | ------ | ------------------------------------------------------- |
-| Resultado | Object | A JSON-friendly snapshot of the report. |
+| Argumento | Tipo   | Descripción                                                  |
+| --------- | ------ | ------------------------------------------------------------ |
+| Resultado | Object | Una instantánea del informe compatible con JSON.             |
 
 ```4d
 var $r:=$p.process()
@@ -87,5 +87,5 @@ End if
 ## Ver también
 
 - [Process](Process.md)
-- [ProcessError](ProcessError.md) — the typed shape of each `errors` entry.
-- [ProcessErrorCode](ProcessErrorCode.md) — the `code` catalogue.
+- [ProcessError](ProcessError.md): la forma tipada de cada entrada de `errors`.
+- [ProcessErrorCode](ProcessErrorCode.md): el catálogo de `code`.

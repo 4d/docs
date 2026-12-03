@@ -17,7 +17,7 @@ title: フォームオブジェクト
 4D フォームオブジェクトの追加や編集は次の方法でおこなえます:
 
 - **[フォームエディター](FormEditor/formEditor.md):** ツールバーからオブジェクトをフォーム上にドラッグ＆ドロップします。次に、プロパティリストでオブジェクトのプロパティを指定します。  
-  See the [Building Forms](https://doc.4d.com/4Dv20/4D/20.2/Building-forms.200-6750076.en.html) chapter for more information.
+See the [Building Forms](https://doc.4d.com/4Dv20/4D/20.2/Building-forms.200-6750076.en.html) chapter for more information.
 
 - **4D language**: Commands from the [Objects (Forms)](https://doc.4d.com/4Dv20/4D/20.6/Objects-Forms.201-7486936.en.html) theme such as `OBJECT DUPLICATE` or `OBJECT SET FONT STYLE` allow to create and define form objects.
 

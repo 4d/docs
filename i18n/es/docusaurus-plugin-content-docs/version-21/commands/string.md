@@ -145,7 +145,7 @@ Ejemplos:
 ```
 
 - o un [formato personalizado basado en un modelo](../Project/date-time-formats.md) (valor cadena)  
-  Ejemplos:
+Ejemplos:
 
 ```4d
  $vsResult:=String(!2023-11-27!;"EEEE d MMMM y GGGG") //"Monday 27 November 2023 Anno Domini"  
@@ -234,7 +234,7 @@ Ejemplos:
 ```
 
 - o un [formato personalizado basado en un modelo](../Project/date-time-formats.md) (valor cadena)  
-  Ejemplos:
+Ejemplos:
 
 ```4d
  $vsResult:=String(?17:30:45?;"hh:mm aa O") //"05:30 PM GMT+1"  

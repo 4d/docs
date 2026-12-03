@@ -73,9 +73,9 @@ exposed Function getSomeInfo() : 4D.OutgoingMessage
 
 ### `onHTTPGet`
 
-HTTP `GET` リクエストから呼び出すことのできる関数は、[`onHTTPGet` キーワード](../ORDA/ordaClasses.md#onHttpGet-キーワード) も使用して明確に宣言されていなければなりません。 Functions declared with `exposed` alone can only be called with `POST`.
+HTTP `GET` リクエストから呼び出すことのできる関数は、[`onHTTPGet` キーワード](../ORDA/ordaClasses.md#onHttpGet-キーワード) も使用して明確に宣言されていなければなりません。 `exposed` しか宣言されていない関数は、`POST` でしか呼び出すことができません。
 
-Declare with `onHTTPGet` only functions that read and return content: depending on the session cookie's [`SameSite` value](../WebServer/webServerConfig.md#session-cookie-samesite), a link on another website can send a request that runs in the session of a logged-in user (see the caution in [`onHTTPGet` keyword section](../ORDA/ordaClasses.md#onhttpget-keyword)).
+`onHTTPGet` は、コンテンツを読み出したり返したりする関数に対してのみ宣言してください: セッションcookie の[`SameSite` の値](../WebServer/webServerConfig.md#セッションcookie-samesite) によっては、他のWeb サイトのリンクは、ログインしているユーザーのセッション内で実行されるリクエストを送信することができます([`onHTTPGet` キーワードセクション](../ORDA/ordaClasses.md#onhttpget-キーワード) の注意を参照してください)。
 
 例:
 

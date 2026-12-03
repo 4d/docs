@@ -11,11 +11,11 @@ Para obtener información detallada sobre el proceso apropiativo en 4D, por favo
 
 La siguiente tabla indica si el modo apropiativo se utiliza o está disponible, dependiendo del contexto de ejecución:
 
-| 4D Server             | Interpretado ([asociado al depurador](../Debugging/debugging-remote.md)) | Interpretado (no asociado al depurador) | Compilado           |
-| --------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------- |
-| Servidor REST         | cooperativo                                                                                 | apropiativo                                                | apropiativo         |
-| Servidor Web          | cooperativo                                                                                 | cooperativo                                                | *configuración web* |
-| Servidor Web Services | cooperativo                                                                                 | cooperativo                                                | *configuración web* |
+| 4D Server             | Interpretado ([asociado al depurador](../Debugging/debugging-remote.md)) | Interpretado (no asociado al depurador)                | Compilado           |
+| --------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------- |
+| Servidor REST         | cooperativo                                                                                 | apropiativo                                                               | apropiativo         |
+| Servidor Web          | cooperativo                                                                                 | preemptivo si las sesiones son escalables; en caso contrario, cooperativo | *configuración web* |
+| Servidor Web Services | cooperativo                                                                                 | preemptivo si las sesiones son escalables; en caso contrario, cooperativo | *configuración web* |
 
 | 4D remoto/monopuesto  | Interpretado | Compilado           |
 | --------------------- | ------------ | ------------------- |

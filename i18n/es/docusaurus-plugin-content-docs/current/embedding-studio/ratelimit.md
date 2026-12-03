@@ -1,65 +1,65 @@
 ---
 id: ratelimit
-title: Rate Limiting
+title: Limitación de velocidad
 ---
 
-# Rate Limiting
+# Limitación de velocidad
 
-The embedding pipeline includes built-in rate-limit awareness. When the API provider returns rate-limit headers (as OpenAI does), the system automatically throttles requests and adapts batch sizes to stay within budget. Providers that don't return rate-limit headers (e.g. Ollama) are unaffected — the pipeline runs at full speed.
+El pipeline de embedding incluye una gestión integrada de los límites de velocidad. Cuando el proveedor de la API devuelve cabeceras de límite de velocidad (como hace OpenAI), el sistema regula automáticamente las solicitudes y adapta el tamaño de los lotes para mantenerse dentro del presupuesto. Los proveedores que no devuelven cabeceras de límite de velocidad (por ejemplo, Ollama) no se ven afectados: el pipeline se ejecuta a plena velocidad.
 
 ## Principios de funcionamiento
 
-Each call to [`Embedder.embed()`](Classes/Embedder.md) or [`Embedder.embedBatch()`](Classes/Embedder.md) returns an [`EmbedderResult`](Classes/EmbedderResult.md) that carries rate-limit state alongside the embedding vectors. The pipeline uses this data in a three-step loop:
+Cada llamada a [`Embedder.embed()`](Classes/Embedder.md) o [`Embedder.embedBatch()`](Classes/Embedder.md) devuelve un [`EmbedderResult`](Classes/EmbedderResult.md) que contiene el estado del límite de velocidad junto con los vectores de embedding. El pipeline utiliza estos datos en un bucle de tres pasos:
 
-1. **Pre-flight throttle** — before sending a batch, the pipeline checks whether the remaining token budget is sufficient. If not, it waits for the reset window to elapse before proceeding.
-2. **Adaptive batch sizing** — the pipeline computes the largest batch that fits within 80% of the remaining token budget. This avoids hitting the ceiling while still making efficient use of the quota.
-3. **State update** — after each API response, the pipeline records the new remaining budget, computes an average tokens-per-entity estimate, and feeds both into the next iteration.
+1. **Regulación previa al envío** — antes de enviar un lote, el pipeline comprueba si el presupuesto de tokens restante es suficiente. Si no lo es, espera a que transcurra la ventana de restablecimiento antes de continuar.
+2. **Ajuste adaptativo del tamaño del lote** — el pipeline calcula el lote más grande que cabe dentro del 80 % del presupuesto de tokens restante. De este modo se evita alcanzar el límite y, al mismo tiempo, se aprovecha eficazmente la cuota.
+3. **Actualización del estado** — tras cada respuesta de la API, el pipeline registra el nuevo presupuesto restante, calcula una estimación del promedio de tokens por entidad y utiliza ambos datos en la siguiente iteración.
 
-## Rate-limit fields on EmbedderResult
+## Campos de límite de velocidad en EmbedderResult
 
-These fields are populated from the API response headers. When a provider doesn't return them, they keep their defaults and the pipeline skips throttling.
+Estos campos se rellenan a partir de las cabeceras de la respuesta de la API. Cuando un proveedor no las devuelve, conservan sus valores por defecto y el pipeline omite la regulación.
 
-| Campo               | Por defecto | Significado                                                                                                                        |
-| ------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `remainingTokens`   | `-1`        | Tokens left in the current window. `-1` = unknown.                                                 |
-| `remainingRequests` | `-1`        | Requests left in the current window.                                                                               |
-| `limitTokens`       | `0`         | TPM (tokens per minute) ceiling.                                                                |
-| `limitRequests`     | `0`         | RPM (requests per minute) ceiling.                                                              |
-| `resetTokens`       | `""`        | Time until the token bucket refills (e.g. `"6m0s"`, `"200ms"`). |
-| `resetRequests`     | `""`        | Time until the request bucket refills.                                                                             |
+| Campo               | Por defecto | Significado                                                                                  |
+| ------------------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `remainingTokens`   | `-1`        | Tokens restantes en la ventana actual. `-1` = desconocido.                                   |
+| `remainingRequests` | `-1`        | Solicitudes restantes en la ventana actual.                                                  |
+| `limitTokens`       | `0`         | Límite de TPM (tokens por minuto).                                                           |
+| `limitRequests`     | `0`         | Límite de RPM (solicitudes por minuto).                                                      |
+| `resetTokens`       | `""`        | Tiempo hasta que se rellene el contenedor de tokens (p. ej. `"6m0s"`, `"200ms"`).            |
+| `resetRequests`     | `""`        | Tiempo hasta que se rellene el contenedor de solicitudes.                                    |
 
-## Batch size adaptation
+## Adaptación del tamaño del lote
 
-The pipeline starts with the configured `batchSize` (from [Settings](Classes/Settings.md), default 50). After the first API response provides rate-limit data, the batch size may shrink:
+El pipeline comienza con el `batchSize` configurado (de [Settings](Classes/Settings.md), por defecto 50). Una vez que la primera respuesta de la API proporciona datos de límite de velocidad, el tamaño del lote puede reducirse:
 
 ```
 nextBatchSize = min( floor(remainingTokens × 0.8 / tokensPerEntity), configBatchSize )
 ```
 
-- `tokensPerEntity` is estimated from the last chunk (`totalTokens / chunkSize`).
-- The result is clamped to a floor of 1 and a ceiling of `configBatchSize`.
-- When `remainingTokens` is unknown (`-1`), the configured batch size is used as-is.
+- `tokensPerEntity` se estima a partir del último chunk (`totalTokens / chunkSize`).
+- El resultado se limita a un mínimo de 1 y a un máximo de `configBatchSize`.
+- Cuando `remainingTokens` es desconocido (`-1`), se utiliza tal cual el tamaño de lote configurado.
 
-## Pre-flight wait
+## Espera previa al envío
 
-Before each batch, the pipeline checks:
+Antes de cada lote, el pipeline comprueba:
 
-- **Token budget**: if `remainingTokens < estimatedTokens × 1.1`, it waits for the token reset window.
-- **Request budget**: if `remainingRequests = 0`, it waits for the request reset window.
+- **Presupuesto de tokens**: si `remainingTokens < estimatedTokens × 1.1`, espera a la ventana de restablecimiento de tokens.
+- **Presupuesto de solicitudes**: si `remainingRequests = 0`, espera a la ventana de restablecimiento de solicitudes.
 
-The reset durations are parsed from the API's string format (`"6m0s"` → 360 seconds, `"200ms"` → 1 second).
+Las duraciones de restablecimiento se obtienen a partir del formato de cadena de la API (`"6m0s"` → 360 segundos, `"200ms"` → 1 segundo).
 
-## Providers without rate limits
+## Proveedores sin límites de velocidad
 
-Some providers (Ollama, local models) don't return rate-limit headers. En este caso:
+Algunos proveedores (Ollama, modelos locales) no devuelven cabeceras de límite de velocidad. En este caso:
 
-- `remainingTokens` stays at `-1` (unknown)
-- No throttling occurs — batches run at `configBatchSize` without waits
-- The pipeline works identically to how it did before rate-limit support was added
+- `remainingTokens` permanece en `-1` (desconocido)
+- No se produce ninguna regulación: los lotes se ejecutan con `configBatchSize` sin esperas
+- El pipeline funciona exactamente igual que antes de que se añadiese la compatibilidad con límites de velocidad
 
 ## Ver también
 
-- [EmbedderResult](Classes/EmbedderResult.md) — carries rate-limit fields
-- [Embedder](Classes/Embedder.md) — wraps the API calls
-- [Process](Classes/Process.md) — orchestrates the batch loop
-- [Settings](Classes/Settings.md) — `batchSize` configuration
+- [EmbedderResult](Classes/EmbedderResult.md) — contiene los campos de límite de velocidad
+- [Embedder](Classes/Embedder.md) — encapsula las llamadas a la API
+- [Process](Classes/Process.md) — orquesta el bucle de lotes
+- [Settings](Classes/Settings.md) — configuración de `batchSize`

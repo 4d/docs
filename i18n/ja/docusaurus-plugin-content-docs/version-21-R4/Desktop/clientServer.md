@@ -212,5 +212,5 @@ QUIC セッションタイムアウトは、接続解除をモニターするた
 - 接続がQUIC セッションタイムアウトに達するまでに復元されなかった場合、セッションは閉じられます。
   - サーバーマシン上でリモートセッションが閉じられた場合、警告エントリーが[診断ログ](../Debugging/debugLogFiles.md#4ddiagnosticlogtxt) 内に書き込まれます。
   - リモートマシンにおいてサーバーセッションが閉じられた場合、警告ダイアログが表示され、ユーザーはリモートアプリケーションを再起動するか終了するかを選択することができます:
-    ![](../assets/en/Desktop/remote-not-responding.png)
+  ![](../assets/en/Desktop/remote-not-responding.png)
 

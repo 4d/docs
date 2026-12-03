@@ -18,8 +18,8 @@ Vous pouvez créer une nouvelle table soit directement dans la fenêtre de Struc
 - Pour créer directement une nouvelle table :
 
 1. Cliquez avec le bouton droit de la souris sur une zone vide de la fenêtre de l'Editeur de structure, puis sélectionnez **Ajouter table** dans le menu contextuel.  
-   **OU**  
-   Dans le menu d'ajout d'objets de la [barre d'outils de l'éditeur de structure](./structure-editor.md#toolbar), sélectionnez l'option Table.
+**OU**  
+Dans le menu d'ajout d'objets de la [barre d'outils de l'éditeur de structure](./structure-editor.md#toolbar), sélectionnez l'option Table.
 
 4D crée la table directement dans l'Editeur de structure. Vous pouvez ensuite modifier son nom, ajouter des champs, etc.
 
@@ -32,8 +32,8 @@ Si vous souhaitez placer la table dans un dossier spécifique, vous devez utilis
 - Pour créer une table à l'aide de la boîte de dialogue "Nouvelle table" :
 
 1. Sélectionnez **Nouveau > Table...** dans le menu **Fichier** (ou cliquez sur le bouton **Nouveau** de la barre d'outils 4D).  
-   **OU**  
-   Dans la page Tables de l'Explorateur, cliquez sur le bouton **\[+]**.
+**OU**  
+Dans la page Tables de l'Explorateur, cliquez sur le bouton **\[+]**.
 
 La boîte de dialogue "Créer une nouvelle table" s'affiche. 4D nomme la première table `Table_1` puis les numérote de manière séquentielle :
 
@@ -41,9 +41,9 @@ La boîte de dialogue "Créer une nouvelle table" s'affiche. 4D nomme la premiè
 
 2. (facultatif) Modifiez le [nom de la table](../Concepts/identifiers.md#tables-and-fields) que vous souhaitez créer.
 3. (facultatif) Indiquez le dossier dans lequel vous souhaitez placer la nouvelle table.  
-   Par défaut, la table est placée au niveau le plus élevé de la hiérarchie des dossiers ("Niveau supérieur"). Les dossiers sont gérés dans la page d'accueil de l'Explorateur.
+Par défaut, la table est placée au niveau le plus élevé de la hiérarchie des dossiers ("Niveau supérieur"). Les dossiers sont gérés dans la page d'accueil de l'Explorateur.
 4. Cliquez sur **OK** pour valider.  
-   4D crée une nouvelle image de table. Elle devient l'image de table sélectionnée dans la fenêtre de l'Editeur de structure.
+4D crée une nouvelle image de table. Elle devient l'image de table sélectionnée dans la fenêtre de l'Editeur de structure.
 
 - Pour créer une nouvelle table par copier-coller :
 
@@ -272,7 +272,7 @@ Lorsque vous créez une clé primaire dans une table contenant déjà des enregi
 
 - Le ou les champ(s) faisant partie de la clé primaire ne doivent pas contenir de valeurs dupliquées. Si des valeurs dupliquées pour la clé existent dans les enregistrements de la table, une boîte de dialogue d'avertissement s'affiche pour indiquer qu'il n'est pas possible de créer la clé pour cette raison.
 - Si les valeurs en double sont vides ou nulles (dans le cas d'un champ clé ajouté), vous pouvez cocher l'option de génération automatique correspondante (pour les champs de type Alpha ou pour les champs de type Entier long).  
-  Dans ce cas, 4D examine tous les enregistrements de la table et attribue automatiquement une valeur calculée à chaque clé primaire. Veuillez noter que ce processus est séquentiel et peut prendre un temps considérable si le nombre d'enregistrements est important.
+Dans ce cas, 4D examine tous les enregistrements de la table et attribue automatiquement une valeur calculée à chaque clé primaire. Veuillez noter que ce processus est séquentiel et peut prendre un temps considérable si le nombre d'enregistrements est important.
 
 > **Note :** La ou les colonne(s) faisant partie de la clé primaire n'acceptent pas les valeurs NULL.
 
@@ -281,7 +281,7 @@ Lorsque vous créez une clé primaire dans une table contenant déjà des enregi
 Pour supprimer une clé primaire d'une table :
 
 1. Cliquez avec le bouton droit de la souris sur la table contenant la clé primaire, puis sélectionnez **Supprimer la clé primaire** dans le menu contextuel.
-   Une boîte de dialogue de confirmation s'affiche. Cliquez sur **OK** pour supprimer la clé primaire.
+Une boîte de dialogue de confirmation s'affiche. Cliquez sur **OK** pour supprimer la clé primaire.
 
 #### Champ clé primaire par défaut
 

@@ -112,7 +112,7 @@ Puede crear dos tipos de objetos:
 
 - objetos regulares (no compartidos), utilizando el comando [`New object`](https://doc.4d.com/4Dv20/4D/20/New-object.301-6237618.en.html) o la sintaxis literal de objeto (`{}`). Estos objetos pueden ser editados sin ningún control de acceso específico, pero no pueden ser compartidos entre procesos.
 - objetos compartidos, utilizando el comando [`New shared object`](https://doc.4d.com/4Dv20/4D/20/New-shared-object.301-6237617.en.html). Estos objetos pueden ser compartidos entre procesos, incluidos los hilos apropiativos. objetos compartidos, utilizando el comando [`New shared object`](../commands/new-shared-object).
-  Para más información, consulte la sección [Objetos y colecciones compartidos](shared.md).
+Para más información, consulte la sección [Objetos y colecciones compartidos](shared.md).
 
 ## Propiedades {#properties}
 

@@ -20,7 +20,7 @@ Pour ouvrir directement une image stockée sur votre disque, cliquez sur le bout
 
 - Pour coller une image se trouvant dans le Presse-papiers, choisissez la commande **Coller**.
 - Pour ouvrir une image stockée dans un fichier disque, choisissez la commande **Ouvrir**.
-  Si vous avez choisi la commande Ouvrir, une boîte de dialogue standard d’ouverture de fichiers apparaît, vous permettant de sélectionner le fichier image à utiliser. Une fois définie, l’image s’affiche en taille réduite dans la zone. Elle est alors associée à la barre de menus.
+Si vous avez choisi la commande Ouvrir, une boîte de dialogue standard d’ouverture de fichiers apparaît, vous permettant de sélectionner le fichier image à utiliser. Une fois définie, l’image s’affiche en taille réduite dans la zone. Elle est alors associée à la barre de menus.
 
 ![](../assets/en/Menus/splash2.png)
 

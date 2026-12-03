@@ -842,5 +842,21 @@
   "sidebar.docs.doc.Data Collection": {
     "message": "Recopilación de datos",
     "description": "The label for the doc item 'Data Collection' in sidebar 'docs', linking to the doc Admin/data-collect"
+  },
+  "sidebar.docs.category.4D Embedding Studio": {
+    "message": "4D Embedding Studio",
+    "description": "The label for category '4D Embedding Studio' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.4D Embedding Studio.link.generated-index.title": {
+    "message": "4D Embedding Studio",
+    "description": "The generated-index page title for category '4D Embedding Studio' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.embedding-studio-classes": {
+    "message": "Clases",
+    "description": "The label for category 'Classes' in sidebar 'docs'"
+  },
+  "sidebar.docs.doc.Desktop sessions": {
+    "message": "Sesiones de escritorio",
+    "description": "The label for the doc item 'Desktop sessions' in sidebar 'docs', linking to the doc Desktop/desktop-sessions"
   }
 }

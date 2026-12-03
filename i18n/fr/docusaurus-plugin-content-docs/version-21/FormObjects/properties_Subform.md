@@ -26,7 +26,7 @@ Indique si l’utilisateur peut supprimer des sous-enregistrements dans un sous-
 Cette option permet de désigner un formulaire détaillé à utiliser dans un sous-formulaire. Il peut être :
 
 - un widget, c'est-à-dire un sous-formulaire de type page doté de fonctions spécifiques. Dans ce cas, les propriétés [Formulaire liste écran](#list-form) et [Source](#source) doivent être vides ou absentes.  
-  Vous pouvez sélectionner le nom d'un formulaire de composant lorsqu'il est publié dans le composant.
+Vous pouvez sélectionner le nom d'un formulaire de composant lorsqu'il est publié dans le composant.
 
 > Vous pouvez générer des [composants](Concepts/components.md) offrant des fonctionnalités supplémentaires par le biais de sous-formulaires.
 
@@ -163,7 +163,7 @@ Désigne l'option permettant aux utilisateurs de sélectionner des lignes :
 
 - **Aucun** : Les lignes ne peuvent pas être sélectionnées si ce mode est choisi. Cliquer sur la liste n'aura aucun effet à moins que l'option [Saisissable en liste](#enterable-in-list) soit activée. Les touches de navigation ne font que faire défiler la liste ; l'événement formulaire `On Selection Change` n'est pas généré.
 - **Ligne unique** : Ce mode permet de sélectionner une ligne à la fois. Un clic sur une ligne la sélectionne. Un **Ctrl+clic** (Windows) ou **Commande+clic** (macOS) sur une ligne fait basculer son état (sélectionné ou non).  
-  Les touches fléchées Haut et Bas sélectionnent l'enregistrement précédent/suivant dans la liste. Les autres touches de navigation font défiler la liste. L'événement formulaire `On Selection Change` est généré chaque fois qu'in change de ligne courante.
+Les touches fléchées Haut et Bas sélectionnent l'enregistrement précédent/suivant dans la liste. Les autres touches de navigation font défiler la liste. L'événement formulaire `On Selection Change` est généré chaque fois qu'in change de ligne courante.
 - **Multilignes** : Ce mode permet de sélectionner simultanément plusieurs lignes.
   - Les sous-enregistrements sélectionnés sont retournés par la commande `GET HIGHLIGHTED RECORDS`.
   - Cliquer sur l'enregistrement permettra de le sélectionner, mais ne modifiera pas l'enregistrement courant.

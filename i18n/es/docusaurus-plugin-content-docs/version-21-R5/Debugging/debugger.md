@@ -15,7 +15,7 @@ Si está acostumbrado a codificar con **VS Code**, también puede usar este edit
 
 :::note
 
-The debugger can only be called when your code **runs interpreted**. If you want to debug some code in a compiled application, you need to restart your project in interpreted mode beforhand.
+The debugger can only be called when your code **runs interpreted**. If you want to debug some code in a compiled application, you need to restart your project in interpreted mode beforehand.
 
 :::
 
@@ -375,8 +375,8 @@ El menú del panel de vigilancia personalizado está disponible mediante un clic
 
 - **Mostrar**: selecciona el [modo de visualización](#display-mode) para todas las ventanas de depuración.
 - **Nueva Expresión...**: inserta una nueva expresión y muestra el editor de Fórmula 4D.
-  ![custom-Watch-pane-context-menu](../assets/en/Debugging/custom-watch-pane-formula-editor.png)
-  Para obtener más información sobre el Editor de Fórmulas, consulte el [manual de Diseño 4D](https://doc.4d.com/4Dv20/4D/20.2/Description-of-formula-editor.300-6750169.en.html).
+![custom-Watch-pane-context-menu](../assets/en/Debugging/custom-watch-pane-formula-editor.png)
+Para obtener más información sobre el Editor de Fórmulas, consulte el [manual de Diseño 4D](https://doc.4d.com/4Dv20/4D/20.2/Description-of-formula-editor.300-6750169.en.html).
 
 * **Insertar comando...**: muestra un menú que permite insertar un comando 4D como una nueva expresión.
 * **Borrar todo**: elimina todas las expresiones del panel de control personalizado.

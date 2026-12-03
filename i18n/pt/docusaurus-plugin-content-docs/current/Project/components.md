@@ -1,6 +1,6 @@
 ---
 id: components
-title: Dependencies
+title: Dependências
 ---
 
 A [arquitetura dos projetos](../Project/architecture.md) 4D é modular. Você pode fornecer funcionalidades adicionais aos seus projetos 4D instalando [**componentes**](../Concepts/components.md) e [**plug-ins**](Concepts/plug-ins.md). Components are made of 4D code, while plug-ins can be [built using any language](../Extensions/develop-plug-ins.md).
@@ -343,27 +343,28 @@ Em seguida, você precisa [fornecer seu token de conexão](#providing-your-acces
 
 #### Cache local para dependências
 
-A pasta de cache local é armazenada na seguinte localização: Referenced GitHub and GitLab components are downloaded in a local cache folder then loaded in your environment.
+Referenced GitHub and GitLab components are downloaded in a local cache folder then loaded in your environment. A pasta de cache local é armazenada na seguinte localização:
 
 - on macOS: `$HOME/Library/Caches/<app name>/Dependencies`
 - no Windows: `C:\Users\<username>\AppData\Local\<app name>\Dependencies`
 
 ...onde `<app name>` pode ser "4D", "4D Server" ou "tool4D".
 
-### Automatic dependency resolution
+### Resolução automática de dependências
 
-When you add or update a component (whether [local](#local-components) or [from a Git hosting platform](#components-stored-on-git-hosting-platforms)), 4D automatically resolves and installs all dependencies required by that component. Isto inclui:
+Quando você adiciona ou atualiza um componente (seja [local](#local-components) ou [de uma plataforma de hospedagem Git](#components-stored-on-git-hosting-platforms)), o 4D resolve e instala automaticamente todas as dependências exigidas por esse componente. Isto inclui:
 
 - **Primary dependencies**: Components you explicitly declare in your `dependencies.json` file
 - **Secondary dependencies**: Components required by primary dependencies or other secondary dependencies, which are automatically resolved and installed
 
-The Dependency manager reads each component's own `dependencies.json` file and recursively installs all required dependencies, respecting version specifications whenever possible. This eliminates the need to manually identify and add nested dependencies one by one.
+O Gerenciador de Dependências lê o próprio arquivo `dependencies.json` de cada componente e instala recursivamente todas as dependências necessárias, respeitando as especificações de versão sempre que possível. Isso elimina a necessidade de identificar e adicionar manualmente dependências aninhadas uma a uma.
 
-- **Conflict resolution**: When multiple dependencies require [different versions](#defining-a-dependency-version-range) of the same component, the Dependency manager automatically attempts to resolve conflicts by finding a version that satisfies all overlapping version ranges. If a primary dependency conflicts with secondary dependencies, the primary dependency takes precedence.
+- **Resolução de conflitos**: Quando várias dependências exigem [diferentes versões](#defining-a-dependency-version-range) do mesmo componente, o Gerenciador de Dependências tenta automaticamente resolver conflitos encontrando uma versão que satisfaça todos os intervalos de versões sobrepostos. Se uma dependência primária conflitar com dependências secundárias, a dependência primária tem precedência.
 
-:::note
+:::note Notas
 
-`dependencies.json` files are ignored in components loaded from the [**Components** folder](architecture.md#components).
+- Arquivos `dependencies.json` são ignorados em componentes carregados da [pasta **Components**](architecture.md#components).
+- Você pode recuperar a lista de dependências ordenada para compilação usando o comando [`Project dependencies`](../commands/project-dependencies).
 
 :::
 
@@ -643,7 +644,7 @@ Você pode atualizar as dependências a qualquer momento, para uma única depend
 
 ![check components](../assets/en/Project/update-component-all.png)
 
-Em qualquer caso, independentemente do status atual da dependência, é feita uma verificação automática no GitHub antes de atualizar a dependência, para garantir que a versão mais recente seja recuperada, [de acordo com a configuração de controle de versão do componente](#defining-a-github-dependency-version-range).
+Em qualquer caso, independentemente do status atual da dependência, é feita uma verificação automática no GitHub antes de atualizar a dependência, para garantir que a versão mais recente seja recuperada, [de acordo com a configuração de controle de versão do componente](#defining-a-dependency-version-range).
 
 Quando você seleciona um comando de atualização:
 
@@ -654,9 +655,9 @@ Quando você seleciona um comando de atualização:
 
 A opção **Atualização automática** está disponível no menu **opções** na parte inferior da janela do Gerenciador de dependências.
 
-When this option is checked (default), new GitHub or GitLab component versions matching your [component versioning configuration](#defining-a-github-dependency-version-range) are automatically updated for the next project startup. Essa opção facilita o gerenciamento diário das atualizações de dependências, eliminando a necessidade de selecionar manualmente as atualizações.
+Quando esta opção está marcada (padrão), novas versões de componentes do GitHub ou GitLab que correspondam à sua [configuração de controle de versão de componente](#defining-a-dependency-version-range) são atualizadas automaticamente para a próxima inicialização do projeto. Essa opção facilita o gerenciamento diário das atualizações de dependências, eliminando a necessidade de selecionar manualmente as atualizações.
 
-Quando essa opção estiver desmarcada, uma nova versão de componente que corresponda à sua [configuração de controle de versão de componente] (#defining-a-github-dependency-version-range) será indicada apenas como disponível e exigirá uma [atualização manual] (#updating-dependencies). Desmarque a opção **Atualização automática** se quiser monitorar as atualizações de dependências com precisão.
+Quando essa opção estiver desmarcada, uma nova versão de componente que corresponda à sua [configuração de controle de versão de componente](#defining-a-dependency-version-range) será indicada apenas como disponível e exigirá uma [atualização manual](#updating-dependencies). Desmarque a opção **Atualização automática** se quiser monitorar as atualizações de dependências com precisão.
 
 ### Providing your access token
 

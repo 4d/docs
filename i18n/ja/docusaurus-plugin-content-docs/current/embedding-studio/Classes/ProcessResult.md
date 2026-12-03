@@ -5,34 +5,34 @@ title: ProcessResult
 
 # ProcessResult
 
-The `ProcessResult` class is the return value of every batch entry point of [Process](Process.md) (`process`, `processEntity`, `processEntitySelection`). It accumulates statistics, per-error breakdowns, and wall-clock duration.
+`ProcessResult` クラスは、[Process](Process.md) のすべてのバッチエントリポイント (`process`、`processEntity`、`processEntitySelection`) の戻り値です。 このクラスには、統計情報、エラーごとの内訳、および実時間での経過時間が蓄積されます。
 
-The orchestrator never throws out of its public batch API — failures are recorded here and the job continues. The caller decides what to do with them.
+オーケストレーターは、公開されているバッチ API から例外をスローすることはありません。失敗はここに記録され、ジョブは続行されます。 記録された失敗をどう扱うかは、呼び出し側が決定します。
 
 ## プロパティ
 
-| プロパティ名                 | 型          | 説明                                                                                                                                                                                                                    |
-| ---------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `definitionsProcessed` | Integer    | Number of [Definition](Definition.md) entries processed.                                                                                                                                              |
-| `entitiesConsidered`   | Integer    | Number of entities that passed the "needs recompute" filter.                                                                                                                                          |
-| `entitiesUpdated`      | Integer    | Number of entities whose vector was successfully written and saved.                                                                                                                                   |
-| `entitiesSkipped`      | Integer    | Number of entities that could not be processed: individual embed or save errors, or whole-chunk API failures (those entities are left unchanged for the next run). |
-| `apiCalls`             | Integer    | Number of embeddings API calls made.                                                                                                                                                                  |
-| `promptTokens`         | Integer    | Total prompt tokens consumed across all API calls in this run.                                                                                                                                        |
-| `totalTokens`          | Integer    | Total tokens consumed across all API calls in this run.                                                                                                                                               |
-| `経過時間`                 | Integer    | Total duration of the job in milliseconds.                                                                                                                                                            |
-| `errors`               | Collection | List of [ProcessError](ProcessError.md) entries recorded during the run.                                                                                                                              |
+| プロパティ名                 | 型          | 説明                                                                                    |
+| ---------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| `definitionsProcessed` | Integer    | 処理された [Definition](Definition.md) エントリの数。                                             |
+| `entitiesConsidered`   | Integer    | 「再計算が必要」フィルターを通過したエンティティの数。                                                           |
+| `entitiesUpdated`      | Integer    | ベクトルが正常に書き込まれ、保存されたエンティティの数。                                                          |
+| `entitiesSkipped`      | Integer    | 処理できなかったエンティティの数。個々のエンベディングまたは保存エラー、あるいはチャンク全体の API 失敗によるものです (これらのエンティティは変更されず、次回の実行に持ち越されます)。 |
+| `apiCalls`             | Integer    | 実行されたエンベディング API の呼び出し回数。                                                             |
+| `promptTokens`         | Integer    | この実行中のすべての API 呼び出しで消費されたプロンプトトークンの合計。                                                |
+| `totalTokens`          | Integer    | この実行中のすべての API 呼び出しで消費されたトークンの合計。                                                     |
+| `duration`             | Integer    | ジョブの合計経過時間 (ミリ秒単位)。                                                                   |
+| `errors`               | Collection | 実行中に記録された [ProcessError](ProcessError.md) エントリのリスト。                                  |
 
 ### 計算プロパティ
 
-| プロパティ      | 型       | 説明                                                                                                                                                          |
-| ---------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `success`  | Boolean | `True` when no `"error"` or `"fatal"` entry was recorded. `"warning"` entries do not fail the run.                          |
-| `hasFatal` | Boolean | `True` when at least one `"fatal"` entry was recorded (e.g. a model became unavailable). |
+| プロパティ      | 型       | 説明                                                                         |
+| ---------- | ------- | -------------------------------------------------------------------------- |
+| `success`  | Boolean | `"error"` または `"fatal"` のエントリが記録されなかった場合に `True`。 `"warning"` のエントリは実行を失敗とはみなしません。 |
+| `hasFatal` | Boolean | `"fatal"` のエントリが少なくとも 1 件記録された場合に `True` (例: モデルが利用できなくなった場合)。            |
 
-### Error entries
+### エラーエントリ
 
-Each item in `errors` is a [ProcessError](ProcessError.md) with `scope`, `severity`, `code`, `ref`, `message`, and `retryable`. See [ProcessError](ProcessError.md) for the field meanings and [ProcessErrorCode](ProcessErrorCode.md) for the `code` catalogue.
+`errors` の各項目は、`scope`、`severity`、`code`、`ref`、`message`、`retryable` を持つ [ProcessError](ProcessError.md) です。 各フィールドの意味については [ProcessError](ProcessError.md) を、`code` の一覧については [ProcessErrorCode](ProcessErrorCode.md) を参照してください。
 
 ## 関数
 
@@ -40,29 +40,29 @@ Each item in `errors` is a [ProcessError](ProcessError.md) with `scope`, `severi
 
 **errorsByScope**( $scope : Text ) : Collection
 
-Errors filtered by `scope` (`"pipeline"`, `"definition"`, `"chunk"`, `"entity"`).
+`scope` (`"pipeline"`、`"definition"`、`"chunk"`、`"entity"`) で絞り込んだエラーを返します。
 
 ### errorsByCode()
 
 **errorsByCode**( $code : Integer ) : Collection
 
-Errors filtered by machine-readable code — see [ProcessErrorCode](ProcessErrorCode.md).
+機械可読なコードで絞り込んだエラーを返します。[ProcessErrorCode](ProcessErrorCode.md) を参照してください。
 
 ### retryableErrors()
 
 **retryableErrors**() : Collection
 
-Errors flagged `retryable` — re-running the operation could plausibly succeed.
+`retryable` フラグが設定されたエラー (操作を再実行すれば成功する可能性があるもの) を返します。
 
 ### toObject()
 
 **toObject**() : Object
 
-Returns a plain object suitable for logging or JSON serialization.
+ログ出力や JSON シリアライズに適したプレーンオブジェクトを返します。
 
-| 引数  | 型      | 説明                                                      |
-| --- | ------ | ------------------------------------------------------- |
-| 戻り値 | Object | A JSON-friendly snapshot of the report. |
+| 引数  | 型      | 説明                           |
+| --- | ------ | ---------------------------- |
+| 戻り値 | Object | レポートの JSON 形式のスナップショット。      |
 
 ```4d
 var $r:=$p.process()
@@ -87,5 +87,5 @@ End if
 ## 参照
 
 - [Process](Process.md)
-- [ProcessError](ProcessError.md) — the typed shape of each `errors` entry.
-- [ProcessErrorCode](ProcessErrorCode.md) — the `code` catalogue.
+- [ProcessError](ProcessError.md) — `errors` の各エントリの型付き構造。
+- [ProcessErrorCode](ProcessErrorCode.md) — `code` の一覧。

@@ -193,7 +193,7 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
   - 新しい [VP Get table dirty rows](../ViewPro/method-list.md#vp-get-table-dirty-rows) コマンドの追加
 - 4Dランゲージコマンド: doc.4d.com の [新着](https://doc.4d.com/4Dv19R8/4D/19-R8/What-s-new.901-6101683.en.html) ページ。
 - 4D Write Pro: doc.4d.com の [新着](https://doc.4d.com/4Dv19R8/4D/19-R8/What-s-new.901-6130471.ja.html) ページ。
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/19_R8): 4D 19 R8 で修正されたバグのリストです。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/19_R8): 4D 19 R8 で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/2023/10/release-note-version-19r8/))。
 
 #### 動作の変更
 
@@ -217,7 +217,7 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 - テキストエリアおよび入力フォームオブジェクトにおいて、[角の半径プロパティ](../FormObjects/properties_CoordinatesAndSizing#角の半径) をサポート。
 - 4Dランゲージコマンド: doc.4d.com の [新着](https://doc.4d.com/4Dv19R7/4D/19-R7/What-s-new.901-5944528.ja.html) ページ。
 - 4D Write Pro: doc.4d.com の [新着](https://doc.4d.com/4Dv19R7/4D/19-R7/What-s-new.901-6011873.ja.html) ページ。
-- [**修正リスト**](https://4d-jp.github.io/283/release-note-version-19r7/): 4D 19 R7 で修正されたバグのリストです。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/19_R7): 4D 19 R7 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2022/283/release-note-version-19r7/))。
 
 #### 動作の変更
 
@@ -325,7 +325,7 @@ ALERT($param1+" "+$param2)
 - ビルドされたプロジェクトで、ランタイムエクスプローラーへのショートカットが削除: シングルユーザー版の組み込みプロジェクトアプリケーションにおいて、**Cmd/Ctrl+Shift+F9** ショートカットは、ランタイムエクスプローラーを表示しないようになりました。このショートカットは、ユーザーアプリケーション用のショートカットとして使用できるようになりました。ランタイムエクスプローラーウィンドウは、新しい `OPEN RUNTIME EXPLORER` コマンドを使用することで呼び出し可能です。
 
 - 4D Server のデバッグ機能の拡張: 4D Server はインタープリターモードにおいて、スケーラブルWeb セッションを含め、全種類のプロセスをデバッグできるようになりました。これには、デバッガーをサーバーまたはリモートクライアントで有効化するだけです。  
-  *警告: インタープリターモードにおいて、サーバーでデバッガーが有効化された場合 (デフォルト) には、サーバーマシン上でのデバッグを可能にするため、すべてのサーバープロセスが自動でコオペラティブ実行されます。これは、4D Server v19 R3 以降に変換されたアプリケーションにおいては、パフォーマンスに重大な影響を生ずる可能性があります。サーバーをプリエンプティブ実行に戻すには、サーバーのデバッガーを無効化します (そして必要な場合にはリモートクライアント側でデバッガーを有効化します)。*
+*警告: インタープリターモードにおいて、サーバーでデバッガーが有効化された場合 (デフォルト) には、サーバーマシン上でのデバッグを可能にするため、すべてのサーバープロセスが自動でコオペラティブ実行されます。これは、4D Server v19 R3 以降に変換されたアプリケーションにおいては、パフォーマンスに重大な影響を生ずる可能性があります。サーバーをプリエンプティブ実行に戻すには、サーバーのデバッガーを無効化します (そして必要な場合にはリモートクライアント側でデバッガーを有効化します)。*
 
 - Windows で、4D 19 R3 以降に作成された 4Dプロジェクトおよびデータベースは、フォームにおいて [DirectWrite API](https://learn.microsoft.com/ja-jp/windows/win32/DirectWrite/direct-write-portal) を使用します。この API はテキストレンダリングを、特に高DPI 環境において改善させます。スタティックテキスト、入力テキスト、チェックボックス、ボタン、ラジオボタンのテキストレンダリングに対して DirectWrite が使用されます。リストボックスは、既に DirectWrite を使用しています。以前の 4D のバージョンで作成されたプロジェクトやデータベースにおいても、互換性オプションを使用することで DirectWrite を有効化することができます。
 

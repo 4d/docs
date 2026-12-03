@@ -13,7 +13,7 @@ displayed_sidebar: docs
 | --- | --- | --- | --- |
 | laTable | Table | &#8594;  | Table pour laquelle créer un index |
 | tabChamps | Pointer array | &#8594;  | Pointeur(s) vers le(s) champ(s) à indexer |
-| typeIndex | Integer | &#8594;  | Type d’index à créer : -1 = Mots-clés, 0 = par défaut, 1 = B-Tree standard, 3 = BTree cluster, 4 = Cosinus, 5 = Produit scalaire, 6 = Euclidien |
+| typeIndex | Integer | &#8594;  | Type d’index à créer : -1 = Mots-clés, 0 = par défaut, 1 = B-Tree standard, 3 = BTree cluster, 4 = Cosinus, 5 = Produit scalaire, 6 = Euclidien, 7 = Standard objet |
 | nomIndex | Text | &#8594;  | Nom de l'index à créer |
 | * | Opérateur | &#8594;  | Si passé = indexation asynchrone |
 </div>
@@ -24,6 +24,7 @@ displayed_sidebar: docs
 
 |Version|Changements|
 |---|---|
+|21 R6|Nouvelle valeur d'index standard pour les objets|
 |21 R5|Prise en charge des index vectoriels Cosine, Dot et Euclidean|
 |11 SQL|Créé|
 
@@ -36,7 +37,7 @@ La commande <!--REF #_command_.CREATE INDEX.Summary-->**CREATE INDEX** crée un 
 
 L’index est créé pour la table *laTable* en utilisant le ou les champ(s) désigné(s) par le tableau de pointeurs *tabChamps*. Ce tableau contient une seule ligne si vous souhaitez créer un index simple et deux ou plusieurs lignes si vous souhaitez créer un index composite (sauf index de mots-clés). Dans le cas d’index composites, l’ordre des champs dans le tableau est important lors de la construction de l’index.
 
-Le paramètre *typeIndex* vous permet de définir le type d’index à créer. Vous pouvez passer une des constantes suivantes, placées dans le thème *Type index* :
+Le paramètre *typeIndex* vous permet de définir le [type d’index](../../Develop/structure-indexes.md#types-dindex) à créer. Vous pouvez passer une des constantes suivantes :
 
 | Constante            | Type        | Valeur | Comment                                                                                                                                                                                            |
 | -------------------- | ----------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,6 +48,7 @@ Le paramètre *typeIndex* vous permet de définir le type d’index à créer. V
 | Vector cosine index | Entier long | 4 | Index optimisé pour les requêtes d'IA utilisant la [similarité cosinus](../../API/VectorClass.md#cosinesimilarity) |
 | Vector dot index | Entier long | 5 | Index optimisé pour les requêtes d'IA utilisant la [similarité du produit scalaire](../../API/VectorClass.md#dotsimilarity) |
 | Vector euclidean index | Entier long | 6 | Index optimisé pour les requêtes d'IA utilisant la [distance euclidienne](../../API/VectorClass.md#euclideandistance) |
+| Object standard index | Entier long | 7 | Index standard pour les champs objet |
 
 :::note
 

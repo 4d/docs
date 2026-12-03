@@ -5,17 +5,20 @@ title: Release Notes
 
 ## 4D 21 R6
 
-Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/), the blog post that lists all new features and enhancements in 4D 21 R6.
+Consultez [**Les nouveautés de 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/), l'article de blog qui répertorie toutes les nouvelles fonctionnalités et améliorations de 4D 21 R6.
 
 #### Points forts
 
-- New native [MCP server](../WebServer/mcp-server.md) in the 4D Web Server. AI clients can call [`exposed MCP Function`](../ORDA/ordaClasses.md#exposed-mcp-function) functions and [built-in CRUD tools](../WebServer/mcp-server.md#built-in-crud-tools), with the same [roles and privileges](../WebServer/mcp-server.md#permissions) as REST requests. The server is configured with [`WebServer.mcp`](../API/WebServerClass.md#mcp), supports Fine-Grained Tokens and optional [OAuth 2.1](../WebServer/mcp-server.md#oauth-21-mode), and can be used with the [Claude Desktop bundle](../WebServer/mcp-server.md#claude-desktop-bundle).
-- New language and API features for MCP: the [`MCP`](../commands/mcp) command and [`4D.MCPContext`](../API/MCPContextClass.md) class, plus new DataStore class functions for Fine-Grained Tokens ([`ds.generateFineGrainedToken()`](../API/DataStoreClass.md#generatefinegrainedtoken), [`ds.listFineGrainedTokens()`](../API/DataStoreClass.md#listfinegrainedtokens), [`ds.revokeFineGrainedToken()`](../API/DataStoreClass.md#revokefinegrainedtoken)), session authentication ([`mcpAuthenticated()`](../ORDA/ordaClasses.md#function-mcpauthenticated)), and OAuth grants ([`mcpGrant()`](../ORDA/ordaClasses.md#function-mcpgrant), [`ds.listOAuthGrants()`](../API/DataStoreClass.md#listoauthgrants), [`ds.revokeOAuthGrant()`](../API/DataStoreClass.md#revokeoauthgrant)).
+- Plus de contrôle sur l'apparence et le comportement des [listes déroulantes](../FormObjects/dropdownList_Overview.md) :
+  - [Nouvelles options "popup" et "pull-down"](../FormObjects/properties_Display.md#flyout-mode) pour un menu déroulant ; nouvelles commandes [`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) et [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode).
+  - Les attributs des éléments de liste sont désormais [personnalisables via des propriétés](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries), telles que `selectable` ou `color`, et sont rendus sous Windows (*Fluent UI*) et macOS ; un nouveau paramètre *selectable* est pris en charge par [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) et [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties).
+- New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
+- [**Liste des bugs corrigés**](https://developer.4d.com/FixedBugsList/versions/21_R6) : liste de tous les bugs qui ont été corrigés dans 4D 21 R6.
 
 #### Changements de comportement
 
-- [Permission inheritance](../ORDA/privileges.md#inherited-permissions): a function permission now inherits each action it does not list from its singleton or dataclass, then from the datastore, and a **promote** permission never grants **execute**. Previously, a singleton function permission that only defined **promote** fell back to the datastore **execute** permission, which could open a restricted function to every session allowed to execute on the datastore (for example through REST). To keep a privilege able to call a promoted function, list it in the function's **execute** permission.
-- The live checker and the compiler now generate [warnings](../Project/compiler.md#warnings) on function comments: a class function or class constructor that has a comment block above its declaration gets a warning for each parameter without a $name: comment, and for contradictory MCP behavior tags.
+- In a [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) or [hierarchical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) used as a [drop-down list](../FormObjects/dropdownList_Overview.md), item attributes (style, color...) sont désormais rendus sous Windows (*Fluent UI*) et macOS. Dans les versions précédentes, cette fonctionnalité n'était prise en charge qu'avec les [menus](../Menus/overview.md).
+- [Héritage des permissions](../ORDA/privileges.md#inherited-permissions) : une permission de fonction hérite désormais de chaque action qui n'est pas explicitement listée, d'abord dans son singleton ou sa dataclass, puis dans le datastore ; par ailleurs, une permission de type **promote** n'accorde jamais la permission **execute**. Auparavant, une permission pour une fonction singleton qui ne définissait que **promote** se reportait sur l'autorisation **execute** du datastore, ce qui pouvait rendre une fonction restreinte accessible à toutes les sessions autorisées à s'exécuter sur le datastore (par exemple via REST). Pour qu'un privilège continue de pouvoir appeler une fonction promue, il faut l'inclure dans la permission **execute** de cette fonction.
 
 ## 4D 21 R5
 
@@ -38,7 +41,7 @@ Lisez [**Les nouveautés de 4D 21 R5**](https://blog.4d.com/fr/whats-new-in-4d-2
 - Prise en charge de la propriété [style de bordure "Système arrondie"](../FormObjects/properties_BackgroundAndBorder.md#border-line-style) pour les [champs de saisie](../FormObjects/input_overview.md), conforme au design *Liquid glass* de macOS. Également prise en charge par les commandes [`OBJECT SET BORDER STYLE`](../commands/object-set-border-style) et [`OBJECT GET BORDER STYLE`](../commands/object-get-border-style).
 - Nouvelle propriété ["Couleur de la bordure"](../FormObjects/properties_BackgroundAndBorder.md#border-color) disponible pour la plupart des objets de formulaire. Les commandes [`OBJECT SET RGB COLORS`](../commands/object-set-rgb-colors) et [`OBJECT GET RGB COLORS`](../commands/object-get-rgb-colors) prennent désormais en charge un nouveau paramètre *borderColor*.
 - [Nouvelle préférence **Éditeur de code**](../Preferences/methods.md#code-editor) permettant d'utiliser automatiquement l'éditeur de code 4D ou VS Code lors de la création ou l'ouverture de méthodes et de classes 4D.
-- [New **4D Embedding Studio** component](../embedding-studio/overview.md) that helps you create and manage vector embeddings within your entities.
+- [Nouveau composant **4D Embedding Studio**](../embedding-studio/overview.md) qui vous aide à créer et à gérer des représentations vectorielles au sein de vos entités.
 - [**Liste des bugs corrigés**](https://developer.4d.com/FixedBugsList/versions/21_R5) : liste de tous les bugs qui ont été corrigés dans 4D 21 R5.
 
 #### Changements de comportement
@@ -143,7 +146,7 @@ Lisez [**Les nouveautés de 4D 21 R2**](https://blog.4d.com/fr-whats-new-in-4d-2
 | libZip          | 1.11.4 | 21                  | Utilisé par les classes zip, 4D Write Pro, les composants svg et serverNet                                                                            |
 | LZMA            | 5.8.1  | 21                  |                                                                                                                                                       |
 | ngtcp2          | 1.26.0 | **21 R6**           | Utilisé pour QUIC                                                                                                                                     |
-| OpenSSL         | 4.0.3  | 21 R5               |                                                                                                                                                       |
+| OpenSSL         | 4.1.1  | **21 R6**           |                                                                                                                                                       |
 | PDFWriter       | 4.7.0  | 21                  | Utilisé pour [`WP Export document`](../WritePro/commands/wp-export-document.md) et [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
 | SpreadJS        | 18.2.0 | 21 R2               | Voir [ce blog post](https://blog.4d.com/4d-view-pro-whats-new-in-4d-21-r2/) pour un aperçu des nouvelles fonctionnalités.             |
 | webKit          | WKWebView                              | 19                  |                                                                                                                                                       |

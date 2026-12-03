@@ -9,13 +9,16 @@ title: リリースノート
 
 #### ハイライト
 
-- 4D Web サーバー内の新しいネイティブな[MCP サーバー](../WebServer/mcp-server.md)。 AI クライアントはREST リクエストと同じ[ロールと権限](../WebServer/mcp-server.md#パーミッション) を使用して、[`exposed MCP Function`](../ORDA/ordaClasses.md#exposed-mcp-function) 関数と[ビルトインCRUD ツール](../WebServer/mcp-server.md#ビルトインcrudツール) を呼び出すことができます。サーバーは[`WebServer.mcp`](../API/WebServerClass.md#mcp) で設定され、ファイングレードトークンとオプションの[OAuth 2.1](../WebServer/mcp-server.md#oauth-21モード) をサポートし、[Claude デスクトップバンドル](../WebServer/mcp-server.md#claude-デスクトップバンドル) と一緒に使用することができます。
-- MCP 用の新しいランゲージとAPI 機能: [`MCP`](../commands/mcp) コマンドと[`4D.MCPContext`](../API/MCPContextClass.md) クラス、それに加えてファイングレードトークン用([`ds.generateFineGrainedToken()`](../API/DataStoreClass.md#generatefinegrainedtoken)、[`ds.listFineGrainedTokens()`](../API/DataStoreClass.md#listfinegrainedtokens)、[`ds.revokeFineGrainedToken()`](../API/DataStoreClass.md#revokefinegrainedtoken))、セッション認証用([`mcpAuthenticated()`](../ORDA/ordaClasses.md#function-mcpauthenticated))、およびOAuth 認証用([`mcpGrant()`](../ORDA/ordaClasses.md#function-mcpgrant)、[`ds.listOAuthGrants()`](../API/DataStoreClass.md#listoauthgrants)、[`ds.revokeOAuthGrant()`](../API/DataStoreClass.md#revokeoauthgrant)) の新しいデータストアクラス関数。
+- [ドロップダウンリスト](../FormObjects/dropdownList_Overview.md) の見た目と感覚をより細かく制御できるようになりました:
+  - [新しい`popup` および `pull-down` フライアウトオプション](../FormObjects/properties_Display.md#フライアウトモード); 新しい[`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) および [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) コマンドが追加されました。
+  - 項目の属性は、例えば`selectable` あるいは `color` などは[プロパティを通してカスタマイズ可能](../FormObjects/dropdownList_Overview.md#オブジェクトエントリで項目をカスタマイズ) になり、Windows (*Fluent UI*) およびmacOS 上でレンダリングされるようになりました。また[`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) および [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties) コマンドにおいて新しい*selectable* 引数がサポートされるようになりました。
+- New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R6): 4D 21 R6 で修正されたバグのリストです)。
 
 #### 動作の変更
 
+- In a [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) or [hierarchical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) used as a [drop-down list](../FormObjects/dropdownList_Overview.md), item attributes (style, color...) Windows (*Fluent UI*) およびmacOS でレンダリングされるようになりました。以前のリリースでは、[メニュー](../Menus/overview.md) においてのみサポートされていました。
 - [パーミッションの継承](../ORDA/privileges.md#継承されたパーミッション): 関数のパーミッションは、そのリストに含まれていない各アクションを、シングルトンまたはデータクラスから、その次にデータストアから継承するようになりました。また**promote** パーミッションは**execute** の権限を付与することはありません。以前は、権限のみが定義されていたシングルトン関数の**promote** パーミッションは、データストアの**execute** パーミッションへとフォールバックしていました。これは、データストア上で実行が許可されていた全てのセッション(例えばREST 経由など)に対して、制限された関数が公開されてしまう可能性がありました。昇格された関数を権限が呼び出せるようにするためには、関数の**execute** パーミッションに追加してください。
-- ライブチェッカーとコンパイラーは、今後関数コメントに対して[警告](../Project/compiler.md#警告) を生成するようになりました: 宣言分の上にあるコメントブロッククラス関数またはクラスコンストラクターに関しては、引数に $name: コメントがない場合、またMCP 行動タグ内に矛盾がある場合には警告が出されるようになりました。
 
 ## 4D 21 R5
 
@@ -39,7 +42,7 @@ title: リリースノート
 - 多くのフォームオブジェクトにおいて利用可能な新しい["境界線カラー" プロパティ](../FormObjects/properties_BackgroundAndBorder.md#border-color)。 [`OBJECT SET RGB COLORS`](../commands/object-set-rgb-colors) および [`OBJECT GET RGB COLORS`](../commands/object-get-rgb-colors) コマンドは新しい*borderColor* 引数をサポートします。
 - 4Dメソッドまたはクラスを作成または開くときに4D コードエディターを開くかVS Code を開くかを自動的に決定する[新しい**コードエディター** 設定](../Preferences/methods.md#コードエディター)。
 - エンティティ内の埋め込みを作成および管理を可能にするのを手助けするための[新しい**4D Embedding Studio** コンポーネント](../embedding-studio/overview.md)。
-- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R5): 4D 21 R5 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2024/178/release-note-version-20r5/))。
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R5): 4D 21 R5 で修正されたバグのリストです ([日本語版はこちら](https://4d-jp.github.io/2026/254/release-note-version-21r5/))。
 
 #### 動作の変更
 
@@ -143,7 +146,7 @@ title: リリースノート
 | libZip          | 1.11.4 | 21             | Zip クラス、4D Write Pro、svg および serverNet コンポーネントによって使用。                                                                                                |
 | LZMA            | 5.8.1  | 21             |                                                                                                                                                      |
 | ngtcp2          | 1.26.0 | **21 R6**      | QUIC に使用                                                                                                                                             |
-| OpenSSL         | 4.0.3  | 21 R5          |                                                                                                                                                      |
+| OpenSSL         | 4.1.1  | **21 R6**      |                                                                                                                                                      |
 | PDFWriter       | 4.7.0  | 21             | [`WP Export document`](../WritePro/commands/wp-export-document.md) および [`WP Export variable`](../WritePro/commands/wp-export-variable.md) において使用されます |
 | SpreadJS        | 18.2.0 | 21 R2          | 新機能の概要については、 [このブログ記事](https://blog.4d.com/4d-view-pro-whats-new-in-4d-21-r2/) を参照してください。                                                            |
 | webKit          | WKWebView                              | 19             |                                                                                                                                                      |

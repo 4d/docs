@@ -42,10 +42,10 @@ Los objetos vectoriales son compartidos, inmutables y transmisibles.
 
 <details><summary>Historia</summary>
 
-| Lanzamiento | Modificaciones            |
-| ----------- | ------------------------- |
-| 21 R5       | New *precision* parameter |
-| 20 R10      | Añadidos                  |
+| Lanzamiento | Modificaciones              |
+| ----------- | --------------------------- |
+| 21 R5       | Nuevo parámetro *precision* |
+| 20 R10      | Añadidos                    |
 
 </details>
 
@@ -72,10 +72,10 @@ En *parameter*, pase una colección de números reales que representen el vector
 
 In the *precision* optional parameter, you can pass the numeric precision you want to apply to the vector creation. Puede utilizar las siguientes constantes:
 
-| Constante             | Valor | Comentario                                                                               |
-| --------------------- | ----- | ---------------------------------------------------------------------------------------- |
-| `mk single precision` | 32    | Single (32-bit) floating-point precision (default) |
-| `mk double precision` | 64    | Precisión de coma flotante doble (64 bits)                            |
+| Constante             | Valor | Comentario                                                                                      |
+| --------------------- | ----- | ----------------------------------------------------------------------------------------------- |
+| `mk single precision` | 32    | Precisión de coma flotante simple (32 bits) (por defecto) |
+| `mk double precision` | 64    | Precisión de coma flotante doble (64 bits)                                   |
 
 By default, if you omit the *precision* parameter, the vector is created with a 32-bit floating-point precision. A 32-bit floating-point precision reduces the storage footprint by half compared to 64-bit vectors while retaining enough precision for similarity and distance calculations, which is why it is the recommended default for most use cases.
 
@@ -96,7 +96,7 @@ var $collection := $vector.toCollection()
 
 #### Ejemplo 2
 
-To create a vector with a double floating-point precision:
+Para crear un vector con una precisión de doble coma flotante:
 
 ```4d
 var $col: Collection
