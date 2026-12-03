@@ -260,19 +260,19 @@ Un fichier de syntaxe (format JSON) est alors automatiquement créé lors de la 
 
 Si vous ne saisissez pas de [namespace](#declaring-the-component-namespace), les ressources des classes et des méthodes 'exposed' ne sont pas générées, même si l'option de fichier de syntaxe est cochée.
 
-When your class functions and class constructors are documented with a [comment block above their declaration](../Concepts/comments.md#syntax-description), the syntax file also contains their description and parameter comments. Host projects then display them as plain text in the code completion and help of the compiled component. For example, with the following function in a component class:
+Lorsque les fonctions et les constructeurs de vos classes sont documentés à l'aide d'un [bloc de commentaires situé au-dessus de leur déclaration](../Concepts/comments.md#syntax-description), le fichier de syntaxe contient également leur description et les commentaires relatifs à leurs paramètres. Les projets hôtes les affichent ensuite sous forme de texte brut dans l'aide à la saisie et dans l'aide du composant compilé. Par exemple, avec la fonction suivante dans une classe de composant :
 
 ```4d
-// Class: Tools
+// Classe : Tools
 
-// Scales a value by a factor
-// $value: value to scale
-// $factor: multiplier to apply
+// Permet de mettre une valeur à l'échelle à l'aide d'un facteur
+// $value: valeur à mettre à l'échelle
+// $factor: multiplicateur à appliquer
 Function scale($value : Real; $factor : Real) : Real
 	return $value*$factor
 ```
 
-a host project that types `cs.MyComponent.Tools.new().scale(` sees "Scales a value by a factor" and the `$value:` and `$factor:` lines below the signature.
+un projet hôte où o saisit `cs.MyComponent.Tools.new().scale(` voit s'afficher "Permet de mettre une valeur à l'échelle d'un facteur", ainsi que les lignes `$value:` et `$factor:` sous la signature.
 
 ## Passage de variables
 
@@ -317,7 +317,7 @@ L’utilisation de pointeurs pour faire communiquer les composants et le projet 
 - La commande `Get pointer` ne retournera pas un pointeur vers une variable du projet hôte si elle est appelée depuis un composant et inversement.
 
 - L'architecture des composants permet la coexistence, au sein du même projet interprété, de composants à la fois interprétés et compilés (inversement, seuls des composants compilés peuvent être utilisés dans un projet compilé). L’usage de pointeurs dans ce cas doit respecter le principe suivant : l’interpréteur peut dépointer un pointeur construit en mode compilé mais à l’inverse, en mode compilé, il n’est pas possible de dépointer un pointeur construit en mode interprété.
-  Illustrons ce principe par l’exemple suivant : soient deux composants, C (compilé) et I (interprété) installés dans le même projet hôte.
+Illustrons ce principe par l’exemple suivant : soient deux composants, C (compilé) et I (interprété) installés dans le même projet hôte.
 
 - Si le composant C définit la variable `mavarC`, le composant I peut accéder à la valeur de cette variable en utilisant le pointeur `->mavarC`.
 

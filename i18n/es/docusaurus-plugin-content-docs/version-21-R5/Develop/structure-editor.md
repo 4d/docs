@@ -222,10 +222,10 @@ La paleta Inspector muestra las propiedades de la estructura.
 Se pueden definir las siguientes propiedades:
 
 - **Imagen de fondo:** puede añadir o modificar la imagen de fondo utilizada, así como su formato de visualización. Para añadir o modificar la imagen, haga clic en el botón **Abrir** o haga clic derecho en el área de vista previa y elija **Abrir** del menú contextual; luego seleccione el archivo que contiene la imagen a mostrar. Puede utilizar cualquier formato de imagen. La imagen seleccionada se muestra inmediatamente en el área de vista previa y en la ventana del editor.
-  Para cambiar el formato de visualización de la imagen, seleccione un valor en el menú de formatos de imagen. Los formatos que se ofrecen son los formatos de visualización de imágenes estándar de 4D.
-  Para eliminar una imagen personalizada, haga clic en el botón **Limpiar** o haga clic derecho en el área de vista previa y seleccione **Limpiar** del menú contextual.
+Para cambiar el formato de visualización de la imagen, seleccione un valor en el menú de formatos de imagen. Los formatos que se ofrecen son los formatos de visualización de imágenes estándar de 4D.
+Para eliminar una imagen personalizada, haga clic en el botón **Limpiar** o haga clic derecho en el área de vista previa y seleccione **Limpiar** del menú contextual.
 - **Color de fondo:** puede cambiar el color usado para el fondo de la ventana del editor. Para ello, haga clic en el área de selección de colores y elija un color en el menú de selección.
-- **Default Font:** To change the default font used for table and field names, choose a value from this menu. You can also use the Size menu to change the default font size.
+- **Default Font:** To change the default font used for table and field names, choose a value from this menu. También puede utilizar el menú Tamaño para cambiar el tamaño de fuente predeterminado.
 
 ## Buscar en la estructura
 

@@ -164,7 +164,7 @@ Si les fonctions sont déclarées dans une [classe partagée](#shared-classes), 
 
 Dans le contexte d'une application client/serveur, le mot-clé `local` ou `server` permet de spécifier sur quelle machine la fonction doit être exécutée. Ces mots-clés ne peuvent être utilisés qu'avec les fonctions du modèle de données ORDA et les fonctions singleton partagées/session. Pour plus d'informations, reportez-vous au paragraphe [fonctions locales et serveur](#local-and-server) ci-dessous.
 
-In ORDA data model classes and singleton classes, the [`exposed`](../ORDA/ordaClasses.md#exposed-vs-non-exposed-functions) keyword allows a function to be called by REST requests.
+Dans les classes du modèle de données ORDA et les classes singleton, le mot-clé [`exposed`](../ORDA/ordaClasses.md#exposed-vs-non-exposed-functions) permet d'appeler une fonction via des requêtes REST.
 
 Le nom de la fonction doit être conforme aux [règles de nommage des objets](Concepts/identifiers.md#object-properties).
 

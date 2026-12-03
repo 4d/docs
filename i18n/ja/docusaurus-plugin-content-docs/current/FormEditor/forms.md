@@ -320,8 +320,8 @@ Fluent UI レンダリングモードは、アプリケーションレベルま�
 - **継承**: グローバルなアプリケーション設定を継承します(デフォルト)
 - **クラシック**: クラシック Windows スタイルを使用します
 - **Fluent UI**: Fluent UI に基づいたモダンなレンダリングを有効化します。 <br/>
-  ![](../assets/en/FormObjects/fluentui-form.png) <br/>
-  ![](../assets/en/FormObjects/fluentui-form.png)
+![](../assets/en/FormObjects/fluentui-form.png) <br/>
+![](../assets/en/FormObjects/fluentui-form.png)
 
 対応する[JSON フォームプロパティ](./properties_JSONref.md) は `fluentUI` で、値は未定義(つまり継承、デフォルト値)、 "true" または "false"です。
 

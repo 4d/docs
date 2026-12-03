@@ -168,7 +168,7 @@ For more information about the data linking mode, refer to the [Last data file o
   - MyProject.exe - 実行可能ファイル、そして MyProject.rsr (アプリケーションリソースファイル)
   - 4D Extensions および Resources フォルダー、さまざまなライブラリ (DLL)、 Native Components フォルダー、SASL Plugins フォルダーなど、アプリケーション実行に必要なファイル
   - Databaseフォルダー - Resources フォルダーと MyProject.4DZ ファイルが格納されています。これらはプロジェクトのコンパイル済みストラクチャーおよびプロジェクトの Resources フォルダーです。
-    **Note**: This folder also contains the *Default Data* folder, if it has been defined (see [Data file management in final applications](data-file-configuration.md#defining-a-default-data-folder)).
+**Note**: This folder also contains the *Default Data* folder, if it has been defined (see [Data file management in final applications](data-file-configuration.md#defining-a-default-data-folder)).
   - (オプション) データベースに含まれるコンポーネントやプラグインが配置された Components フォルダーおよび Plugins フォルダー。この点に関する詳細は [プラグイン＆コンポーネントページ](#プラグイン＆コンポーネントページ) を参照してください。
   - (オプション) Licenses フォルダー - アプリケーションに統合されたライセンス番号の XML ファイルが(あれば)含まれます。この点に関する詳細は [ライセンス＆証明書ページ](#ライセンス＆証明書ページ) を参照してください。
   - 4D Volume Desktop フォルダーに追加されたその他の項目 (あれば) ([4D Volume Desktop フォルダーのカスタマイズ](#4d-volume-desktop-フォルダーのカスタマイズ) 参照)
@@ -594,8 +594,8 @@ Apple からデベロッパー認証を取得するためには、キーチェ�
 > この証明書の取得には Apple の codesign ユーティリティが必要になります。このユーティリティはデフォルトで提供されており、通常 “/usr/bin/” フォルダーにあります。エラーが起きた際には、このユーティリティがディスク上にあるかどうかを確認してください。
 
 - **自己署名証明書の生成** - 自己署名証明書を生成するための "証明書アシスタント" を実行します。 Apple 社のデベロッパー認証を持たない場合には、自己署名証明書を提供する必要があります。この証明書を使うと、アプリケーションを内部的に運用する場合に警告が表示されません。アプリケーションを外部で運用する場合 (http やメールを介した場合) には、アプリケーションの開発者が不明であるという警告が macOS での起動時に表示されます。その場合でもユーザーはアプリケーションを "強制的" に起動することができます。"証明書アシスタント" では、オプションを適切に選択します:
-  ![](../assets/en/Admin/Cert1.png)
-  ![](../assets/en/Admin/Cert2.png)
+![](../assets/en/Admin/Cert1.png)
+![](../assets/en/Admin/Cert2.png)
 
 > Apple Developer Program に加入し、アプリケーションの公証 (後述参照) に必要なデベロッパー認証を取得することが推奨されます。
 

@@ -36,7 +36,7 @@ Pour une [zone de saisie](input_overview.md) ou une [colonne de list box](listbo
 - **Polices...** : affiche la boîte de dialogue système de police
 - **Polices récentes** : affiche les noms des polices récentes sélectionnées au cours de la session. La liste peut stocker jusqu'à 10 polices (au-delà, la dernière police utilisée remplace la plus ancienne). Par défaut, cette liste est vide et l'option n'est pas affichée. Vous pouvez gérer cette liste en utilisant les commandes [`SET RECENT FONTS`](../commands/set-recent-fonts) et [`FONT LIST`](../commands/font-list).
 - commandes pour les modifications de style prises en charge : police, taille, style, couleur et couleur d'arrière-plan.
-  Lorsque l'utilisateur modifie un attribut de style via ce menu déroulant, 4D génère l'événement formulaire `On After Edit`.
+Lorsque l'utilisateur modifie un attribut de style via ce menu déroulant, 4D génère l'événement formulaire `On After Edit`.
 
 Pour une [zone Web](webArea_overview.md), le contenu du menu dépend du moteur de rendu de la plate-forme. Il est possible de contrôler l'accès au menu contextuel via la commande [`WA SET PREFERENCE`](../commands-legacy/wa-set-preference.md).
 
@@ -202,13 +202,13 @@ Cette propriété est disponible pour les [objets de zone de saisie](input_overv
 
 - Dans les zones mono-lignes, les mots situés en fin de ligne sont tronqués et il n’y a pas de retours à la ligne.
 - Dans les zones de saisis multilignes, 4D effectue des retours à la ligne automatiques :  
-  ![](../assets/en/FormObjects/multilineAuto.png)
+![](../assets/en/FormObjects/multilineAuto.png)
 
 #### Non
 
 - Dans les zones mono-lignes, les mots situés en fin de ligne sont tronqués et il n’y a pas de retours à la ligne.
 - Il n’y a aucun retour à la ligne : le texte est toujours affiché sur une seule ligne. Si l'expression Alpha ou Texte contient des retours de chariot, le texte situé après le premier retour de chariot est supprimé dès que la zone est modifiée :  
-  ![](../assets/en/FormObjects/multilineNo.png)
+![](../assets/en/FormObjects/multilineNo.png)
 
 #### Oui
 

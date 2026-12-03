@@ -18,8 +18,8 @@ Puede crear una nueva tabla directamente en la ventana de la estructura, o a tra
 - Para crear una nueva tabla directamente:
 
 1. Haga clic derecho en un área vacía de la ventana del editor de estructuras, luego seleccione **Agregar tabla...** en el menú contextual.  
-   **O**  
-   En el menú añadir objetos de la [Barra de herramientas del editor de estructuras](./structure-editor.md#toolbar), elija la opción Tabla.
+**O**  
+En el menú añadir objetos de la [Barra de herramientas del editor de estructuras](./structure-editor.md#toolbar), elija la opción Tabla.
 
 4D crea la tabla directamente en el editor de estructuras. A continuación, puede cambiar su nombre, añadir campos, etc.
 
@@ -32,8 +32,8 @@ Si quiere poner la tabla en una carpeta específica, necesita usar la Página pr
 - Para crear una nueva tabla usando el cuadro de diálogo "Nueva tabla":
 
 1. Elija **Nueva > Tabla...** en el menú **Archivo** (o en el botón **Nuevo** de la barra de herramientas 4D).  
-   **O**  
-   En la página de tablas del explorador, haga clic en el botón **\[+]**.
+**O**  
+En la página de tablas del explorador, haga clic en el botón **\[+]**.
 
 Aparece el cuadro de diálogo "Nueva tabla". 4D nombra la primera tabla `Table_1` y luego los números secuencialmente:
 
@@ -41,9 +41,9 @@ Aparece el cuadro de diálogo "Nueva tabla". 4D nombra la primera tabla `Table_1
 
 2. (opcional) Modifica el [nombre de la tabla](../Concepts/identifiers.md#tables-and-fields) que quiere crear.
 3. (opcional) Especifique la carpeta en la que desea colocar la nueva tabla.  
-   De forma predeterminada, la tabla se coloca en el nivel más alto de la jerarquía de carpetas ("Nivel superior"). Las carpetas se gestionan en la página principal del explorador.
+De forma predeterminada, la tabla se coloca en el nivel más alto de la jerarquía de carpetas ("Nivel superior"). Las carpetas se gestionan en la página principal del explorador.
 4. Haga clic en **OK** para validar.  
-   4D crea una nueva imagen de tabla. Se convierte en la imagen de tabla seleccionada en la ventana del editor de estructuras.
+4D crea una nueva imagen de tabla. Se convierte en la imagen de tabla seleccionada en la ventana del editor de estructuras.
 
 - Para crear una nueva tabla copiando y pegando:
 
@@ -272,25 +272,25 @@ Cuando crea una llave primaria en una tabla que ya contiene registros (usando un
 
 - Los campo(s) pertenecientes a la llave primaria no pueden contener ningún valor duplicado. Si existen valores duplicados para la llave en los registros de la tabla, un cuadro de diálogo de advertencia parece indicar que no es posible crear la llave por esta razón.
 - Si los valores duplicados están en blanco o son nulos (como en el caso de un campo clave añadido), puede marcar la opción de generación automática correspondiente (para campos Alpha o para campos Entero largo).  
-  En este caso, 4D examina todos los registros de la tabla y asigna automáticamente un valor calculado a cada llave primaria. Note that this process is sequential and may require a significant amount of time if there are a sizable number of records.
+En este caso, 4D examina todos los registros de la tabla y asigna automáticamente un valor calculado a cada llave primaria. Note that this process is sequential and may require a significant amount of time if there are a sizable number of records.
 
 > **Note:** The column(s) belonging to the primary key do not accept NULL values.
 
 #### Eliminación de llaves primarias
 
-To remove a primary key from a table:
+Para eliminar una llave primaria de una tabla:
 
 1. Right-click on the table containing the primary key and choose **Remove primary key** in the context menu.
-   Aparece un cuadro de diálogo de confirmación. Click **OK** to remove the primary key.
+Aparece un cuadro de diálogo de confirmación. Haga clic en **OK** para eliminar la llave primaria.
 
-#### Default primary key field
+#### Campo llave primaria por defecto
 
 Every new table created in the database contains a primary key by default. This field, named **"ID"** by default, is of the Longint type, and has, in particular, the following attributes:
 
 - Unique,
 - Rechazar la introducción de valores NULL,
-- Autoincrement,
-- Automatic index.
+- Autoincremento,
+- Índice automático.
 
 You can use this field as is, or change its name and/or its properties if you want (for example, you may want to use an UUID field). You can also delete it if you want to use another field (or fields) as primary key(s). Sin embargo, se recomienda encarecidamente mantener al menos una llave primaria en cada tabla 4D.
 
@@ -312,12 +312,12 @@ The **Primary key manager** is an assistant intended to facilitate the resolutio
 
 ![](../assets/en/Develop/pk-manager.png)
 
-You can use this assistant to:
+Este asistente permite:
 
-- diagnose the compatibility of each database table with the 4D journaling mechanism,
+- diagnosticar la compatibilidad de cada tabla de la base de datos con el mecanismo de registro de 4D,
 - propose a correction for each table found that is not compatible, more particularly by creating a primary key.
 
-### Accessing assistant
+### Acceder al asistente
 
 There are two ways to display the **Primary key manager** window:
 
@@ -337,16 +337,16 @@ The assistant does not take tables placed in the Trash into account.
 
 The icon at the head of each line indicates whether the table requires the attention of the user:
 
-| Icono                                  | Estado                                               | Descripción                                                                                                                                                                                                                                                               |
-| -------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![](../assets/en/Develop/pk-icon1.png) | OK                                                   | A valid primary key is set for the table.                                                                                                                                                                                                                 |
-| ![](../assets/en/Develop/pk-icon2.png) | No primary key, eligible field(s) | The table does not have a primary key but contains at least one field that could become the primary key.                                                                                                                                                  |
-| ![](../assets/en/Develop/pk-icon3.png) | No primary key, no eligible fields                   | The table does not have a primary key and does not have any fields that could become one (you will have to create a primary key field).                                                                                                |
-| ![](../assets/en/Develop/pk-icon4.png) | Atención                                             | The table does not have a primary key but it is not journaled ("Include in Log File" option disabled for the table). It is possible to hide tables that have this status by unchecking the option to display warnings. |
+| Icono                                  | Estado                                                                       | Descripción                                                                                                                                                                                                                                                               |
+| -------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![](../assets/en/Develop/pk-icon1.png) | OK                                                                           | Una llave primaria válida es definida para la tabla.                                                                                                                                                                                                      |
+| ![](../assets/en/Develop/pk-icon2.png) | Sin llave primaria, campo(s) válido(s) | The table does not have a primary key but contains at least one field that could become the primary key.                                                                                                                                                  |
+| ![](../assets/en/Develop/pk-icon3.png) | Sin llave primaria, no hay campos elegibles                                  | The table does not have a primary key and does not have any fields that could become one (you will have to create a primary key field).                                                                                                |
+| ![](../assets/en/Develop/pk-icon4.png) | Atención                                                                     | The table does not have a primary key but it is not journaled ("Include in Log File" option disabled for the table). It is possible to hide tables that have this status by unchecking the option to display warnings. |
 
-For each journaled table that does not have a primary key, the assistant displays a menu to set the action to be performed. You can choose from the following options:
+For each journaled table that does not have a primary key, the assistant displays a menu to set the action to be performed. Puedes elegir entre las siguientes opciones:
 
-- **Ignore:** does not modify the table. The errors are not corrected and the status of the table is not changed. Use this option if you wish to intervene later, or if you want to create the primary key outside of the assistant. This option is necessary in particular when you want to create a primary key based on several fields in the table.
+- **Ignorar:** no modifica la tabla. The errors are not corrected and the status of the table is not changed. Use this option if you wish to intervene later, or if you want to create the primary key outside of the assistant. This option is necessary in particular when you want to create a primary key based on several fields in the table.
 
 - **Use existing field** (only shown for tables with at least one field eligible to be a primary key): designates one of the table fields as the primary key. When you choose this option, the assistant suggests the most appropriate field by default. If you want to use another field or if the assistant fails to identify a particularly suitable field (the assistant displays *Select a field*), click on the second menu in the row to display the list of eligible fields.
 

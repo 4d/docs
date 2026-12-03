@@ -23,7 +23,7 @@ La ventana tiene las siguientes características principales:
 
 - Área de vista previa con mensajes de ayuda: el área central muestra una vista previa de cada objeto. Puede pasar el ratón por encima de un objeto para obtener información sobre el mismo en un mensaje de ayuda.
 - Puede filtrar el contenido de la ventana utilizando el menú **Categorías**:
-  ![](../assets/en/FormEditor/library3.png)
+![](../assets/en/FormEditor/library3.png)
 - Para utilizar un objeto de la librería en su formulario, puede:
   - hacer clic derecho en un objeto y seleccionar **Copiar** en el menú contextual
   - or drag and drop the object from the library The object is then added to the form.

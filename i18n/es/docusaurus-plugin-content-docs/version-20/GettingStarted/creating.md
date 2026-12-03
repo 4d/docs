@@ -116,7 +116,7 @@ Dado que los editores utilizan archivos en el disco, podrían producirse conflic
 El marco de desarrollo 4D incluye un gestor de acceso a los archivos para controlar los accesos simultáneos:
 
 - if an open file is read-only at the OS level, a locked icon is displayed in the editor:
-  ![](../assets/en/Project/lockicon.png)
+![](../assets/en/Project/lockicon.png)
 - si un archivo abierto se edita simultáneamente desde diferentes ubicaciones, 4D muestra un diálogo de alerta al intentar guardar los cambios:
 
 ![](../assets/en/Project/projectReload.png)

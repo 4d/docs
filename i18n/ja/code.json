@@ -897,5 +897,11 @@
   },
   "Drag and Drop": {
     "message": "ドラッグ＆ドロップ"
+  },
+  "Records & Selections": {
+    "message": "Records & Selections"
+  },
+  "4D Embedding Studio": {
+    "message": "4D Embedding Studio"
   }
 }

@@ -205,10 +205,10 @@ Una expresión 4D que se asociará a una columna. Puede introducir:
   - Time
   - Picture
   - Boolean\
-    Puede utilizar campos de la tabla maestra o de otras tablas.
+Puede utilizar campos de la tabla maestra o de otras tablas.
 
 - Una **expresión 4D** (expresión simple, fórmula o método 4D). La expresión debe devolver un valor. La expresión debe devolver un valor. El resultado de la expresión se mostrará automáticamente cuando cambie al modo Aplicación. La expresión se evaluará para cada registro de la selección (actual o temporal) de la tabla maestra (para list boxes de tipo selección), cada elemento de la colección (para list boxes de tipo colección) o cada entidad de la selección (para list boxes selección de entidades). Si está vacía, la columna no mostrará ningún resultado.
-  Se soportan los siguientes tipos de expresiones:
+Se soportan los siguientes tipos de expresiones:
   - String
   - Numeric
   - Fecha

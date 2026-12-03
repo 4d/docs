@@ -123,14 +123,14 @@ Deux commandes supplémentaires sont disponibles dans le menu associé au bouton
 Pour créer directement un **index standard** :
 
 1. Sélectionnez un champ, puis choisissez une valeur dans le menu "Index" de la **palette Inspecteur**.
-   **OU**  
-   Cliquez avec le bouton droit de la souris sur le champ, puis sélectionnez une valeur dans le sous-menu **Index>** du menu contextuel.
+**OU**  
+Cliquez avec le bouton droit de la souris sur le champ, puis sélectionnez une valeur dans le sous-menu **Index>** du menu contextuel.
 
 Pour créer un **index composé** ou tout autre type d'index à l'aide de la boîte de dialogue de création d'index :
 
 1. Sélectionnez plusieurs champs en maintenant enfoncée la touche **Maj** (pour sélectionner des champs adjacents) ou la touche **Ctrl** (Windows) ou **Commande** (macOS), puis cliquez avec le bouton droit sur l'un des champs et sélectionnez **Nouvel index composite...** dans le menu contextuel.
-   **OU**  
-   Sélectionnez **Nouvel index...** dans le menu contextuel de la table ou sélectionnez **Index** dans le menu d'ajout d'objets de la barre d'outils de l'éditeur de structure.
+**OU**  
+Sélectionnez **Nouvel index...** dans le menu contextuel de la table ou sélectionnez **Index** dans le menu d'ajout d'objets de la barre d'outils de l'éditeur de structure.
 
 La boîte de dialogue de configuration de l'index s'affiche alors.
 
@@ -160,8 +160,8 @@ Vous pouvez à tout moment supprimer les index qui ne vous sont plus utiles. Cet
 Pour supprimer un index standard dans l'éditeur de structure :
 
 1. Sélectionnez le champ associé à l'index que vous souhaitez supprimer, puis choisissez **Aucun** ou décochez l'option **Index des mots-clés** (pour un index de mots-clés) dans le menu Index de la **palette Inspecteur**
-   **OU**  
-   Cliquez avec le bouton droit de la souris sur le champ associé à l'index, puis sélectionnez **Aucun** ou décochez l'option **Mots-clés** dans le sous-menu **Index>** du menu contextuel.
+**OU**  
+Cliquez avec le bouton droit de la souris sur le champ associé à l'index, puis sélectionnez **Aucun** ou décochez l'option **Mots-clés** dans le sous-menu **Index>** du menu contextuel.
 
 La suppression (et la consultation) d'un index composite ne peut s'effectuer qu'à partir de la fenêtre Liste des index, voir ci-dessus.
 

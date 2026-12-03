@@ -155,10 +155,10 @@ Les champs suivants sont enregistrés pour Requête et Réponse :
 
 :::caution
 
-Handle this log file as a secret. It contains the request and response headers and, in the modes that log body parts, the bodies of the requests and responses.
+Considérez ce fichier journal comme une information confidentielle. Il contient les en-têtes de requête et de réponse et, dans les modes qui enregistrent les corps des messages, les corps des requêtes et des réponses.
 
-- Credentials in the headers are masked: `Authorization` and `Proxy-Authorization`, cookies (`Cookie`, `Set-Cookie`) keep only their scheme, the prefix of a token and its last 4 characters, so that you can still tell two of them apart (for example `Authorization: Bearer 4dfgt_…k3Zq`). Nothing is kept of `Basic` and `Digest` credentials.
-- The bodies of requests and responses, including the parameters and results of your functions, are logged as they are: if a function receives or returns a secret (a password, a token), it appears in the log.
+- Les informations d'authentification présentes dans les en-têtes sont masquées : `Authorization` et `Proxy-Authorization` ; les cookies (`Cookie`, `Set-Cookie`) ne conservent que leur schéma, le préfixe d'un token et ses 4 derniers caractères, ce qui permet tout de même de distinguer deux d'entre eux (par exemple `Authorization: Bearer 4dfgt_…k3Zq`). Aucune information relative aux identifiants `Basic` et `Digest` n'est conservée.
+- Le corps des requêtes et des réponses, y compris les paramètres et les résultats de vos fonctions, est consigné tel quel : si une fonction reçoit ou renvoie un secret (un mot de passe, un token), celui-ci apparaît dans le journal.
 
 :::
 

@@ -57,7 +57,7 @@ Las áreas de "Buscar en el diseño" varían dinámicamente en función de las s
 3. Define las [opciones de búsqueda](#searching-options) (si es necesario).
 
 4. Haga clic en **OK** o presione la tecla **Entrada**.
-   Cuando la búsqueda ha terminado, aparece la [ventana de resultados](#results-window) indicando los elementos encontrados.
+Cuando la búsqueda ha terminado, aparece la [ventana de resultados](#results-window) indicando los elementos encontrados.
 
 :::note
 

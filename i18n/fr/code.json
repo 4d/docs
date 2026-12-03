@@ -897,5 +897,11 @@
   },
   "Drag and Drop": {
     "message": "Glisser-Déposer"
+  },
+  "Records & Selections": {
+    "message": "Enregistrements & Sélections"
+  },
+  "4D Embedding Studio": {
+    "message": "4D Embedding Studio"
   }
 }

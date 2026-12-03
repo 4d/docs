@@ -57,7 +57,7 @@ Les zones de la "Recherche dans le développement" varient dynamiquement en fonc
 3. Définissez les [options de recherche](#searching-options) (si nécessaire).
 
 4. Cliquez sur **OK** ou appuyez sur la touche **Entrée**.
-   Lorsque la recherche est terminée, la [fenêtre de résultat](#results-window) s'affiche, répertoriant les éléments trouvés.
+Lorsque la recherche est terminée, la [fenêtre de résultat](#results-window) s'affiche, répertoriant les éléments trouvés.
 
 :::note
 

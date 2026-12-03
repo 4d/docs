@@ -17,7 +17,7 @@ Les formulaires 4D prennent en charge un grand nombre d'objets **actifs** et **s
 Vous pouvez ajouter des objets dans un formulaire de nombreuses manières :
 
 - **[Éditeur de formulaire](FormEditor/formEditor.md) :** en glissant un objet de la barre d'outils de l'éditeur de formulaire vers le formulaire. Utilisez ensuite la liste de propriétés pour indiquer les propriétés de l'objet.  
-  Voir le chapitre [Construire des formulaires](https://doc.4d.com/4Dv20/4D/20.2/Building-forms.200-6750076.en.html) pour plus d'informations.
+Voir le chapitre [Construire des formulaires](https://doc.4d.com/4Dv20/4D/20.2/Building-forms.200-6750076.en.html) pour plus d'informations.
 
 - **Langage 4D** : Les commandes du thème [Objets (Formulaires)](https://doc.4d.com/4Dv20/4D/20.6/Objects-Forms.201-7486936.fe.html) comme `OBJECT DUPLICATE` ou `OBJECT SET FONT STYLE` permettent de créer et de définir des objets de formulaire.
 

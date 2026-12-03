@@ -12,6 +12,7 @@ Lea [**Novedades en 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/), la 
 - More control over [drop-down lists](../FormObjects/dropdownList_Overview.md) look and feel:
   - [new `popup` and `pull-down` flyout options](../FormObjects/properties_Display.md#flyout-mode); new [`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) and [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) commands.
   - item attributes are now [customizable through properties](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries) like `selectable` or `color` and rendered on Windows (*Fluent UI*) and macOS; new *selectable* parameter supported by [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) and [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties).
+- New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
 - [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/21_R6): lista de todos los bugs que se han corregido en 4D 21 R6.
 
 #### Cambios de comportamiento
@@ -145,7 +146,7 @@ Lea [**Novedades en 4D 21 R2**](https://blog.4d.com/whats-new-in-4d-21-r2/), la 
 | libZip          | 1.11.4 | 21                | Utilizado por los componentes zip class, 4D Write Pro, svg y serverNet                                                                                 |
 | LZMA            | 5.8.1  | 21                |                                                                                                                                                        |
 | ngtcp2          | 1.26.0 | **21 R6**         | Utilizado para QUIC                                                                                                                                    |
-| OpenSSL         | 4.0.3  | 21 R5             |                                                                                                                                                        |
+| OpenSSL         | 4.1.1  | **21 R6**         |                                                                                                                                                        |
 | PDFWriter       | 4.7.0  | 21                | Utilizado para [`WP Export document`](../WritePro/commands/wp-export-document.md) y [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
 | SpreadJS        | 18.2.0 | 21 R2             | Consulte [esta entrada de blog](https://blog.4d.com/4d-view-pro-whats-new-in-4d-21-r2/) para obtener una visión general de las nuevas funciones        |
 | webKit          | WKWebView                              | 19                |                                                                                                                                                        |

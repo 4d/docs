@@ -40,11 +40,11 @@ Qodly ページは、Web ベースの開発ツールである、[Qodly Studio](h
 ページを追加するには:
 
 - コンテキストメニュー内の **New Qodly page...** を選択します<br/>
-  ![](../assets/en/Develop/qodly-context.png)
+![](../assets/en/Develop/qodly-context.png)
 
 - あるいは、エクスプローラー下部の **+** アイコンをクリックするか、**新規Qodly ページ...** を選択します。<br/>
-  ![](../assets/en/Develop/qodly-add.png)
-  ![](../assets/en/Develop/qodly-add.png)
+![](../assets/en/Develop/qodly-add.png)
+![](../assets/en/Develop/qodly-add.png)
 
 ページ名を入力し、**OK** をクリックするとページがQodly Studio 内で開かれます:
 

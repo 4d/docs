@@ -57,11 +57,11 @@ title: ドラッグ&ドロップ
 
 1. ソースオブジェクト([**ドラッグ可** プロパティが"カスタム"](../FormObjects/properties_Action.md#ドラッグ有効) に設定済み)の[`On Begin Drag Over`](../Events/onBeginDragOver.md) イベントにおいて、[`APPEND DATA TO PASTEBOARD`](../commands/append-data-to-pasteboard)、 [`SET FILE TO PASTEBOARD`](../commands/set-file-to-pasteboard) コマンド、あるいは[ペーストボード テーマ](../commands/theme/Pasteboard.md) のコマンドなどを用いて適切なデータをペーストボードに入れます。 [`SET DRAG ICON`](../commands/set-drag-icon) コマンドを使用して特定のカーソルアイコンを定義することもできます。
 2. ドロップ先オブジェクト([**ドロップ可** プロパティが"カスタム"](../FormObjects/properties_Action.md#ドロップ有効) に設定済み) の[`On Drag Over`](../Events/onDragOver.md) イベントにおいて、[`GET PASTEBOARD DATA TYPE`](../commands/get-pasteboard-data-type) あるいは [`GET PASTEBOARD DATA`](../commands/get-pasteboard-data) を使用して、ペーストボード内のデータの型、あるいはデータのシグネイチャー取得し、ドロップ先オブジェクトと互換性があるかどうかをチェックします。
-   [`Drop position`](../commands/drop-position) コマンドは、ドロップ先オブジェクトが配列(つまりスクロール可能なエリア)、階層リスト、テキストあるいはコンボボックスの場合にはターゲット要素のアイテム位置の要素番号を返し、ドロップ先オブジェクトがリストボックスの場合にはカラム番号を返します。
+[`Drop position`](../commands/drop-position) コマンドは、ドロップ先オブジェクトが配列(つまりスクロール可能なエリア)、階層リスト、テキストあるいはコンボボックスの場合にはターゲット要素のアイテム位置の要素番号を返し、ドロップ先オブジェクトがリストボックスの場合にはカラム番号を返します。
 3. ドロップ先オブジェクトの[オブジェクトメソッド](../Concepts/methods.md#メソッドタイプ) はアクションを受け付ける、または拒否するには0 または-1 を返さなければなりません。
    - 互換性がある場合、マウスボタンがリリースされた時にドロップを受け入れ、[`On Drop`](../Events/onDrop.md) イベントを実行するためには**0** を返します。
    - そうでない場合、**-1** を返してドロップを拒否します。  
-     このやりとりにおけるインターフェース側の側面は4D によって自動的に管理され、ドロップが受け入れられたか拒否されたかによってカーソルの表示を変えます。
+このやりとりにおけるインターフェース側の側面は4D によって自動的に管理され、ドロップが受け入れられたか拒否されたかによってカーソルの表示を変えます。
 4. ドロップ先オブジェクト([**ドロップ可** プロパティが"カスタム"](../FormObjects/properties_Action.md#droppable) に設定済み)の[`On Drop`](../Events/onDrop.md) イベントにおいて、ドロップに対応するアクションを実行します。例えばドラッグ&ドロップの操作がドラッグしているデータをコピーする目的であった場合、そのデータをドロップ先オブジェクトへ割り当てます。ドラッグ&ドロップがデータの移動ではなく、特定の操作のためのユーザーインターフェースメタファーであった場合、例えば[`Get file from pasteboard`](../commands/get-file-from-pasteboard) コマンドを使用してファイルパスを取得するなど、必要な処理を実行します。
 
 [`On Begin Drag Over`](../Events/onBeginDragOver.md) イベントは**ドラッグのソースオブジェクトのコンテキスト**で生成される点に注意してください。対して[`On Drag Over`](../Events/onDragOver.md) および [`On Drop`](../Events/onDrop.md) イベントはドロップ先オブジェクトに送信されます。

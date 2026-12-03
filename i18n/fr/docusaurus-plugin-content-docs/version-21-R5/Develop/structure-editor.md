@@ -222,10 +222,10 @@ La palette Inspecteur affiche les propriétés de la structure.
 Les propriétés suivantes peuvent être définies :
 
 - **Image d'arrière-plan :** Vous pouvez ajouter ou modifier l'image d'arrière-plan utilisée, ainsi que son format d'affichage. Pour ajouter ou modifier l'image, cliquez sur le bouton **Ouvrir** ou faites un clic droit dans la zone d'aperçu et sélectionnez **Ouvrir** dans le menu contextuel ; sélectionnez ensuite le fichier contenant l'image à afficher. Vous pouvez utiliser n'importe quel format d'image. L'image sélectionnée s'affiche immédiatement dans la zone d'aperçu et dans la fenêtre de l'éditeur.
-  Pour modifier le format d'affichage de l'image, sélectionnez une valeur dans le menu des formats d'image. Les formats proposés correspondent aux formats d'affichage d'images standard de 4D.
-  Pour supprimer une image personnalisée, cliquez sur le bouton **Effacer** ou faites un clic droit dans la zone d'aperçu et sélectionnez **Effacer** dans le menu contextuel.
+Pour modifier le format d'affichage de l'image, sélectionnez une valeur dans le menu des formats d'image. Les formats proposés correspondent aux formats d'affichage d'images standard de 4D.
+Pour supprimer une image personnalisée, cliquez sur le bouton **Effacer** ou faites un clic droit dans la zone d'aperçu et sélectionnez **Effacer** dans le menu contextuel.
 - **Couleur de fond :** Vous pouvez modifier la couleur utilisée pour l'arrière-plan de la fenêtre de l'éditeur. Pour cela, cliquez dans la zone de sélection de couleurs et choisissez une couleur dans le menu de sélection.
-- **Default Font:** To change the default font used for table and field names, choose a value from this menu. Vous pouvez également utiliser le menu Taille pour modifier la taille de police par défaut.
+- **Police par défaut :** Pour changer la police utilisée pour les noms de tables et de champs, choisissez une valeur dans ce menu. Vous pouvez également utiliser le menu Taille pour modifier la taille de police par défaut.
 
 ## Chercher dans la structure
 

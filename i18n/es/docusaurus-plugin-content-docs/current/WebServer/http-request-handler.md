@@ -88,10 +88,10 @@ El identificador del gestor es la pareja [patrón + un verbo de la lista de verb
 Los patrones de URL pueden indicarse como **prefijos** o utilizando **expresiones regulares**.
 
 - Para declarar un patrón de prefijo, utilice el nombre de propiedad "pattern" en el archivo HTTPHandlers.json. Los prefijos son considerados como expresiones regulares que ya contienen un `/` inicial y final.  
-  Ej: `"pattern": "docs"` o `"pattern": "docs/invoices"`
+Ej: `"pattern": "docs"` o `"pattern": "docs/invoices"`
 
 - Para declarar un patrón de expresión regular, utilice el nombre de propiedad "regexPattern" en el archivo HTTPHandlers.json. Los modelos de expresiones regulares se manejan directamente.
-  Ej: `"regexPattern" : "/docs/.+/index\.html"`
+Ej: `"regexPattern" : "/docs/.+/index\.html"`
 
 Las propiedades "Pattern" y "regexPattern" no pueden utilizarse en la misma definición de gestor (en este caso, sólo se tiene en cuenta la propiedad "regexPattern").
 

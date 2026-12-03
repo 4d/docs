@@ -36,7 +36,7 @@ WEB Server().start({quotas: $quotas})
 
 #### HTTPQuotas.json ファイルを使用して設定する
 
-ホストWeb サーバーの場合、**HTTPQuotas.json** ファイルを作成し、[`Project/Sources`](../Project/architecture.md#sources) フォルダ内に保管しておくことができます。 This file is loaded at startup by the host Web server. The file must contain a JSON object whose properties are [quota property names](../API/QuotaManagerClass.md):
+ホストWeb サーバーの場合、**HTTPQuotas.json** ファイルを作成し、[`Project/Sources`](../Project/architecture.md#sources) フォルダ内に保管しておくことができます。ファイルはホストWeb サーバーによって起動時にロードされます。このファイルは、プロパティが[クォータプロパティ名](../API/QuotaManagerClass.md) であるJSON オブジェクトを格納していなければなりません:
 
 ```json title="/Project/Sources/HTTPQuotas.json"
 {
@@ -47,46 +47,46 @@ WEB Server().start({quotas: $quotas})
 }
 ```
 
-If the **HTTPQuotas.json** file contains malformed JSON, the Web server does not start and returns error *551 - JSON malformed*.
+**HTTPQuotas.json** ファイルの中身が不正な形式のJSON であった場合、Web サーバーは開始されず、エラー*551 - JSON malformed* を返します。
 
-If `settings.quotas` is provided when the Web server starts, **HTTPQuotas.json** is ignored.
+Web サーバー起動時に`settings.quotas` が渡されていた場合、**HTTPQuotas.json** は無視されます。
 
-### At runtime
+### ランタイム
 
-For a running Web server, you can update quotas through the [`WebServer.quotas`](../API/WebServerClass.md#quotas) property. Changes are applied to subsequent Web server activity; session default quotas apply to new sessions created after the quota value is updated.
+実行中のWeb サーバーに対しては、[`WebServer.quotas`](../API/WebServerClass.md#quotas) プロパティを通してクォータを更新することができます。行った変更はその後のWeb サーバーの動作に適用されます。セッションのデフォルトのクォータは、クォータの値が更新された後に作成された新規のセッションに対して適用されます。
 
-### Current REST session quotas
+### カレントのRESTセッションクォータ
 
-The [`Session.quotas`](../API/SessionClass.md#quotas) property configures quotas for the current REST session. It provides current usage values and lets you configure the session's REST entity-set limits and timeouts. These quotas are distinct from the session default quotas configured through [`WebServer.quotas`](../API/WebServerClass.md#quotas), which are applied when new Web sessions are created.
+[`Session.quotas`](../API/SessionClass.md#quotas) プロパティは、カレントのREST セッションに対するクォータを設定します。これはカレントの使用状況の値を提供し、セッションのREST エンティティセットの制限とタイムアウトを設定することができます。これらのクォータは[`WebServer.quotas`](../API/WebServerClass.md#quotas) を通して設定されるセッションのデフォルトクォータとは異なります。これらは新しいWeb セッションが作成されたときに適用されます。
 
 ### 例題
 
-The following example configures web server quotas at startup for an internal application used by approximately 20 people with occasional usage:
+以下の例では、約20人が時折使用するような内部アプリケーションに対して、その起動時にWeb サーバークォータを設定する場合を考えます:
 
 ```4d
 
 var $quotas:={}
 var $webServer : Object:=WEB Server
 
-// Maximum number of input bytes accepted in a one-minute time window on the web server
+// Web サーバー上で1分間のタイムウィンドウ内で受け入れる入力バイトの最大数
 $quotas.inBytesPerMin:=20000000
 
-// Maximum number of output bytes sent in a one-minute time window for a session
+// セッションに対して1分間のタイムウィンドウ内で送信される出力バイトの最大数
 $quotas.outBytesPerMinPerSession:=10000000
 
-// Maximum number of active sessions on the web server
+// Web サーバー上でアクティブなセッションの最大数
 $quotas.nbSessions:=50
 
-// Maximum number of unauthenticated sessions on the web server
+// Web サーバー上の認証されていないセッションの最大数
 $quotas.nbGuestSessions:=10
 
-// Maximum number of requests accepted in a one-minute time window on the web server
+// Web サーバー上で1分間のタイムウィンドウ内で受け入れるリクエストの最大数
 $quotas.nbRequestsPerMin:=500
 
-// Maximum number of requests accepted in a one-hour time window on the web server
+// Web サーバー上で1時間のタイムウィンドウ内で受け入れるリクエストの最大数
 $quotas.nbRequestsPerHour:=20000
 
-// We launch the Web server
+// この設定でWeb サーバーを起動する
 $webServer.start({quotas: $quotas})
 ```
 

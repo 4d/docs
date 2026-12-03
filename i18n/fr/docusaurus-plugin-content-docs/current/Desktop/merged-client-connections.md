@@ -1,6 +1,6 @@
 ---
 id: merged-client-connections
-title: Merged Client Connections
+title: Connexions des applications clientes
 ---
 
 La gestion des connexions des applications clientes recouvre les mécanismes par lesquels une application cliente fusionnée se connectera au serveur cible, une fois en environnement de production.
@@ -10,8 +10,8 @@ La gestion des connexions des applications clientes recouvre les mécanismes par
 Le processus de connexion des applications clientes fusionnées prend en charge les cas où le serveur dédié n'est pas disponible. Le scénario du démarrage d'une application cliente 4D est le suivant :
 
 1. Si des informations de connexion valides sont stockées dans le fichier "EnginedServer.4DLink" à l'intérieur de l'application cliente, l'application cliente se connecte à l'adresse du serveur spécifiée.  
-   OR  
-   L'application cliente tente de se connecter au serveur en utilisant le service de découverte (basé sur le nom du serveur, diffusé sur le même sous-réseau).
+ OR  
+ L'application cliente tente de se connecter au serveur en utilisant le service de découverte (basé sur le nom du serveur, diffusé sur le même sous-réseau).
 
 2. En cas d'échec, l'application cliente tente de se connecter au serveur à l'aide des informations présentes dans le dossier de préférences utilisateur de l'application (fichier "lastServer.xml", cf. dernière étape).
 3. En cas d'échec, l'application cliente affiche une boîte de dialogue d'erreur de connexion.
@@ -43,14 +43,14 @@ Ce mécanisme permet de prendre en charge le cas où le serveur cible primaire e
 Vous pouvez choisir d'afficher ou non la boîte de dialogue standard de sélection de serveur sur les applications clientes fusionnées lorsque le serveur ne répond pas. La configuration dépend de la valeur de la clé XML [ServerSelectionAllowed](../BuildApplication/client-server.md#serverselectionallowed) sur la machine où l'application a été créée :
 
 - **Affichage d'un message d'erreur sans accès possible à la boîte de dialogue de sélection de serveur**.  
-  Fonctionnement par défaut. L'application ne peut que quitter.  
-  `ServerSelectionAllowed`: **False** or key omitted
+Fonctionnement par défaut. L'application ne peut que quitter.  
+`ServerSelectionAllowed` : **False** ou clé omise
 
   ![](../assets/en/Project/connect1.png)
 
 - **Affichage d'un message d'erreur avec accès possible à la boîte de dialogue de sélection de serveur.**.  
-  L'utilisateur peut accéder à la fenêtre de sélection du serveur en cliquant sur le bouton **Sélectionner...**.  
-  `ServerSelectionAllowed`: **True**
+L'utilisateur peut accéder à la fenêtre de sélection du serveur en cliquant sur le bouton **Sélectionner...**.  
+`ServerSelectionAllowed` : **True**
 
   ![](../assets/en/Project/connect2.png)  
   ![](../assets/en/Project/connect3.png)

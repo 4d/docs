@@ -112,7 +112,7 @@ Vous pouvez créer deux types d'objets :
 
 - des objets ordinaires (non partagés), en utilisant la commande [`New object`](../commands-legacy/new-object.md) ou la syntaxe littérale des objets (`{}`). Ces objets peuvent être modifiés sans contrôle d'accès spécifique mais ne peuvent pas être partagés entre les process.
 - des objets partagés, en utilisant la commande [`New shared object`](../commands-legacy/new-shared-object.md). Le contenu de ces objets peut être partagé entre les process, y compris des process (thread) préemptifs. L'accès à ces objets doit être contrôlé via des structures `Use...End use`.
-  Pour plus d'informations, consultez la section [Objets et collections partagés](shared.md).
+Pour plus d'informations, consultez la section [Objets et collections partagés](shared.md).
 
 ## Propriétés {#properties}
 

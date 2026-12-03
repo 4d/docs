@@ -40,10 +40,10 @@ Vous pouvez créer ou ouvrir des pages Qodly directement à partir de l'Explorat
 Pour créer une page :
 
 - Sélectionnez **Nouvelle page Qodly...** dans le menu contextuel, <br/>
-  ![](../assets/en/Develop/qodly-context.png)
+![](../assets/en/Develop/qodly-context.png)
 
 - ou cliquez sur l'icône **+** ou sélectionnez **Nouvelle page Qodly...** dans la partie inférieure de l'Explorateur.<br/>
-  ![](../assets/en/Develop/qodly-add.png)
+![](../assets/en/Develop/qodly-add.png)
 
 Saisissez le nom de la page et cliquez sur **OK** pour ouvrir la page dans Qodly Studio :
 

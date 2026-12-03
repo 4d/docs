@@ -406,10 +406,10 @@ End if
 
 この場合、結果は以下のルールに従います:
 
-| Session              | Read Salaries                                                                                 | Create Salaries                                                                    | Update/drop Salaries                          | Read other dataclasses |
-| -------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------- |
-| `manager`            | Refused (the `Salaries` read permission replaces the datastore permission) | Allowed (inherited from the datastore)                          | Refused (read is required) | Allowed                |
-| `payroll`            | Allowed                                                                                       | Refused (the datastore permission is granted only to `manager`) | Refused                                       | Refused                |
-| `administrator` role | Allowed                                                                                       | Allowed                                                                            | Allowed                                       | Allowed                |
+| Session              | Salaries を読み出す                                                         | Salaries で作成する                                                 | Salaries を更新/削除する                    | 他のデータクラスを読み出す |
+| -------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------ | ------------- |
+| `manager`            | 拒否されます(`Salaries` の読み出しパーミッションがデータストアパーミッションに優先します) | 許可されます(データストアから継承)                          | 拒否されます(読み出しが必要です) | 許可されます        |
+| `payroll`            | 許可されます                                                                 | 拒否されます(データストアパーミッションは`manager` にのみ付与されています) | 拒否されます                               | 拒否されます        |
+| `administrator` role | 許可されます                                                                 | 許可されます                                                         | 許可されます                               | 許可されます        |
 
-The `Salaries` read permission replaces the datastore read permission, so `manager` alone cannot read that dataclass. The `administrator` role receives the combined permissions of `manager` and `payroll`.
+`Salaries` の読み出しパーミションはデータストアの読み出しパーミッションを上書きするので、`manager` だけではデータクラスを読み出すことはできません。 `administrator` ロールは`manager` および `payroll` との組み合わさったパーミッション受け取ります。

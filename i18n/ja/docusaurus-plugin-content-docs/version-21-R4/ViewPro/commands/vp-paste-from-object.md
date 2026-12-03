@@ -30,7 +30,7 @@ title: VP PASTE FROM OBJECT
 
 ## 説明
 
-The `VP PASTE FROM OBJECT` command <!-- REF #_method_.VP PASTE FROM OBJECT.Summary -->pastes the contents, style and formulas stored in *dataObject* to the *rangeObj* object<!-- END REF -->.
+`VP PASTE FROM OBJECT` コマンドは、<!-- REF #_method_.VP PASTE FROM OBJECT.Summary -->*dataObject* のコンテンツ・スタイル・フォーミュラを *rangeObj* セルレンジオブジェクトにペーストします<!-- END REF -->。
 
 *rangeObj* には、値・フォーマット・フォーミュラをペーストする先のセルレンジオブジェクトを渡します。 *rangeObj* が複数のセルを参照している場合は、最初のセルだけが使用されます。
 

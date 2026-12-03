@@ -155,7 +155,7 @@ Pour sélectionner un objet à l’aide de la barre d’outils :
 Pour sélectionner un objet à l’aide de la Liste des propriétés :
 
 1. Sélectionnez le nom de l’objet dans la liste de sélection située en haut de la palette. De cette manière, vous pouvez sélectionner un objet masqué par d’autres objets ou situé en-dehors des limites de la fenêtre.
-   Pour désélectionner un objet, cliquez hors de ses limites ou cliquez dessus en maintenant la touche **Majuscule** enfoncée.
+Pour désélectionner un objet, cliquez hors de ses limites ou cliquez dessus en maintenant la touche **Majuscule** enfoncée.
 
 > Il est également possible de sélectionner des objets en double-cliquant dessus dans la fenêtre de résultat d'une "Recherche dans le développement".
 
@@ -186,7 +186,7 @@ Pour dupliquer directement un ou plusieurs objet(s) :
 1. Sélectionnez le ou les objet(s) que vous souhaitez dupliquer.
 2. Choisissez la commande **Dupliquer** dans le menu **Edition**. 4D crée une copie de chaque objet sélectionné et place la copie juste à côté de l’original.
 3. Déplacez la copie à l’emplacement souhaité.
-   Si vous choisissez de nouveau la commande Dupliquer, 4D crée une autre copie pour chaque objet et la place exactement au même placement relatif par rapport à la première copie. Si vous devez répartir plusieurs copies d’un objet sur un axe, appliquez la procédure suivante. Dupliquez l’objet original, déplacez la copie à un autre emplacement sur le formulaire, puis dupliquez la copie. La deuxième copie adopte le même positionnement relatif par rapport à la première copie que celui qui existe entre la position de l’original et celle de la première copie. Les copies suivantes seront alors placées avec le même écart par rapport à leur original. Le schéma ci-dessous explique le fonctionnement du placement relatif des copies :
+Si vous choisissez de nouveau la commande Dupliquer, 4D crée une autre copie pour chaque objet et la place exactement au même placement relatif par rapport à la première copie. Si vous devez répartir plusieurs copies d’un objet sur un axe, appliquez la procédure suivante. Dupliquez l’objet original, déplacez la copie à un autre emplacement sur le formulaire, puis dupliquez la copie. La deuxième copie adopte le même positionnement relatif par rapport à la première copie que celui qui existe entre la position de l’original et celle de la première copie. Les copies suivantes seront alors placées avec le même écart par rapport à leur original. Le schéma ci-dessous explique le fonctionnement du placement relatif des copies :
 
 ![](../assets/en/FormEditor/duplicateObjects.png)
 
@@ -201,7 +201,7 @@ La boîte de dialogue “Dupliquer plusieurs” apparaît lorsque vous sélectio
 - Pour les lignes et les colonnes, définissez le décalage que vous souhaitez appliquer à chaque nouveau duplicata. La valeur saisie doit être exprimée en points Elle sera appliquée à chaque copie par rapport à l'objet d'origine. Elle sera appliquée à chaque copie par rapport à l'objet d'origine. Par exemple, si vous souhaitez laisser un décalage vertical de 20 points entre chaque objet et que la hauteur de l'objet source est de 50 points, entrez 70 dans la zone "Décalage" de la colonne.
 
 - Si vous souhaitez créer une matrice de variables, cochez l’option **Numéroter les variables** et sélectionnez le sens dans lequel la numérotation des variables doit s’effectuer.
-  Cette option n’est active que si l’objet sélectionné est une variable. Pour plus d’informations sur cette option, reportez-vous à la section **Dupliquer sur matrice** du *Manuel de développement*.
+Cette option n’est active que si l’objet sélectionné est une variable. Pour plus d’informations sur cette option, reportez-vous à la section **Dupliquer sur matrice** du *Manuel de développement*.
 
 ### Déplacer des objets
 
@@ -241,8 +241,8 @@ Pour grouper les objets :
 
 1. Sélectionnez les objets que vous souhaitez grouper.
 2. Sélectionnez **Grouper** dans le menu Objets. OU
-   Cliquez sur le bouton Grouper dans la barre d'outils de l'éditeur de formulaire:<br/>![](../assets/en/FormEditor/group.png)
-   4D indique la limite des objets regroupés nouvellement avec des poignées. OU Cliquez sur le bouton Grouper dans la barre d'outils de l'éditeur de formulaires :<br/><img src="../assets/en/FormEditor/group.png" alt="" /> 4D indique la limite des objets nouvellement groupés avec des poignées. Les objets du groupe ne sont plus marqués séparément par des poignées.
+Cliquez sur le bouton Grouper dans la barre d'outils de l'éditeur de formulaire:<br/>![](../assets/en/FormEditor/group.png)
+4D indique la limite des objets regroupés nouvellement avec des poignées. OU Cliquez sur le bouton Grouper dans la barre d'outils de l'éditeur de formulaires :<br/><img src="../assets/en/FormEditor/group.png" alt="" /> 4D indique la limite des objets nouvellement groupés avec des poignées. Les objets du groupe ne sont plus marqués séparément par des poignées.
 
 Pour dégrouper un groupe d’objets :
 
@@ -315,7 +315,7 @@ Pour répartir directement une sélection d’objets (verticalement ou horizonta
 1. Sélectionnez les objets (au moins trois) que vous souhaitez répartir.
 
 2. Dans la barre d'outils, cliquez sur l'outil de distribution correspondant à la distribution que vous souhaitez appliquer.<br/>![](../assets/en/FormEditor/distributionTool.png)<br/>OU<br/>Sélectionnez une commande de menu de distribution dans le sous-menu **Aligner** dans le menu **Objet** ou dans le menu contextuel de l'éditeur.
-   4D distribue les objets en conséquence. Les objets sont répartis en fonction de la distance entre leurs centres et la plus grande distance entre deux objets consécutifs est utilisée comme référence.
+4D distribue les objets en conséquence. Les objets sont répartis en fonction de la distance entre leurs centres et la plus grande distance entre deux objets consécutifs est utilisée comme référence.
 
 Pour répartir des objets à l’aide de la boîte de dialogue d'alignement et répartition :
 

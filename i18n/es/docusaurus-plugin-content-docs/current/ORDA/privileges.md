@@ -408,8 +408,8 @@ Estas son las reglas resultantes:
 
 | Session                | Read Salaries                                                                                 | Create Salaries                                                                    | Update/drop Salaries                          | Read other dataclasses |
 | ---------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------- |
-| `manager`              | Refused (the `Salaries` read permission replaces the datastore permission) | Allowed (inherited from the datastore)                          | Refused (read is required) | Allowed                |
-| `payroll`              | Allowed                                                                                       | Refused (the datastore permission is granted only to `manager`) | Refused                                       | Refused                |
-| rol de `administrador` | Allowed                                                                                       | Allowed                                                                            | Allowed                                       | Allowed                |
+| `manager`              | Refused (the `Salaries` read permission replaces the datastore permission) | Allowed (inherited from the datastore)                          | Refused (read is required) | Permitido              |
+| `payroll`              | Permitido                                                                                     | Refused (the datastore permission is granted only to `manager`) | Rechazado                                     | Rechazado              |
+| rol de `administrador` | Permitido                                                                                     | Permitido                                                                          | Permitido                                     | Permitido              |
 
 The `Salaries` read permission replaces the datastore read permission, so `manager` alone cannot read that dataclass. The `administrator` role receives the combined permissions of `manager` and `payroll`.

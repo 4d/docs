@@ -40,10 +40,10 @@ Puede añadir o abrir páginas Qodly directamente desde el Explorador 4D. Si se 
 Para añadir una página:
 
 - Seleccione **Nueva página Qodly...** en el menú contextual, <br/>
-  ![](../assets/en/Develop/qodly-context.png)
+![](../assets/en/Develop/qodly-context.png)
 
 - o haga clic en el icono **+** o seleccione **Nueva página de Qodly...** en la parte inferior del Explorador.<br/>
-  ![](../assets/en/Develop/qodly-add.png)
+![](../assets/en/Develop/qodly-add.png)
 
 Introduzca el nombre de la página y haga clic en **OK** para abrir la página en Qodly Studio:
 

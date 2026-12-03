@@ -42,10 +42,10 @@ Los objetos vectoriales son compartidos, inmutables y transmisibles.
 
 <details><summary>Historia</summary>
 
-| Lanzamiento | Modificaciones            |
-| ----------- | ------------------------- |
-| 21 R5       | New *precision* parameter |
-| 20 R10      | Añadidos                  |
+| Lanzamiento | Modificaciones              |
+| ----------- | --------------------------- |
+| 21 R5       | Nuevo parámetro *precision* |
+| 20 R10      | Añadidos                    |
 
 </details>
 

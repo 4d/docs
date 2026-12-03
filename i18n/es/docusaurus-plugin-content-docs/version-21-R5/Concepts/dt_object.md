@@ -112,7 +112,7 @@ Puede crear dos tipos de objetos:
 
 - los objetos ordinarios (no compartidos), utilizando el comando [`New object`](../commands/new-object) o la sintaxis literal de los objetos (`{}`). Estos objetos pueden ser editados sin ningún control de acceso específico, pero no pueden ser compartidos entre procesos.
 - Estos objetos pueden ser compartidos entre procesos, incluidos los hilos apropiativos. Estos objetos pueden ser compartidos entre procesos, incluidos los hilos apropiativos. objetos compartidos, utilizando el comando [`New shared object`](../commands/new-shared-object).
-  Para más información, consulte la sección [Objetos y colecciones compartidos](shared.md).
+Para más información, consulte la sección [Objetos y colecciones compartidos](shared.md).
 
 ## Asignación
 

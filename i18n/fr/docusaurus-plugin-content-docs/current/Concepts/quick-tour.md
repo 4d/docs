@@ -381,7 +381,7 @@ Les conventions suivantes sont utilisées dans la documentation du langage 4D :
 - les caractères `{ }` (accolades) indiquent des paramètres facultatifs. Par exemple, `.delete({ option : Integer })` signifie que le paramètre *option* peut être omis lors de l'appel de la fonction.
 - le mot-clé `any` est utilisé pour les paramètres pouvant prendre n'importe quelle valeur (nombre, chaîne de caractères, booléen, date, heure, objet, collection...).
 - lorsqu'un paramètre peut accepter plusieurs types, ceux-ci sont énumérés et séparés par des virgules, par exemple : `value : Text, Real, Date, Time`
-  Cela signifie que le paramètre *value* peut être de type Text OU Real OU Date OU Time.
+Cela signifie que le paramètre *value* peut être de type Text OU Real OU Date OU Time.
 - **paramètre variable** : la notation `...param : Type` indique de 0 à un nombre illimité de paramètres du même type. Par exemple, `.concat( value : any { ;...valueN : any }) : Collection` signifie qu'un nombre illimité de valeurs de n'importe quel type peut être passé à la fonction.
 - **groupe variable de paramètres** : la notation `{ ; ...(param1 : Type ; param2 : Type)}` indique de 1 à un nombre illimité de groupes de paramètres. Par exemple, `COLLECTION TO ARRAY( collection : Collection ; array : Array { ; propertyName : Text}{ ; ...(array : Array ; propertyName : Text) })` signifie qu'un nombre illimité de couples de valeurs de type tableau/texte peut être passé à la commande.
 

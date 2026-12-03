@@ -10,12 +10,12 @@ La gestión de las conexiones de las aplicaciones clientes abarca los mecanismos
 El procedimiento de conexión para las aplicaciones cliente fusionadas admite los casos en los que el servidor dedicado no está disponible. El escenario de inicio de una aplicación cliente 4D es el siguiente:
 
 1. Si la información de conexión válida se encuentra almacenada en el archivo "EnginedServer.4DLink" dentro de la aplicación cliente, la aplicación cliente se conecta a la dirección del servidor especificada.\
-   O\
-   La aplicación cliente intenta conectarse al servidor utilizando el servicio de descubrimiento (basado en el nombre del servidor, transmitido en la misma subred).\
-   O\
-   La aplicación cliente intenta conectarse al servidor utilizando el servicio de descubrimiento (basado en el nombre del servidor, transmitido en la misma subred).  
-   O  
-   La aplicación cliente intenta conectarse al servidor utilizando el servicio de descubrimiento (basado en el nombre del servidor, transmitido en la misma subred).
+ O\
+ La aplicación cliente intenta conectarse al servidor utilizando el servicio de descubrimiento (basado en el nombre del servidor, transmitido en la misma subred).\
+ O\
+ La aplicación cliente intenta conectarse al servidor utilizando el servicio de descubrimiento (basado en el nombre del servidor, transmitido en la misma subred).  
+ O  
+ La aplicación cliente intenta conectarse al servidor utilizando el servicio de descubrimiento (basado en el nombre del servidor, transmitido en la misma subred).
 
 2. Si esto falla, la aplicación cliente intenta conectarse al servidor utilizando la información almacenada en la carpeta de preferencias del usuario de la aplicación (archivo "lastServer.xml", ver último paso).
 3. Si esto falla, la aplicación cliente muestra una caja de diálogo de error de conexión.
@@ -47,14 +47,14 @@ Este mecanismo aborda el caso en el que el servidor objetivo primario esté disp
 Puede elegir si mostrar o no la caja de diálogo estándar de selección de servidor en las aplicaciones cliente fusionadas cuando no se puede acceder al servidor. La configuración depende del valor de la [ServerSelectionAllowed](../BuildApplication/client-server.md#serverselectionallowed) La llave XML en la máquina donde se generó la aplicación:
 
 - **Visualización de un mensaje de error sin poder acceder a la caja de diálogo de selección del servidor**.  
-  Funcionamiento por defecto. La aplicación solo puede cerrarse.  
-  `ServerSelectionAllowed`: **False** or key omitted
+Funcionamiento por defecto. La aplicación solo puede cerrarse.  
+`ServerSelectionAllowed`: **False** or key omitted
 
   ![](../assets/en/Project/connect1.png)
 
 - **Visualización de un mensaje de error con acceso posible a la caja de diálogo de selección del servidor**.  
-  El usuario puede acceder a la ventana de selección del servidor haciendo clic en el botón **Seleccionar...**.  
-  `ServerSelectionAllowed`: **True**
+El usuario puede acceder a la ventana de selección del servidor haciendo clic en el botón **Seleccionar...**.  
+`ServerSelectionAllowed`: **True**
 
   ![](../assets/en/Project/connect2.png)  
   ![](../assets/en/Project/connect3.png)

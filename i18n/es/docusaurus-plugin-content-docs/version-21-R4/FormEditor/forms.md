@@ -325,7 +325,7 @@ Cada formulario puede definir su propio renderizado a través de la propiedad **
 - **Heredado**: hereda las propiedades globales de la aplicación (por defecto),
 - **Classic**: utiliza el estilo clásico de Windows,
 - **Fluent UI**: permite el renderizado moderno basado en Fluent UI. <br/>
-  ![](../assets/en/FormObjects/fluentui-form.png)
+![](../assets/en/FormObjects/fluentui-form.png)
 
 La [propiedad de formulario JSON](./properties_JSONref.md) correspondiente es `fluentUI` con el valor undefined (es decir, heredado, valor por defecto), "true" o "false".
 

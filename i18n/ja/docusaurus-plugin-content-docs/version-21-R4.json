@@ -838,5 +838,9 @@
   "sidebar.docs.category.4D Server Window": {
     "message": "4D Server ウィンドウ",
     "description": "The label for category '4D Server Window' in sidebar 'docs'"
+  },
+  "sidebar.docs.doc.Desktop sessions": {
+    "message": "Desktop sessions",
+    "description": "The label for the doc item 'Desktop sessions' in sidebar 'docs', linking to the doc Desktop/desktop-sessions"
   }
 }

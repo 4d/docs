@@ -29,7 +29,7 @@ En Windows, el concepto de "opción recomendada" no está soportado: sólo el bo
 
 [Botón personalizado](button_overview.md#custom) - [Botón normal](button_overview.md#regular) - [Botón plano](button_overview.md#regular)
 
-## Display formula source as symbol
+## Mostrar la fórmula fuente como símbolo
 
 Displays source text of formulas as symbols when expressions are shown as references.
 
@@ -153,7 +153,7 @@ Define la resolución de la pantalla para el contenido del área 4D Write Pro. P
 
 ---
 
-## Show background and anchored elements
+## Mostrar fondo y elementos anclados
 
 Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
@@ -171,7 +171,7 @@ Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
 [WP Get view properties](../WritePro/commands-legacy/wp-get-view-properties.md) - [WP SET VIEW PROPERTIES](../WritePro/commands-legacy/wp-set-view-properties.md)
 
-## Show empty or unsupported images
+## Mostrar imágenes vacías o no soportadas
 
 Displays/hides a black rectangle for images that cannot be loaded or computed (empty images or images in an unsupported format).
 

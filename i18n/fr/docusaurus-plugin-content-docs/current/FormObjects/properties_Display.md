@@ -156,10 +156,10 @@ Trois options de mode de déroulement sont disponibles. Par exemple, avec cette 
 ![](../assets/en/FormObjects/dropdown-1.png)
 
 - **Pop up** - La liste déroulante chevauche la zone et se déplace vers le haut ou le bas en fonction de la valeur sélectionnée.  
-  ![](../assets/en/FormObjects/dropdown-2.png)
+![](../assets/en/FormObjects/dropdown-2.png)
 
 - **En bas** - La liste déroulante s'ouvre toujours sous la zone, quelle que soit la valeur sélectionnée. La valeur courante reste visible.
-  ![](../assets/en/FormObjects/dropdown-3.png)
+![](../assets/en/FormObjects/dropdown-3.png)
 
 - **Automatique** (ancien mode, utilisé par défaut) - Lorsque cette option est sélectionnée, le mode de déroulement dépend de l'OS et du [type de source de données](./dropdownList_Overview.md#drop-down-list-types) du menu déroulant :
   - sous Windows, les listes hiérarchiques utilisent toujours le mode en bas, tandis que les listes non hiérarchiques ou les autres types de sources de données utilisent toujours le mode pop up ;

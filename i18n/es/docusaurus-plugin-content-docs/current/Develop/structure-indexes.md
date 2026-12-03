@@ -91,13 +91,13 @@ You can select one or more index types for your vector fields, the appropriate i
 
 :::
 
-:::warning Limitation: Vector indexes and transactions
+:::warning Limitación: índices vectoriales y transacciones
 
 Vector indexes are not compatible with [transaction processing](../Develop/transactions). When vector-indexed records are inserted, updated, or deleted within a transaction, the corresponding index changes are not committed or rolled back with the transaction. As a result, the vector index may become inconsistent with the database state after a rollback, and search results may not reflect the persisted data.
 
 :::
 
-## Index List
+## Lista de índices
 
 The ![](../assets/en/Develop/index-list.png) button of the toolbar in the Structure editor displays the Index List window. This window displays the list of all the indexes of the structure, regardless of their type:
 
@@ -106,7 +106,7 @@ The ![](../assets/en/Develop/index-list.png) button of the toolbar in the Struct
 The Index List can be used to view the main properties of the indexes:
 
 - **Tipo:** tipo de índice. Each type of index (B-tree, Cluster B-tree, Keyword, Euclidean, Cosine, Dot) is depicted with a different icon.
-- **Description:** Table and field(s) of index. For a composite index, this list contains all the fields of the index.
+- **Descripción:** tabla y campo(s) del índice. For a composite index, this list contains all the fields of the index.
 - **Nombre:** nombre del índice. This property is used in particular by the language commands. You can change or add an index name by double-clicking in this column.
 
 The **[+]** button displays the index property dialog box and allows you to edit the selected index or to add a new index when no index was selected.  
@@ -118,30 +118,30 @@ Two additional commands are available in the menu associated with the tool butto
 - **Edit:** Displays the properties of the selected index in the index property dialog box (see next paragraph). This command has the same effect as double-clicking on a row of the list (except for in the name area).
 - **Rebuild:** Can be used to delete and rebuild the selected index. A confirmation dialog box appears when you select this command.
 
-## Creating an index
+## Creación de un índice
 
-To create a **standard index** directly:
+Para crear directamente un **índice estándar**:
 
 1. Select a field then choose a value from the "Index" menu of the **Inspector palette**.
-   **OR**  
-   Right-click on the field then select a value from the **Index>** submenu of the context menu.
+**OR**  
+Right-click on the field then select a value from the **Index>** submenu of the context menu.
 
 To create a **composite index** or any other type of index using the index creation dialog box:
 
 1. Select several fields while holding down the **Shift** key (for adjacent selection) or **Ctrl** (Windows) or **Command** (macOS) button then right click on one of the fields and select **New Composite Index...** in the context menu.
-   **OR**  
-   Select the **New Index...** in the context menu of the table or select **Index** in the add objects menu of the Structure editor tool bar.
+**OR**  
+Select the **New Index...** in the context menu of the table or select **Index** in the add objects menu of the Structure editor tool bar.
 
-The index configuration dialog box then appears.
+A continuación, aparece el cuadro de diálogo de configuración del índice.
 
 ![](../assets/en/Develop/index-add.png)
 
-It contains the following elements:
+Contiene los siguientes elementos:
 
-- **Table:** List of all the database tables. Choose the table to which the index will belong from this menu.
-- **Name:** Index name entry area. This name is used by the 4D language commands.
+- **Tabla:** lista de todas las tablas de la base de datos. Choose the table to which the index will belong from this menu.
+- **Nombre:** campo para introducir el nombre del índice. Este nombre se utiliza en los comandos del lenguaje 4D.
 - **Type:** Selection menu for type of index to be created. If you keep the "Automatic" option, 4D will automatically choose the index type according to the contents of the field.
-- **List of Fields:** This area is used to specify the field(s) associated with the index. It can contain a field by default depending on the current selection in the editor.
+- **List of Fields:** This area is used to specify the field(s) associated with the index. Puede contener un campo por defecto dependiendo de la selección actual en el editor.
 
 To add a field to the index, click on the **[+]** button. The list of fields of the selected table is displayed so that you can indicate the field to be added to the index.
 
@@ -153,15 +153,15 @@ To delete a field from the index, select it in the list and click on the **[-]**
 
 Once the index has been configured, click on **OK** to generate the index.
 
-## Deleting an index in the Structure editor
+## Eliminación de un índice en el editor de estructuras
 
 You can delete indexes that are no longer useful at any time. This can be carried out directly in the Structure editor or using the [Index List](#index-list) window.
 
 To delete a standard index in the Structure editor:
 
 1. Select the field associated with the index you want to delete, then choose the **None** or uncheck the **Keyword Index** option (for a keyword index) in the Index menu of the **Inspector palette**
-   **OR**  
-   Right-click on the field associated with the index, then choose the **None** or uncheck the **Keywords** option from the **Index>** submenu of the context menu.
+**OR**  
+Right-click on the field associated with the index, then choose the **None** or uncheck the **Keywords** option from the **Index>** submenu of the context menu.
 
 The deletion (and viewing) of a composite index can only be carried out from the List Index window, see above.
 

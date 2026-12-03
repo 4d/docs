@@ -12,11 +12,11 @@ Controle si el usuario puede arrastrar el objeto y cómo. Por defecto, no se per
 Hay dos modos de arrastrar disponibles:
 
 - **Personalizado**: en este modo, toda operación de arrastrar realizada en el objeto dispara el evento formulario `On Begin Drag` en el contexto del objeto. A continuación, gestiona la acción arrastrar utilizando un método.  
-  En el modo personalizado, básicamente toda la operación de arrastrar y soltar es realizada por el programador. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo.
+En el modo personalizado, básicamente toda la operación de arrastrar y soltar es realizada por el programador. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo.
 - **Automático**: en este modo, 4D **copia** el texto o las imágenes directamente desde el objeto formulario. Puede utilizarse en la misma área 4D, entre dos áreas 4D o entre 4D y otra aplicación. For example, automatic drag (and drop) lets you copy a value between two fields without using programming:  
-  ![](../assets/en/FormObjects/property_automaticDragDrop.png)  
-  ![](../assets/en/FormObjects/property_automaticDragDrop2.png)<br/>
-  In this mode, the `On Begin Drag` form event is NOT generated. Puede utilizarse en la misma área 4D, entre dos áreas 4D o entre 4D y otra aplicación. Esta opción no está disponible para las imágenes.
+![](../assets/en/FormObjects/property_automaticDragDrop.png)  
+![](../assets/en/FormObjects/property_automaticDragDrop2.png)<br/>
+In this mode, the `On Begin Drag` form event is NOT generated. Puede utilizarse en la misma área 4D, entre dos áreas 4D o entre 4D y otra aplicación. Esta opción no está disponible para las imágenes.
 
 Para más información, consulte la sección [Arrastrar y soltar](../Desktop/drag-and-drop.md).
 
@@ -47,7 +47,7 @@ Controla si el objeto puede ser el destino de una operación de arrastrar y solt
 Hay dos modos de soltar disponibles:
 
 - **Personalizado**: en este modo, cualquier operación de soltar realizada en el objeto activa los eventos formulario `On Drag Over` y `On Drop` en el contexto del objeto. A continuación, gestiona la acción soltar utilizando un método.  
-  En el modo personalizado, básicamente toda la operación de arrastrar y soltar es realizada por el programador. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo.
+En el modo personalizado, básicamente toda la operación de arrastrar y soltar es realizada por el programador. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo. Este modo le permite implementar cualquier interfaz basada en la función de arrastrar y soltar, incluidas las interfaces que no necesariamente transportan datos, sino que pueden realizar cualquier acción como abrir archivos o activar un cálculo.
 - **Automático**: en este modo, 4D gestiona automáticamente, si es posible, la inserción de los datos arrastrados de tipo texto o imagen que se sueltan sobre el objeto (los datos se pegan en el objeto). Los eventos `On Drag Over` y `On Drop` NO se generan. Por otra parte, se generan los eventos `On After Edit` (durante el soltar) y `On Data Change` (cuando el objeto pierde el foco).
 
 Para más información, consulte la sección [Arrastrar y soltar](../Desktop/drag-and-drop.md).
@@ -95,17 +95,17 @@ Referencia de un método adjunto al objeto. Los métodos de objeto generalmente 
 Se soportan varios tipos de referencias de métodos:
 
 - una ruta de archivo de método objeto estándar, es decir, que utilice el siguiente patrón:\
-  `ObjectMethods/objectName.4dm`\
-  ... donde `objectName` es el [nombre del objeto](properties_Object.md#object-name). Este tipo de referencia indica que el archivo del método se encuentra en la ubicación por defecto ("sources/forms/*formName*/ObjectMethods/"). En este caso, 4D maneja automáticamente el método objeto cuando se ejecutan operaciones en el objeto formulario (renombrar, duplicar, copiar/pegar...)
+`ObjectMethods/objectName.4dm`\
+... donde `objectName` es el [nombre del objeto](properties_Object.md#object-name). Este tipo de referencia indica que el archivo del método se encuentra en la ubicación por defecto ("sources/forms/*formName*/ObjectMethods/"). En este caso, 4D maneja automáticamente el método objeto cuando se ejecutan operaciones en el objeto formulario (renombrar, duplicar, copiar/pegar...)
 
 - un nombre de método proyecto: nombre de un método proyecto existente sin extensión de archivo, es decir: `myMethod`
-  En este caso, 4D no soporta automáticamente las operaciones objeto.
+En este caso, 4D no soporta automáticamente las operaciones objeto.
 
 - una ruta de archivo de métodos personalizados que incluya la extensión .4dm, por ejemplo:
-  `../../CustomMethods/myMethod.4dm`
-  También puede utilizar un sistema de archivos:\
-  `/RESOURCES/Buttons/bOK.4dm`
-  En este caso, 4D no ofrece soporte automático para operaciones con objetos.
+`../../CustomMethods/myMethod.4dm`
+También puede utilizar un sistema de archivos:\
+`/RESOURCES/Buttons/bOK.4dm`
+En este caso, 4D no ofrece soporte automático para operaciones con objetos.
 
 #### Gramática JSON
 

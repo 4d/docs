@@ -375,8 +375,8 @@ $c:=$a+$b
 
 - **表示**: すべてのデバッガーウィンドウで使用する[表示モード](#表示モード) を選択します。
 - **新しい式...**: 新しい式を挿入し、4D のフォーミュラエディターを表示します。
-  ![custom-Watch-pane-context-menu](../assets/en/Debugging/custom-watch-pane-formula-editor.png)
-  フォーミュラエディターについての詳細な情報については、 [4D Design Reference マニュアル](https://doc.4d.com/4Dv20/4D/20.2/Description-of-formula-editor.300-6750169.en.html) をご覧ください。
+![custom-Watch-pane-context-menu](../assets/en/Debugging/custom-watch-pane-formula-editor.png)
+フォーミュラエディターについての詳細な情報については、 [4D Design Reference マニュアル](https://doc.4d.com/4Dv20/4D/20.2/Description-of-formula-editor.300-6750169.en.html) をご覧ください。
 
 * **コマンドを挿入...**: 4D コマンドを新しい式として挿入するメニューを表示します。
 * **すべて削除**: 現在カスタムウォッチエリアに表示されている式をすべて削除します。

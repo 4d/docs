@@ -324,7 +324,7 @@ Como todos los procesos, cada procedimiento almacenado, método base de datos y 
 - Conjuntos y selecciones temporales de proceso: a un objeto de proceso solo se puede acceder desde el proceso en el que fue creado y, si se creó en un proceso cliente, desde el proceso gemelo creado en el servidor. Los conjuntos proceso se borran en cuanto termina el método proceso. Los objetos de proceso no necesitan ningún prefijo especial en el nombre.
 - Conjuntos/Selecciones temporales interproceso (*obsoleto*): un objeto interproceso es visible para todos los procesos en la máquina (cliente o servidor) en la que fue creado. Un conjunto o selección temporal es un objeto interproceso si el nombre del conjunto está precedido por los símbolos (\<>) — un signo "menor que" seguido de un signo "mayor que".
 - Conjuntos/Selecciones temporales locales/clientes: un objeto local/cliente solo es visible en el proceso donde se creó. El nombre de un objeto local/cliente está precedido por el signo de dólar ($).
-  Nota: aunque su nombre no comienza por `$`, el sistema `UserSet` es un conjunto local/cliente.
+Nota: aunque su nombre no comienza por `$`, el sistema `UserSet` es un conjunto local/cliente.
 
 La siguiente tabla indica los principios de visibilidad de las selecciones temporales y los conjuntos según donde se creen (la tabla es idéntica para ambos tipos de objetos):
 

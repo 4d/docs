@@ -37,7 +37,7 @@ Aspecto general del botón. El estilo del botón también influye en la disponib
 
 #### Objetos soportados
 
-[Button](button_overview.md) - [Radio Button](radio_overview.md) - [Check Box](checkbox_overview.md)
+[Botón](button_overview.md) - [Botón de opción](radio_overview.md) - [Casilla de selección](checkbox_overview.md)
 
 #### Comandos
 

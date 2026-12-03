@@ -13,7 +13,7 @@ Para crear un nuevo proyecto:
 2. Haga una de las siguientes cosas:
    - Selecciona **Nuevo > Proyecto...** en el menú **Archivo**: ![](../assets/en/getStart/projectCreate-1.png)
    - (4D only) Select **Project...** from the **New** toolbar button:<p>![](../assets/en/getStart/projectCreate-2.png)   <br/>
-     A standard **Save** dialog appears so you can choose the name and location of the 4D project's main folder.
+    A standard **Save** dialog appears so you can choose the name and location of the 4D project's main folder.
 
 :::note
 
@@ -95,7 +95,7 @@ Se ofrecen las siguientes opciones de mantenimiento:
 4D ofrece varias formas de abrir proyectos directamente y evitar el diálogo de apertura:
 
 - a través del submenú **Abrir proyectos recientes / {nombre del proyecto}** del menú **Archivo** o del botón **Abrir** de la barra de herramientas.  
-  ![open-recent-projects](../assets/en/Project/4Dlinkfiles.png)
+![open-recent-projects](../assets/en/Project/4Dlinkfiles.png)
 - haga doble clic o arrastre y suelte un archivo `.4DLink` en la aplicación 4D (ver abajo).
 - configurando la preferencia general **Al iniciar** en [**Abrir el último proyecto utilizado**](../Preferences/general.md#at-startup).
 

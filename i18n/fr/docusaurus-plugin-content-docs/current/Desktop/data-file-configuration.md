@@ -1,6 +1,6 @@
 ---
 id: data-file-configuration
-title: Data File Configuration
+title: Configuration du fichier de données
 ---
 
 ## Ouverture du fichier de données
@@ -51,7 +51,7 @@ Ce mode vous permet de dupliquer vos applications fusionnées sans rompre le lie
 Vous sélectionnez le mode de liaison des données lors de la phase de génération de l'application. Vous pouvez soit :
 
 - Utiliser la [Page Application](building.md#application-page) ou la [Page Client/Serveur](building.md#clientserver-page) de boîte de dialogue du Générateur d'applications.
-- Use the **LastDataPathLookup** XML key ([single-user application](../BuildApplication/runtime-vl.md#lastdatapathlookup) or [server application](../BuildApplication/client-server.md#lastdatapathlookup)).
+- Utiliser la clé XML **LastDataPathLookup** ([application mono-utilisateur](../BuildApplication/runtime-vl.md#lastdatapathlookup) ou [application serveur](../BuildApplication/client-server.md#lastdatapathlookup)).
 
 ## Définir un dossier de données par défaut
 

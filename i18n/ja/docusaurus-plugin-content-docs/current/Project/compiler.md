@@ -73,6 +73,12 @@ title: コンパイル
 - コンポーネントに少なくとも一つの警告がある場合には、警告のリストを展開して表示することができます。
 - エラーのないコンポーネントは展開することができません。
 
+:::note
+
+If your components must be compiled in a dependency order, consider using the [`Project dependencies`](../commands/project-dependencies) command with the [`Compile project`](../commands/compile-project) command to organize an ordered component compilation sequence.
+
+:::
+
 #### 要件
 
 ホストプロジェクトからのコンパイルの対象になり得るためには、コンポーネントは以下の要件に合致している必要があります:

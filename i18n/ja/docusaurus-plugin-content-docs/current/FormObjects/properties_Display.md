@@ -155,10 +155,10 @@ Three flyout mode options are available. For example, with this drop-down menu:
 ![](../assets/en/FormObjects/dropdown-1.png)
 
 - **Pop-up** - The drop-down list overlaps the area and moves up or down depending on the selected value.  
-  ![](../assets/en/FormObjects/dropdown-2.png)
+![](../assets/en/FormObjects/dropdown-2.png)
 
 - **Pull-down** - The drop-down list always opens below the area, whatever the selected value. The current value stays visible.
-  ![](../assets/en/FormObjects/dropdown-3.png)
+![](../assets/en/FormObjects/dropdown-3.png)
 
 - **Automatic (legacy)** mode (default) - When this options is selected, the flyout mode depends on the OS and the [data source type](./dropdownList_Overview.md#drop-down-list-types) of the drop-down menu:
   - on Windows, hierarchical lists always use pull-down mode and non-hierarchical lists or other datasource types always use pop-up mode;

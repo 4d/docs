@@ -838,5 +838,9 @@
   "sidebar.docs.category.4D Server Window": {
     "message": "Ventana 4D Server",
     "description": "The label for category '4D Server Window' in sidebar 'docs'"
+  },
+  "sidebar.docs.doc.Desktop sessions": {
+    "message": "Sesiones de escritorio",
+    "description": "The label for the doc item 'Desktop sessions' in sidebar 'docs', linking to the doc Desktop/desktop-sessions"
   }
 }
