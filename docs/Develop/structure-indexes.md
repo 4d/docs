@@ -82,6 +82,12 @@ This works the same way for all the query and order by commands: [`QUERY BY FORM
 
 The Object standard index is available for any Object type field, regardless of whether that field has a defined class or not. When it is selected, all attribute paths are automatically indexed.
 
+:::tip Related blog post
+
+[Object Standard: a Real Name for Object Field Indexes](http://blog.4d.com/object-standard-a-real-name-for-object-field-indexes)
+
+:::
+
 
 ### Vector index
 
