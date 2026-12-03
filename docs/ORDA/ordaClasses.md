@@ -982,12 +982,13 @@ $arch.save() //courseName and name are "Archaeology II"
 
 ## Exposed vs non-exposed functions
 
-For security reasons, all of your data model class functions, including [computed attributes](#computed-attributes-1) and [alias attributes](#alias-attributes-1), as well as [shared singleton functions](../Concepts/classes.md#shared-singleton) are **not exposed** (i.e., private) by default to **remote requests**.
+For security reasons, all of your data model class functions, including [computed attributes](#computed-attributes-1) and [alias attributes](#alias-attributes-1), as well as [shared singleton functions](../Concepts/classes.md#shared-singleton) and [MCP functions](#mcp-functions) are **not exposed** (i.e., private) by default to **remote requests**.
 
 Remote requests are:
 
 - Requests sent by remote 4D applications connected through `Open datastore`
 - REST requests, including requests from [Qodly pages](https://developer.4d.com/qodly/)
+- Requests sent to the [MCP server](../WebServer/mcp-server.md)
 
 > Regular 4D client/server requests are not impacted. Data model class functions are always available in this architecture.
 
