@@ -111,8 +111,8 @@ The *Contents* folder contains:
 - Una carpeta *Resources*: todos los resources asociados se copian automáticamente en esta carpeta. Los otros componentes y/o carpetas de plugins no se copian (un componente no puede utilizar plugins u otros componentes).
 - An *Info.plist* file - this file is required to build [notarizeable and stapleable](#about-notarization) components for macOS (it is ignored on Windows). Si un archivo *Info.plist* ya existe [en la raíz del componente](../Extensions/develop-components.md#infoplist) está fusionado, de lo contrario se crea un archivo por defecto. Las siguientes [llaves de Apple bundle](https://developer.apple.com/documentation/bundleresources/information-property-list) están prellenadas:
   - `CFBundleDisplayName` y `CFBundleName` para el nombre de la aplicación,
-  - `NSHumanReadableCopyright`, puede ser [definido usando una llave XML](../BuildApplication/versioning.md#llaves).
-  - `CFBundleShortVersionString` y `CFBundleVersion` para la versión de la aplicación (x.x.x, p. ej., 1.0.5), puede ser [definido usando una llave XML](../BuildApplication/versioning.md#llaves).
+  - `NSHumanReadableCopyright`, puede ser [definido usando una llave XML](../BuildApplication/versioning.md#keys).
+  - `CFBundleShortVersionString` y `CFBundleVersion` para la versión de la aplicación (x.x.x, p. ej., 1.0.5), puede ser [definido usando una llave XML](../BuildApplication/versioning.md#keys).
 
 ## Página Application
 
@@ -532,14 +532,14 @@ Se requiere una conexión a Internet en la máquina del usuario en el primer lan
 :::note Notas
 
 - El comando [`License info`](../commands/license-info) permite conocer el tipo de licencia de la aplicación (colección *.attributes*) y su fecha de caducidad (objeto *.expirationDate*).
-- La llave xml BuildApplication [`EvaluationMode`](../BuildApplication/licenses-signature.md#licencias) permite gestionar las versiones de evaluación.
+- La llave xml BuildApplication [`EvaluationMode`](../BuildApplication/licenses-signature.md#licenses) permite gestionar las versiones de evaluación.
 - El comando [`CHANGE LICENSES`](../commands/change-licenses) no hace nada cuando se llama desde una versión de evaluación.
 
 :::
 
 #### Aplicación que incorpora automáticamente las licencias disponibles
 
-Seleccione esta opción para crear una aplicación lista para usar (autónoma o cliente-servidor), incrustando automáticamente las [licencias de despliegue](../Admin/licenses.md#deployment-licenses) disponibles. This option corresponds to the [`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#licencias) XML key.
+Seleccione esta opción para crear una aplicación lista para usar (autónoma o cliente-servidor), incrustando automáticamente las [licencias de despliegue](../Admin/licenses.md#deployment-licenses) disponibles. This option corresponds to the [`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#licenses) XML key.
 
 Al crear la aplicación, 4D integrará automáticamente la(s) licencia(s) necesaria(s) que se encuentra(n) en la [Carpeta de licencias](../commands/get-4d-folder#licenses-folder) de la máquina. Si hay varias licencias válidas disponibles, 4D utilizará la más apropiada, en el siguiente orden:
 
