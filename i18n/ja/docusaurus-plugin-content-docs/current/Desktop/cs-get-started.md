@@ -47,7 +47,7 @@ The project is now available for remote 4D connections. HTTP/REST connections ar
 
 A project opened by 4D Server can be accessed by a 4D client in three ways:
 
-| Mode                                           | 効果                                                    | Access to project files                                                                     |
+| モード                                            | 用途                                                    | Access to project files                                                                     |
 | ---------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | **4D on the same machine as 4D Server**        | This tutorial, solo development in deployment context | Read/write (development mode is automatically activated)                                    |
 | **Remote 4D, standard**                        | Application testing                                   | Read-only (receives the `.4dz` version of the project)                                      |
@@ -231,7 +231,7 @@ Function add()
 | -------- | ------------------ |
 | 検索       | `Form.search()`    |
 | Show all | `Form.showAll()`   |
-| Add...   | `Form.add()`       |
+| 追加...    | `Form.add()`       |
 
 The form looks like:
 
