@@ -329,8 +329,8 @@ Uma lista completa de seus métodos banco de dados e projeto é apresentada no f
 Esta informação aparece da seguinte forma:
 
 ```
-Procedimiento o función <Method name>(tipos de datos de los parámetros):
-tipo resultado, número de llamadas, Thread Safe o Thread Unsafe
+Procedimiento o función <Method name>(tipos de dados dos parâmetros):
+tipo resultado, número de chamadas, Thread Safe ou Thread Unsafe
 ```
 
 ### Arquivo de erros
@@ -426,3 +426,21 @@ O compilador Silicon é incremental, o que significa que:
 
 - Durante a primeira compilação, **todos os métodos 4D** são compilados. Esta etapa pode demorar algum tempo. No entanto, só ocorre uma vez.
 - Durante todas as compilações subsequentes, apenas **novos ou métodos modificados** são processados, reduzindo drasticamente o tempo de compilação.
+
+## Compilação a partir de máquinas remotas
+
+Você pode compilar uma aplicação 4D a partir de um [cliente 4D remoto](../Desktop/cs-connect.md#standard-connection-dialog) quando ele está conectado em [modo de desenvolvimento](../Desktop/cs-connect.md#development-mode). No lado do cliente, a interface e os princípios de compilação são os mesmos das versões monousuário. A compilação pode ser acionada tanto pelo menu **Design** ou pela barra de ferramentas, quanto pela própria janela do compilador.
+
+Apenas uma máquina cliente pode compilar um projeto em um dado momento. A compilação por um cliente bloqueia o recurso para outras máquinas remotas. Se outra máquina cliente tentar compilar o projeto ao mesmo tempo, uma mensagem de aviso será exibida.
+
+Enquanto uma máquina cliente realiza uma compilação, as outras máquinas clientes podem continuar trabalhando e modificando código ou qualquer outro elemento estrutural. O código compilado e o código interpretado serão então diferentes, o que significa que será necessário recompilar o projeto posteriormente.
+
+O código compilado é enviado para a pasta do projeto no servidor gradualmente à medida que a compilação é realizada.
+
+No lado do cliente, após a conclusão da operação, é possível reiniciar o servidor em modo interpretado ou em modo compilado usando os comandos correspondentes no menu **Executar**. Quando uma máquina 4D remota solicita a reinicialização do servidor em compilado/interpretado, a [caixa de diálogo padrão de desligamento do servidor](../server/exit.md) aparece. Quando o servidor for reiniciado, o cliente que originou a operação de reinicialização será automaticamente conectado novamente. No lado do servidor, reiniciar em compilado/interpretado requer o uso da [caixa de diálogo padrão de abertura de arquivo](../GettingStarted/creating.md#options) (menu pop-up associado ao botão **Abrir**).
+
+:::note
+
+Não é possível **construir uma aplicação 4D personalizada** (monousuário ou cliente/servidor) a partir de uma conexão remota. O [Construtor de Aplicações](../BuildApplication/overview.md) não está disponível neste ambiente (o comando de menu está desativado) e o comando [`BUILD APPLICATION`](../commands/build-application) não é suportado.
+
+:::

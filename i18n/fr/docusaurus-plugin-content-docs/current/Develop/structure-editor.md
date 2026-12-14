@@ -105,7 +105,7 @@ Pour sélectionner :
 
 Vous pouvez redimensionner ou déplacer les images des tables dans l'Editeur de structure selon vos besoins.
 
-**4D Server** : En [mode développement](../Desktop/clientServer.md#development-mode), toute modification apportée aux images des tables (redimensionnement, emplacement...) est propagée à tous les développeurs travaillant dans l'environnement de développement.
+**4D Server** : En [mode développement](../Desktop/cs-connect.md#development-mode), toute modification apportée aux images des tables (redimensionnement, emplacement...) est propagée à tous les développeurs travaillant dans l'environnement de développement.
 
 ### Défilement de la liste des champs
 

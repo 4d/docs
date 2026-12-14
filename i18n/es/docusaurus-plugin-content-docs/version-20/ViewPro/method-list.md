@@ -1064,12 +1064,12 @@ El parámetro opcional *paramObj* le permite definir múltiples propiedades para
 **Notas sobre el formato Excel**:
 
 - Al exportar un documento 4D View Pro a un archivo con formato Microsoft Excel, pueden perderse algunos parámetros. Por ejemplo, los métodos y fórmulas 4D no son soportados por Excel. You can verify other settings with [this list from GrapeCity](http://help.grapecity.com/spread/SpreadSheets10/webframe.html#excelexport.html).
-- Exporting in this format is run asynchronously, use the *formula* property of the *paramObj* for code to be executed after the export.
+- La exportación en este formato se ejecuta de forma asíncrona, utilice la propiedad *formula* de *paramObj* para el código a ejecutar después de la exportación.
 
 **Notas sobre el formato PDF**:
 
 - Al exportar un documento 4D View Pro en PDF, las fuentes utilizadas en el documento se integran automáticamente en el archivo PDF. Sólo se pueden integrar las fuentes OpenType (archivos .OTF o .TTF) que tengan un tabla Unicode. Si no se encuentra un archivo de fuentes válido para una fuente, se utiliza una fuente por defecto.
-- Exporting in this format is run asynchronously, use the *formula* property of the *paramObj* for code to be executed after the export.
+- La exportación en este formato se ejecuta de forma asíncrona, utilice la propiedad *formula* de *paramObj* para el código a ejecutar después de la exportación.
 
 **Notas sobre el formato CSV**:
 

@@ -65,14 +65,14 @@ As chaves de tipo array (como `ArrayLicenseWin` ou `ArrayExcludedPluginName`) co
 
 | Chave | Nó | Página |
 |---|---|---|
-| AdHocSign | `SignApplication` | [Licenças e assinatura](./licenses-signature.md#adhocsign) |
+| AdHocSign | `SignApplication` | [Licenças e assinatura](./licenses-signature.md#macos-signature) |
 | ArrayExcludedComponentName | `BuildApp` | [Geral](./general.md#arrayexcludedcomponentname) |
 | ArrayExcludedModuleName | `BuildApp` | [Geral](./general.md#arrayexcludedmodulename) |
 | ArrayExcludedPluginID | `BuildApp` | [Geral](./general.md#arrayexcludedpluginid) |
 | ArrayExcludedPluginName | `BuildApp` | [Geral](./general.md#arrayexcludedpluginname) |
-| ArrayLicenseMac | `Licenses` | [Licenças e assinatura](./licenses-signature.md#arraylicensemac) |
-| ArrayLicenseWin | `Licenses` | [Licenças e assinatura](./licenses-signature.md#arraylicensewin) |
-| AutomaticLicenseIntegration | `Licenses` | [Licenças e assinatura](./licenses-signature.md#automaticlicenseintegration) |
+| ArrayLicenseMac | `Licenses` | [Licenças e assinatura](./licenses-signature.md#licenses) |
+| ArrayLicenseWin | `Licenses` | [Licenças e assinatura](./licenses-signature.md#licenses) |
+| AutomaticLicenseIntegration | `Licenses` | [Licenças e assinatura](./licenses-signature.md#licenses) |
 | BuildApplicationName | `BuildApp` | [Geral](./general.md#buildapplicationname) |
 | BuildApplicationSerialized | `BuildApp` | [Geral](./general.md#buildapplicationserialized) |
 | BuildCompiled | `BuildApp` | [Geral](./general.md#buildcompiled) |
@@ -83,44 +83,44 @@ As chaves de tipo array (como `ArrayLicenseWin` ou `ArrayExcludedPluginName`) co
 | BuildWinDestFolder | `BuildApp` | [Geral](./general.md#buildwindestfolder) |
 | CertificateAuthoritiesCertificates | `CS` | [Cliente/Servidor](./client-server.md#certificateauthoritiescertificates) |
 | CertificateDomainName | `CS` | [Cliente/Servidor](./client-server.md#certificatedomainname) |
-| ClientComment | `Versioning/Client` | [Versionamento](./versioning.md#comment) |
-| ClientCompanyName | `Versioning/Client` | [Versionamento](./versioning.md#companyname) |
-| ClientCopyright | `Versioning/Client` | [Versionamento](./versioning.md#copyright) |
-| ClientCreator | `Versioning/Client` | [Versionamento](./versioning.md#creator) |
-| ClientFileDescription | `Versioning/Client` | [Versionamento](./versioning.md#filedescription) |
-| ClientInternalName | `Versioning/Client` | [Versionamento](./versioning.md#internalname) |
-| ClientLegalTrademark | `Versioning/Client` | [Versionamento](./versioning.md#legaltrademark) |
-| ClientMacFolderToMac | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientmacfoldertomac) |
-| ClientMacFolderToWin | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientmacfoldertowin) |
-| ClientMacIconForMacPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientmaciconformacpath) |
-| ClientMacIconForWinPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientmaciconforwinpath) |
-| ClientMacIncludeIt | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientmacincludeit) |
-| ClientPrivateBuild | `Versioning/Client` | [Versionamento](./versioning.md#privatebuild) |
+| ClientComment | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientCompanyName | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientCopyright | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientCreator | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientFileDescription | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientInternalName | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientLegalTrademark | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientMacFolderToMac | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientMacFolderToWin | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientMacIconForMacPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientMacIconForWinPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientMacIncludeIt | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientPrivateBuild | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
 | ClientServerSystemFolderName | `CS` | [Cliente/Servidor](./client-server.md#clientserversystemfoldername) |
-| ClientSpecialBuild | `Versioning/Client` | [Versionamento](./versioning.md#specialbuild) |
+| ClientSpecialBuild | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
 | ClientUserPreferencesFolderByPath | `CS` | [Cliente/Servidor](./client-server.md#clientuserpreferencesfolderbypath) |
-| ClientVersion | `Versioning/Client` | [Versionamento](./versioning.md#version) |
-| ClientWinFolderToMac | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientwinfoldertomac) |
-| ClientWinFolderToWin | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientwinfoldertowin) |
-| ClientWinIconForMacPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientwiniconformacpath) |
-| ClientWinIconForWinPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientwiniconforwinpath) |
-| ClientWinIncludeIt | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clientwinincludeit) |
+| ClientVersion | `Versioning/Client` | [Versionamento](./versioning.md#keys) |
+| ClientWinFolderToMac | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientWinFolderToWin | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientWinIconForMacPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientWinIconForWinPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| ClientWinIncludeIt | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
 | ClientWinSingleInstance | `CS` | [Cliente/Servidor](./client-server.md#clientwinsingleinstance) |
-| CommonComment | `Versioning/Common` | [Versionamento](./versioning.md#comment) |
-| CommonCompanyName | `Versioning/Common` | [Versionamento](./versioning.md#companyname) |
-| CommonCopyright | `Versioning/Common` | [Versionamento](./versioning.md#copyright) |
-| CommonCreator | `Versioning/Common` | [Versionamento](./versioning.md#creator) |
-| CommonFileDescription | `Versioning/Common` | [Versionamento](./versioning.md#filedescription) |
-| CommonInternalName | `Versioning/Common` | [Versionamento](./versioning.md#internalname) |
-| CommonLegalTrademark | `Versioning/Common` | [Versionamento](./versioning.md#legaltrademark) |
-| CommonPrivateBuild | `Versioning/Common` | [Versionamento](./versioning.md#privatebuild) |
-| CommonSpecialBuild | `Versioning/Common` | [Versionamento](./versioning.md#specialbuild) |
-| CommonVersion | `Versioning/Common` | [Versionamento](./versioning.md#version) |
+| CommonComment | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonCompanyName | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonCopyright | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonCreator | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonFileDescription | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonInternalName | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonLegalTrademark | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonPrivateBuild | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonSpecialBuild | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
+| CommonVersion | `Versioning/Common` | [Versionamento](./versioning.md#keys) |
 | CurrentVers | `CS` | [Cliente/Servidor](./client-server.md#currentvers) |
-| DatabaseToEmbedInClientMacFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#databasetoembedinclientmacfolder) |
-| DatabaseToEmbedInClientWinFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#databasetoembedinclientwinfolder) |
+| DatabaseToEmbedInClientMacFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
+| DatabaseToEmbedInClientWinFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#clients) |
 | DataFilePath | `BuildApp` | [Geral](./general.md#datafilepath) |
-| EvaluationMode | `Licenses` | [Licenças e assinatura](./licenses-signature.md#evaluationmode) |
+| EvaluationMode | `Licenses` | [Licenças e assinatura](./licenses-signature.md#licenses) |
 | HardLink | `CS` | [Cliente/Servidor](./client-server.md#hardlink) |
 | HideAdministrationMenuItem | `CS` | [Cliente/Servidor](./client-server.md#hideadministrationmenuitem) |
 | HideDataExplorerMenuItem | `CS` | [Cliente/Servidor](./client-server.md#hidedataexplorermenuitem) |
@@ -131,48 +131,48 @@ As chaves de tipo array (como `ArrayLicenseWin` ou `ArrayExcludedPluginName`) co
 | IsOEM | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#isoem) |
 | LastDataPathLookup | `CS` | [Cliente/Servidor](./client-server.md#lastdatapathlookup) |
 | LastDataPathLookup | `RuntimeVL` | [RuntimeVL](./runtime-vl.md#lastdatapathlookup) |
-| MacCertificate | `SignApplication` | [Licenças e assinatura](./licenses-signature.md#maccertificate) |
+| MacCertificate | `SignApplication` | [Licenças e assinatura](./licenses-signature.md#macos-signature) |
 | MacCompiledDatabaseToWin | `CS` | [Cliente/Servidor](./client-server.md#maccompileddatabasetowin) |
 | MacCompiledDatabaseToWinIncludeIt | `CS` | [Cliente/Servidor](./client-server.md#maccompileddatabasetowinincludeit) |
-| MacSignature | `SignApplication` | [Licenças e assinatura](./licenses-signature.md#macsignature) |
+| MacSignature | `SignApplication` | [Licenças e assinatura](./licenses-signature.md#macos-signature) |
 | PackProject | `BuildApp` | [Geral](./general.md#packproject) |
 | PortNumber | `CS` | [Cliente/Servidor](./client-server.md#portnumber) |
 | RangeVersMax | `CS` | [Cliente/Servidor](./client-server.md#rangeversmax) |
 | RangeVersMin | `CS` | [Cliente/Servidor](./client-server.md#rangeversmin) |
-| RuntimeVLComment | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#comment) |
-| RuntimeVLCompanyName | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#companyname) |
-| RuntimeVLCopyright | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#copyright) |
-| RuntimeVLCreator | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#creator) |
-| RuntimeVLFileDescription | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#filedescription) |
-| RuntimeVLIconMacPath | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#runtimevliconmacpath) |
-| RuntimeVLIconWinPath | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#runtimevliconwinpath) |
-| RuntimeVLIncludeIt | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#runtimevlincludeit) |
-| RuntimeVLInternalName | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#internalname) |
-| RuntimeVLLegalTrademark | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#legaltrademark) |
-| RuntimeVLMacFolder | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#runtimevlmacfolder) |
-| RuntimeVLPrivateBuild | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#privatebuild) |
-| RuntimeVLSpecialBuild | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#specialbuild) |
-| RuntimeVLVersion | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#version) |
-| RuntimeVLWinFolder | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#runtimevlwinfolder) |
-| ServerComment | `Versioning/Server` | [Versionamento](./versioning.md#comment) |
-| ServerCompanyName | `Versioning/Server` | [Versionamento](./versioning.md#companyname) |
-| ServerCopyright | `Versioning/Server` | [Versionamento](./versioning.md#copyright) |
-| ServerCreator | `Versioning/Server` | [Versionamento](./versioning.md#creator) |
+| RuntimeVLComment | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLCompanyName | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLCopyright | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLCreator | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLFileDescription | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLIconMacPath | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#single-user-application-runtimevl) |
+| RuntimeVLIconWinPath | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#single-user-application-runtimevl) |
+| RuntimeVLIncludeIt | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#single-user-application-runtimevl) |
+| RuntimeVLInternalName | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLLegalTrademark | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLMacFolder | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#single-user-application-runtimevl) |
+| RuntimeVLPrivateBuild | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLSpecialBuild | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLVersion | `Versioning/RuntimeVL` | [Versionamento](./versioning.md#keys) |
+| RuntimeVLWinFolder | `SourcesFiles/RuntimeVL` | [Arquivos fonte](./source-files.md#single-user-application-runtimevl) |
+| ServerComment | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
+| ServerCompanyName | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
+| ServerCopyright | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
+| ServerCreator | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
 | ServerDataCollection | `CS` | [Cliente/Servidor](./client-server.md#serverdatacollection) |
 | ServerEmbedsProjectDirectoryFile | `CS` | [Cliente/Servidor](./client-server.md#serverembedsprojectdirectoryfile) |
-| ServerFileDescription | `Versioning/Server` | [Versionamento](./versioning.md#filedescription) |
-| ServerIconMacPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#servericonmacpath) |
-| ServerIconWinPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#servericonwinpath) |
-| ServerIncludeIt | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#serverincludeit) |
-| ServerInternalName | `Versioning/Server` | [Versionamento](./versioning.md#internalname) |
-| ServerLegalTrademark | `Versioning/Server` | [Versionamento](./versioning.md#legaltrademark) |
-| ServerMacFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#servermacfolder) |
-| ServerPrivateBuild | `Versioning/Server` | [Versionamento](./versioning.md#privatebuild) |
+| ServerFileDescription | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
+| ServerIconMacPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#server) |
+| ServerIconWinPath | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#server) |
+| ServerIncludeIt | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#server) |
+| ServerInternalName | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
+| ServerLegalTrademark | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
+| ServerMacFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#server) |
+| ServerPrivateBuild | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
 | ServerSelectionAllowed | `CS` | [Cliente/Servidor](./client-server.md#serverselectionallowed) |
-| ServerSpecialBuild | `Versioning/Server` | [Versionamento](./versioning.md#specialbuild) |
+| ServerSpecialBuild | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
 | ServerStructureFolderName | `CS` | [Cliente/Servidor](./client-server.md#serverstructurefoldername) |
-| ServerVersion | `Versioning/Server` | [Versionamento](./versioning.md#version) |
-| ServerWinFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#serverwinfolder) |
+| ServerVersion | `Versioning/Server` | [Versionamento](./versioning.md#keys) |
+| ServerWinFolder | `SourcesFiles/CS` | [Arquivos fonte](./source-files.md#server) |
 | ShareLocalResourcesOnWindowsClient | `CS` | [Cliente/Servidor](./client-server.md#sharelocalresourcesonwindowsclient) |
 | StartElevated | `AutoUpdate/CS/ClientUpdateWin` | [AutoUpdate](./auto-update.md#startelevated) |
 | StartElevated | `AutoUpdate/CS/Client` | [AutoUpdate](./auto-update.md#startelevated) |

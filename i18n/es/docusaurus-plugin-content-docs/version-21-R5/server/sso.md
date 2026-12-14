@@ -5,7 +5,7 @@ title: Autenticación única (SSO)
 
 4D Server le permite implementar soluciones de autenticación única (*Single Sign On* o *SSO*) en sus aplicaciones cliente-servidor en Windows.
 
-Implementing SSO in your 4D solutions will allow users to access the 4D application on Windows without needing to reenter their password when they are already logged into the Windows domain of their company (using Active Directory). Behind the scenes, the 4D Server application delegates the authentication to Active Directory and gets the Windows session login, which you can use to log the 4D user into the application by means of your standard login method.
+La implementación del inicio de sesión único (SSO) en sus soluciones 4D permitirá a los usuarios acceder a la aplicación 4D en Windows sin necesidad de volver a introducir su contraseña cuando ya hayan iniciado sesión en el dominio de Windows de su empresa (mediante Active Directory). Entre bastidores, la aplicación 4D Server delega la autenticación a Active Directory y obtiene los datos de inicio de sesión de Windows, que puede utilizar para que el usuario de 4D inicie sesión en la aplicación con su método de inicio de sesión habitual.
 
 ## Requisitos
 
@@ -51,7 +51,7 @@ En las aplicaciones 4D, se puede configurar el SPN:
 
 Cuando la funcionalidad SSO está activa, puede confiar en la autenticación basada en las credenciales de la sesión de Windows para abrir una sesión de usuario en 4D Server.
 
-Tenga en cuenta que la funcionalidad SSO solo ofrece un inicio de sesión autenticado; depende de usted transferir este inicio de sesión a su método de inicio de sesión estándar de 4D. Cuando una aplicación remota 4D intenta conectarse al servidor, hay que ejecutar el comando [`Current client authentication`](../commands/current-client-authentication), que devolverá el nombre de usuario, tal y como está definido en Active Directory. You can then pass this login to your own identification system (using the built-in user and groups, the LDAP commands, or any custom mechanism) to open the appropriate session for the remote user in your 4D application.
+Tenga en cuenta que la funcionalidad SSO solo ofrece un inicio de sesión autenticado; depende de usted transferir este inicio de sesión a su método de inicio de sesión estándar de 4D. Cuando una aplicación remota 4D intenta conectarse al servidor, hay que ejecutar el comando [`Current client authentication`](../commands/current-client-authentication), que devolverá el nombre de usuario, tal y como está definido en Active Directory. A continuación, puede pasar este inicio de sesión a su propio sistema de identificación (utilizando los usuarios y grupos integrados, los comandos LDAP, o cualquier mecanismo personalizado) para abrir la sesión apropiada para el usuario remoto en su aplicación 4D.
 
 Este principio se ilustra en el siguiente gráfico:
 
@@ -123,7 +123,7 @@ La siguiente tabla muestra los requisitos para utilizar la autenticación NTLM o
 
 :::note
 
-A valid syntax does not mean that the SPN declaration itself is correct; more specifically, if the SPN does not exist in the AD, [`Current client authentication`](../commands/current-client-authentication) returns empty strings.
+Una sintaxis válida no implica que la declaración SPN en sí sea correcta; más concretamente, si el SPN no existe en Active Directory, [`Current client authentication`](../commands/current-client-authentication) devuelve cadenas vacías.
 
 :::
 

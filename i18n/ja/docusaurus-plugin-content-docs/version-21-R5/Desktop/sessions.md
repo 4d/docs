@@ -42,7 +42,7 @@ title: デスクトップセッション
 
 :::
 
-### 効果
+### Usage
 
 セッションのデータを管理して共有するには、リモートユーザー側の `session` オブジェクトを使用します。
 
@@ -146,7 +146,7 @@ Session.setPrivileges("viewProducts")
 
 サーバー上では、全ての[ストアドプロシージャー](https://doc.4d.com/4Dv20/4D/20/Stored-Procedures.300-6330553.ja.html) は同じバーチャルユーザーセッションを共有します。
 
-### 効果
+### Usage
 
 ストアドプロシージャーセッションのすべてのプロセス間でデータを共有するには、[`Session.storage`](../API/SessionClass.md#storage) 共有オブジェクトを使用できます。
 
@@ -162,7 +162,7 @@ Session.setPrivileges("viewProducts")
 
 スタンドアロンセッションとは、4D をローカルに使用している際に実行されるシングルユーザーセッションのことです。
 
-### 効果
+### Usage
 
 スタンドアロンセッションでも、Web セッションと [OTP 共有](#sharing-a-remote-session-for-web-accesses)を使用することでクライアント/サーバーアプリケーションの開発とテストを行うことができます。スタンドアロンセッション内のコードでも、リモートセッションにおける `session` オブジェクトと同じように `session` オブジェクトを使用することができます。
 

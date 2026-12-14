@@ -57,7 +57,7 @@ Essas chaves definem opções para as [aplicações cliente/servidor](../Desktop
 
 **Valores**: True / False (padrão)
 
-Se True, uma aplicação cliente/servidor é gerada. O caminho do 4D Server deve ser definido com a chave [ServerWinFolder](./source-files.md#serverwinfolder) ou [ServerMacFolder](./source-files.md#servermacfolder).
+Se True, uma aplicação cliente/servidor é gerada. O caminho do 4D Server deve ser definido com a chave [ServerWinFolder](./source-files.md#server) ou [ServerMacFolder](./source-files.md#server).
 
 ### BuildCSUpgradeable
 

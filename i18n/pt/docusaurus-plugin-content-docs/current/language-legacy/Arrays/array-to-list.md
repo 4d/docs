@@ -1,4 +1,4 @@
-﻿---
+---
 id: array-to-list
 title: ARRAY TO LIST
 slug: /commands/array-to-list
@@ -40,7 +40,7 @@ O parâmetro opcional *itemRefs*, se especificado, deve ser um array numérico s
 
 * Este comando só lhe permite definir elementos de primeiro nível da lista.
 * Quando o utiliza como uma lista, este comando modifica a estrutura da aplicação (as listas se guardam no arquivo de estrutura), as modificações realizadas localmente se perdem quando se atualiza o arquivo de estrutura durante a produção.
-* Este comando não pode ser utilizado com uma lista de seleção em uma estrutura carrega em **apenas leitura,** como em um projeto ou componente .4dz
+* Este comando não pode ser utilizado com uma lista de seleção em uma estrutura carregada em **apenas leitura**, como em um projeto .4dz (que inclui [projetos remotos](../../Desktop/cs-overview.md)) ou um componente.
 
 Pode utilizar \[#current\_title para construir uma lista baseada nos elementos de um array. No entanto, para se livrar destas restrições e explorar por completo as listas de valores, lhe recomendamos utilizar os comandos do tema *Listas Hierárquicas*.
 

@@ -53,7 +53,7 @@ RB-1762-1
 
 日付フォーマットは、表示や印刷時に日付を表示する方法を制御します。データ入力の際は選択した表示フォーマットとは関係なく、YYYY/MM/DD 形式で日付を入力します。
 
-> Unlike [Alpha](#alpha-format) and [Number](#number-format) formats, display formats for dates must only be selected among the 4D built-in formats.
+> [文字フォ－マット](#文字フォ－マット) や [数値フォーマット](#数値フォーマット) と異なり、日付表示フォ－マットは4D の組み込みフォーマットの中から選択しなければなりません。
 
 利用可能な日付表示フォーマットは以下のとおりです:
 
@@ -319,7 +319,7 @@ RB-1762-1
 
 時間フォーマットは、表示や印刷時に時間を表示する方法を制御します。選択した表示フォーマットとは関係なく、データ入力の際は 24時間制の “HH:MM:SS” フォーマット、または 12時間制の “HH:MM:SS AM/PM” フォーマットで時間を入力します。
 
-> Unlike [Alpha](#alpha-format) and [Number](#number-format) formats, display formats for times must only be selected among the 4D built-in formats.
+> [文字フォ－マット](#文字フォ－マット) や [数値フォーマット](#数値フォーマット) と異なり、時間フォ－マットは4D の組み込みフォーマットの中から選択しなければなりません。
 
 次の表は、時間フィールドの表示フォーマットとそれぞれのフォーマットの例を示しています:
 

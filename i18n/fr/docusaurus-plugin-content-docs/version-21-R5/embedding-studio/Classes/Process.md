@@ -185,4 +185,4 @@ Ne l'activez que pour les recalculs volumineux, comme le calcul des vecteurs de 
 - [Embedder](Embedder.md)
 - [ProcessResult](ProcessResult.md)
 - [Phrase](Phrase.md)
-- [Limitation de débit](../RateLimit.md)
+- [Limitation de débit](../rateLimit.md)

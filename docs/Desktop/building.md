@@ -112,8 +112,8 @@ The *Contents* folder contains:
 * A *Resources* folder - any associated Resources are automatically copied into this folder. Any other components and/or plugins folders are not copied (a component cannot use plug-ins or other components).
 * An *Info.plist* file - this file is required to build [notarizeable and stapleable](#about-notarization) components for macOS (it is ignored on Windows). If an *Info.plist* file already [exists at the root of the component](../Extensions/develop-components.md#infoplist) it is merged, otherwise a default file is created. The following [Apple bundle keys](https://developer.apple.com/documentation/bundleresources/information-property-list) are prefilled:
   - `CFBundleDisplayName` and `CFBundleName` for the application name,
-  - `NSHumanReadableCopyright`, can be [set using an XML key](../BuildApplication/versioning.md#copyright).
-  - `CFBundleShortVersionString` and `CFBundleVersion` for the application version (x.x.x format, e.g. 1.0.5), can be [set using an XML key](../BuildApplication/versioning.md#version). 
+  - `NSHumanReadableCopyright`, can be [set using an XML key](../BuildApplication/versioning.md#keys).
+  - `CFBundleShortVersionString` and `CFBundleVersion` for the application version (x.x.x format, e.g. 1.0.5), can be [set using an XML key](../BuildApplication/versioning.md#keys). 
 
 
 ## Application page
@@ -540,7 +540,7 @@ An internet connection is required on the user machine at the first launch of th
 :::note Notes
 
 - The [`License info`](../commands/license-info) command allows you to know the application license type (*.attributes* collection) and its expiration date (*.expirationDate* object).
-- The BuildApplication [`EvaluationMode`](../BuildApplication/licenses-signature.md#evaluationmode) xml key allows you to manage evaluation versions.
+- The BuildApplication [`EvaluationMode`](../BuildApplication/licenses-signature.md#licenses) xml key allows you to manage evaluation versions.
 - The [`CHANGE LICENSES`](../commands/change-licenses) command does nothing when called from an evaluation version. 
 
 :::
@@ -548,7 +548,7 @@ An internet connection is required on the user machine at the first launch of th
 
 #### Application automatically embedding available licenses
 
-Select this option to build a ready-to-use application (stand-alone or client-server), embedding automatically available [deployment licenses](../Admin/licenses.md#deployment-licenses). This option corresponds to the [`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#automaticlicenseintegration) XML key. 
+Select this option to build a ready-to-use application (stand-alone or client-server), embedding automatically available [deployment licenses](../Admin/licenses.md#deployment-licenses). This option corresponds to the [`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#licenses) XML key. 
 
 When building the application, 4D will automatically integrate necessary license(s) found in the [Licenses folder](../commands/get-4d-folder#licenses-folder) of the machine. If several valid licenses are available, 4D will use the most appropriate, in the following order:
 

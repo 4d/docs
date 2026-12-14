@@ -26,7 +26,7 @@ Multi-user development is managed via standard **source control** repository too
 
 ### Development mode on 4D Server
 
-If you are a small-size development team and you do not want to use a source control tool, you can use the [**Development mode**](../Desktop/clientServer.md#development-mode) of 4D Server, allowing developers to work online on the same project with 4D in remote mode. Note that this alternative mode should be used in specific cases; using an organisation based upon source control tools (see above) is usually recommended. 
+If you are a small-size development team and you do not want to use a source control tool, you can use the [**Development mode**](../Desktop/cs-connect.md#development-mode) of 4D Server, allowing developers to work online on the same project with 4D in remote mode. Note that this alternative mode should be used in specific cases; using an organisation based upon source control tools (see above) is usually recommended. 
 
 
 
@@ -36,3 +36,15 @@ If you are a small-size development team and you do not want to use a source con
 Project files can be [compiled](compiler.md) and easily deployed. 4D allows you to create several types of application from your projects, including [web](WebServer/webServer.md) applications, [desktop](Desktop/building.md) applications (client/server or single-user), or [mobile applications](https://developer.4d.com/go-mobile/).
 
 Back end applications can be deployed using 4D Server, 4D, or [merged with 4D Volume Desktop](../Desktop/building.md).
+
+
+
+## 4D Server
+
+4D Server is the multi-user, cross-platform data and application server for 4D.
+
+With 4D Server, you can create and use multi-user projects and custom applications in a client/server architecture. The platform-independent client/server architecture seamlessly manages projects for both Windows and Macintosh 4D clients (4D in remote mode). 4D Server includes professional-strength development tools, full scalability, data security, and connectivity options for enterprise systems.
+
+4D Server provides a completely integrated architecture whereby both client and server use a single 4D application. 4D Server frees developers from the need to design separate front-end and back-end applications. In addition, 4D Server is a ["zero admin" server](../ServerWindow/overview.md). It is easy to install, use, and administer, and is extremely cost-effective.
+
+4D Server fills the gap between low-end file-sharing based systems and complex SQL-based RDBMS. Any 4D Server application smoothly interfaces with existing enterprise databases. 4D Server addresses the needs of workgroups in all size businesses.

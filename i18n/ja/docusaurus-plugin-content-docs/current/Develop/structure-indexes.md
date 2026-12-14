@@ -20,16 +20,19 @@ title: インデックス
 
 ## インデックスのタイプ
 
-4D では4種類のインデックスタイプを提供しています。そのいずれを選択するかは一般的に期待する結果と、フィールドに現れるデータに基づきます。各インデックスタイプの説明は以下の通りです:
+4D では4種類のインデックスタイプを提供しています。そのいずれを選択するかは一般的に期待する結果と、フィールドに現れるデータに基づきます。 There are several main types of indexes:
 
-- **標準インデックス:** これは1つのフィールドで構成されるインデックスで、標準のデータベース処理 (検索や並び替え) の速度を向上するために使用します。 4Dではさらにこのタイプのインデックスに対し、BツリーまたはクラスターBツリーを選択できます(ただしオブジェクトフィールドを除く)。
-- **複合インデックス:** このインデックスは、しばしばともに検索条件に使用される2つ以上のフィールドの合成値(例えば LastName+FirstName) を格納します。
+- **標準インデックス:** これは1つのフィールドで構成されるインデックスで、標準のデータベース処理 (検索や並び替え) の速度を向上するために使用します。
+- **Composite indexes:** These indexes store the combined values of two or more fields that are often searched for together, for example LastName+FirstName.
 - **キーワードインデックス:** このインデックスは文字、テキストおよびピクチャーフィールドでのみ使用できます。テキスト内部の検索を容易にする目的で使用されます。またピクチャーの場合は、ピクチャーに割り当てたキーワードで検索を行うために使用できます。
-- **ベクトルインデックス:** このインデックスは、[埋め込み](./field-properties.md#4dvectorクラス) を保存しているオブジェクトフィールドに対するAI ベースのクエリの速度を向上させるために設計されています。
+- **Object Standard indexes:** For Object type fields only. These indexes store all paths in object fields.
+- **Vector indexes**: For Object type fields only. These indexes are designed to accelerate AI-based queries on Object fields storing [embeddings](./field-properties.md#4dvector-class).
 
 ### 標準インデックス
 
-標準インデックスはデータベース処理の速度を向上する目的で使用されます(標準のインデックスは、キーワードインデックスや複合インデックスとは異なり、一般的なインデックスを参照します)。 4D は2つのタイプの標準インデックス、BツリーとクラスターBツリーを提供します。
+A standard index is intended to accelerate database operations (a *standard* index refers to a generic index as opposed to a *keyword* or *composite* index which is specialized).
+
+For standard indexes associated to scalar data, 4D offers two types of architectures: B-Tree and Cluster B-Tree.
 
 - **Bツリー:** 標準のBツリータイプインデックス。この汎用目的のインデックスはほとんどのインデックスの要件を満たします。
 - **クラスターBツリー:** クラスターを使用したBツリータイプのインデックス。このアーキテクチャーはインデックスに含まれるキーの量が少ない場合 (例えば同じ値がデータ中に繰り返し現れる場合) に有効です。
@@ -40,7 +43,7 @@ title: インデックス
 
 :::
 
-インデックスアーキテクチャーの選択を容易にするために、自動オプションを選択できます。この場合4D は自動でデータのタイプに応じインデックスのタイプを選択します。オブジェクト型のフィールドでは、選択できるオプションは**自動** オプションのみです(ただしそのフィールドに4D.Vector クラスを割り当てた場合を除く([以下参照](#ベクトルインデックス)))。この場合、**自動** オプションを使用すれば、全ての属性パスは自動的にインデックスされます。
+When you select an index for scalar data fields, 4D also provides the **Automatic** option. この場合4D は自動でデータのタイプに応じインデックスのタイプを選択します。
 
 ### 複合インデックス
 
@@ -50,15 +53,15 @@ title: インデックス
 
 ストラクチャーエディターでは、複合インデックスはインデックス作成ダイアログでのみ作成することができます。このダイアログボックスについては後述の“インデックスの作成”を参照してください。
 
-### キーワードインデックス
+### Keywords indexes
 
 キーワードインデックスは文字、テキスト、およびピクチャーフィールドに使用することができます。
 
 - 文字およびテキストフィールドにこのタイプのインデックスを割り当てると、フィールドに格納されたテキストは単語ごとにインデックス化されます。 1文字や2文字の単語も含め、すべての単語がインデックス化されます。このタイプのインデックスはテキストフィールドのキーワードによる検索速度を劇的に向上させます。  
   文字やテキストフィールドには標準のインデックスとキーワードインデックス両方を割り当てることができます (データがレコード内に保存されている場合)。 4D はコンテキストに応じて適切なインデックスを使用します。
 
-- ピクチャーフィールドにキーワードインデックスを使用すると、ピクチャーに割り当てられたキーワード (メタデータ) に対する検索が劇的に速くなります。警告: ピクチャーキーワードインデックスはIPTC/Keywordsタイプのメタデータを使用します。これらのタイプのメタデータは特にTIFFとJPEGでサポートされています (BMP、PNG、GIFではサポートされていません)。他のタイプのメタデータはインデックスでサポートされません。  
-  ピクチャーのキーワードインデックスは、ピクチャーフィールドが保存 (レコードが作成・更新される、ピクチャーが読み込まれるなど) されるたびにIPTC/Keywordsタイプのキーワードがあれば、4Dが自動で更新します。 IPTC/Keywords タイプのメタデータは、ピクチャー内にあるのが見つかったときに4D によって自動的にインデックス化されます(ピクチャーフィールドのインデックスに含めるために[`SET PICTURE METADATA`](../commands/set-picture-metadata) コマンドを呼び出す必要はありません)。
+- ピクチャーフィールドにキーワードインデックスを使用すると、ピクチャーに割り当てられたキーワード (メタデータ) に対する検索が劇的に速くなります。警告: ピクチャーキーワードインデックスはIPTC/Keywordsタイプのメタデータのみを使用します。これらのタイプのメタデータは特にTIFFとJPEGでサポートされています (BMP、PNG、GIFではサポートされていません)。他のタイプのメタデータはインデックスでサポートされません。  
+  ピクチャーのキーワードインデックスは、ピクチャーフィールドが保存 (レコードが作成・更新される、ピクチャーが読み込まれるなど) されるたびに 4Dが自動で更新します。 IPTC/Keywords タイプのメタデータは、ピクチャー内にあるのが見つかったときに4D によって自動的にインデックス化されます(ピクチャーフィールドのインデックスに含めるために[`SET PICTURE METADATA`](../commands/set-picture-metadata) コマンドを呼び出す必要はありません)。
 
 キーワードインデックスに含まれるキーワードのリストを取得するために[`DISTINCT VALUES`](../commands/distinct-values) コマンドを使用できます。
 
@@ -71,6 +74,16 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 
 この書式はすべてのクエリおよび並び替えコマンドで同様に動作します: [`QUERY BY FORMULA`](../commands/query-by-formula)、[`QUERY SELECTION`](../commands/query-selection)、[`ORDER BY`](../commands/order-by) 等。
 
+### オブジェクト標準インデックス
+
+The Object standard index is available for any Object type field, regardless of whether that field has a defined class or not. When it is selected, all attribute paths are automatically indexed.
+
+:::tip 関連したblog 記事
+
+[Object Standard: a Real Name for Object Field Indexes](http://blog.4d.com/object-standard-a-real-name-for-object-field-indexes)
+
+:::
+
 ### ベクトルインデックス
 
 ベクトルインデックスは、`4D.Vector` [クラス](./field-properties.md#4dvector-クラス)として設定されたオブジェクト型フィールドに対して割り当て可能です。この場合、以下のオプションが利用可能です:
@@ -80,9 +93,14 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 - **コサイン**: このベクトルインデックスは[コサイン類似度](../API/VectorClass.md#異なるベクトル計算を理解する) 計算に対して最適化されています。
 - **ドット**: このベクトルインデックスは[ドット類似度](../API/VectorClass.md#異なるベクトル計算を理解する) 計算に対して最適化されています。
 - **ユークリッド**: このベクトルインデックスは [ユークリッド距離](../API/VectorClass.md#異なるベクトル計算を理解する) 計算に対して最適化されています。
-- **自動**: 標準のオブジェクトインデックスタイプ([上記参照](#標準インデックス))。 Null ベクトルを管理したい場合にはこのインデックスタイプを選択できます。その場合、自動的に使用されます。
 
 ベクトルフィールドに対しては一つまた複数のインデックスタイプを割り当てることができ、実際の計算に応じて適切なインデックスが自動的に使用されます。ただし最適化のため、必要なインデックスタイプのみを選択することが推奨されます。
+
+:::tip
+
+Selecting the [**Object Standard**](#object-standard) index in addition to vector index(es) can significantly speed up processing, especially when the field contains null vectors.
+
+:::
 
 :::tip 関連したblog 記事
 
@@ -104,7 +122,7 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 
 インデックスリストを使用して、インデックスの主なプロパティを確認することができます:
 
-- **タイプ:** インデックスのタイプ。それぞれインデックスのタイプ(Bツリー、クラスターBツリー、キーワード、ユークリッド、コサイン、ドット) がそれぞれ異なるアイコンで表示されます。
+- **タイプ:** インデックスのタイプ。 Each type of index (Automatic, B-tree, Cluster B-tree, Keyword, Object Standard, Euclidean, Cosine, Dot) is depicted with a different icon.
 - **詳細:** インデックスのテーブルとフィールド。複合インデックスに対しては、リストにはインデックスに使用される全てのフィールドが含まれます。
 - **名前:** インデックスの名前。このプロパティは特にランゲージコマンドにおいて使用されます。この列をダブルクリックすることでインデックス名を変更または追加することができます。
 
@@ -121,13 +139,15 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 
 **標準のインデックス** を直接作成する:
 
-1. フィールドを選択し、**インスペクターパレット**の"インデックス"メニューから選択します。**または**  
-フィールドを右クリックし、コンテキストメニューの**インデックス>** サブメニューから選択します。
+1. フィールドを選択し、**インスペクターパレット**の"インデックス"メニューから選択します。  
+**OR**  
+Right-click on the field then select a value from the **Index>** submenu of the context menu.
 
 インデックス作成ダイアログボックスを使用して**複合インデックス** や他のタイプのインデックスを作成するためには:
 
-1. **Shift** キー(連続した選択)、あるいは**Ctrl** (Windows) または **Command** (macOS) ボタンを押しながら複数のフィールドを選択し、うち一つのフィールドを右クリックしてコンテキストメニューから**新規複合インデックス...** を選択します。**または**
-テーブルのコンテキストメニューから**新規インデックス...** を選択するか、ストラクチャーエディターツールバーのオブジェクト追加メニューを使用して、**インデックス** オプションを選択します。
+1. **Shift** キー(連続した選択)、あるいは**Ctrl** (Windows) または **Command** (macOS) ボタンを押しながら複数のフィールドを選択し、うち一つのフィールドを右クリックしてコンテキストメニューから**新規複合インデックス...** を選択します。  
+**OR**  
+Select the **New Index...** in the context menu of the table or select **Index** in the add objects menu of the [Structure editor toolbar](./structure-editor.md#toolbar).
 
 インデックス設定ダイアログが表示されます。
 
@@ -140,7 +160,7 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 - **タイプ:** 作成するインデックスのタイプを選択するメニュー。"自動"を選択すると、フィールドの内容に基づき、4D が自動でインデックスタイプを決定します。
 - **フィールドリスト:** このエリアで、インデックスに割り当てるフィールドを指定します。ストラクチャーエディターでフィールドを選択していると、あらかじめそのフィールドがこのリストに設定されます。
 
-インデックスにフィールドを追加するには **[+]** ボタンをクリックします。選択したテーブルのフィールドリストが表示され、インデックスに追加するフィールドを指定できます。
+インデックスにフィールドを追加するには **[+]** ボタンをクリックします。 Fields of the selected table that are compatible with the selected index type are listed so that you can choose the field to be added to the index.
 
 - 複合インデックスを作成するには、インデックスに含めるフィールドを複数選択します。フィールドリストが完成したら、矢印ボタンやドラッグ＆ドロップを使用してフィールドの並びを変更できます。
 - 主キーフィールドをもとに複合インデックスを作成する場合、フィールドの並び順が主キーとインデックスとで同じ順番になるようにしてください。
@@ -154,11 +174,13 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 
 利用しなくなったインデックスはいつでも削除できます。削除はストラクチャーエディター上で直接、または[インデックスリスト](#インデックスリスト) ウィンドウ上で行うことができます。
 
-ストラクチャーエディター内で標準インデックスを削除するには:
+ストラクチャーエディター内で標準インデックスを削除するには
 
-1. 削除するインデックスが割り当てられているフィールドを選択し、**インスペクターパレット** のインデックスメニューから**なし** を選択するか、**キーワードインデックス** オプションのチェックを外します(キーワードインデックスの場合)。
-**または**
-削除するインデックスが割り当てられているフィールド上で右クリックし、コンテキストメニューから**インデックス>** から**なし** を選択するか、**キーワード** オプションのチェックを外します。
+1. Right-click on the field associated with the index you want to delete, then uncheck the corresponding index name in the **Index>** submenu of the context menu.  
+**OR**  
+Double-click on the field associated with the index, then choose **None** in the Standard menu or uncheck the corresponding index option.
+
+Index associated with **Unique** fields cannot be deleted directly, you must first uncheck the **Unique** attribute for the field.
 
 複合インデックスの削除(と表示)は、リストインデックスウィンドウを通してのみ実行可能です。詳細は上記を参照してください。
 

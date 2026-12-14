@@ -39,7 +39,7 @@ Lorsque vous développez dans 4D, les fichiers de composants peuvent être stock
 
 Cette section décrit comment travailler avec des composants dans les environnements **4D** et **4D Server**. Dans les autres environnements, les composants sont gérés différemment :
 
-- dans [4D en mode distant](../Desktop/clientServer.md), les composants sont chargés par le serveur et envoyés à l'application distante.
+- dans [4D en mode distant](../Desktop/cs-overview.md), les composants sont chargés par le serveur et envoyés à l'application distante.
 - dans les applications fusionnées, les composants sont [inclus à l'étape de construction](../Desktop/building.md#plugins--components-page).
 
 :::
@@ -364,7 +364,7 @@ Le gestionnaire de dépendances lit le fichier `dependencies.json` de chaque com
 :::note Notes
 
 - Les fichiers `dependencies.json` sont ignorés dans les composants chargés depuis le dossier [**Components**](architecture.md#components).
-- You can retrieve the dependency list ordered for compilation using the [`Project dependencies`](../commands/project-dependencies) command.
+- Vous pouvez récupérer la liste des dépendances ordonnées en vue de la compilation en utilisant la commande [`Project dependencies`](../commands/project-dependencies).
 
 :::
 

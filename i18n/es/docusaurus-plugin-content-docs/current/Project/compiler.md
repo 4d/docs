@@ -426,3 +426,21 @@ El compilador Silicon es incremental, lo que significa que:
 
 - Durante la primera compilación, se compilan **todos los métodos 4D**. Este paso podría tomar un cierto tiempo. Sin embargo, sólo ocurre una vez.
 - Durante todas las compilaciones posteriores, sólo se procesan los métodos **nuevos o modificados**, lo que reduce drásticamente el tiempo de compilación.
+
+## Compilation from remote machines
+
+You can compile a 4D application from a [remote 4D client](../Desktop/cs-connect.md#standard-connection-dialog) when it is connected in [Development mode](../Desktop/cs-connect.md#development-mode). On the client side, the compilation interface and principles are the same as those of single-user versions. Compilation can be triggered either from the **Design** menu or the tool bar, or from the compiler window itself.
+
+Only one client machine can compile a project at a given time. Compilation by a client locks the feature for other remote machines. If another client machine attempts to compile the project at the same time, a warning message appears.
+
+While one client machine is carrying out a compilation, the other client machines can continue to work and to modify code or any other structural element. The compiled code and the interpreted code will then be different, which means that it will be necessary to recompile the project subsequently.
+
+The compiled code is sent in the project folder on the server gradually as compilation is carried out.
+
+On the client side, after completion of the operation, it is possible to restart the server in interpreted mode or in compiled mode using the corresponding commands in the **Run** menu. When a 4D remote machine requests the restarting of the server in compiled/interpreted, the [standard server shutdown dialog box](../server/exit.md) appears. When the server has been restarted, the client at the origin of the restarting operation is automatically connected again. On the server side, restarting in compiled/interpreted requires the use of the [standard open file dialog box](../GettingStarted/creating.md#options) (pop-up menu associated with the **Open** button).
+
+:::note
+
+It is not possible to **build a custom 4D application** (single-user or client/server) from a remote connection. The [Application builder](../BuildApplication/overview.md) is not available in this environment (the menu command is dimmed) and the [`BUILD APPLICATION`](../commands/build-application) command is not supported.
+
+:::

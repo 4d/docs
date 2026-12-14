@@ -67,8 +67,8 @@ OBJECT SET FLYOUT MODE(*; "myDrop"; Flyout automatic)
 ## 参照
 
 [OBJECT Get flyout mode](../commands/object-get-flyout-mode)  
-[ドロップダウンリスト](../FormObjects/dropdownList_Overview.md)  
-[フライアウトモード](../FormObjects/properties_Display.md#flyout-mode)
+[ドロップダウンリスト](../../FormObjects/dropdownList_Overview.md)  
+[フライアウトモード](../../FormObjects/properties_Display.md#flyout-mode)
 
 ## プロパティ
 

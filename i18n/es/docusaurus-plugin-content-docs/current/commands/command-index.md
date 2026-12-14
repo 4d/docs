@@ -880,11 +880,11 @@ title: Comandos por nombre
 [`Printing page`](../commands/printing-page)<br/>
 [`PROCESS 4D TAGS`](../commands/process-4d-tags)<br/>
 [`Process aborted`](../commands/process-aborted)<br/>
-[`Process activity`](../commands/process-activity) - **modificado 4D 20 R7**<br/>
-[`Process info`](../commands/process-info) - **nuevo 4D 20 R7**<br/>
-[`Process number`](../commands/process-number) - **modificado 4D 20 R7**<br/>
+[`Process activity`](../commands/process-activity) - **modified 4D 20 R7**<br/>
+[`Process info`](../commands/process-info) - **new 4D 20 R7**<br/>
+[`Process number`](../commands/process-number) - **modified 4D 20 R7**<br/>
 [`Process state`](../commands/process-state)<br/>
-[`Project dependencies`](../commands/project-dependencies) **nuevo 4D 21 R6**<br/>
+[`Project dependencies`](../commands/project-dependencies) **new 4D 21 R6**<br/>
 [`PUSH RECORD`](../commands/push-record)<br/>
 
 <a id="Q"><b>Q</b></a>

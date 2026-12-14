@@ -8,13 +8,13 @@ title: ドロップダウンリスト
 macOS においては、ドロップダウンリストは "ポップアップメニュー" とも呼ばれます。どちらの名前も同じタイプのオブジェクトを指します。 As the following example shows, the appearance of these objects can differ slightly according to the platform and the selected [flyout mode](./properties_Display.md#flyout-mode):
 
 - macOS with "pop-up" flyout mode:  
-  ![](../assets/en/FormObjects/dropdown-mac.png)
+![](../assets/en/FormObjects/dropdown-mac.png)
 
 - Windows with "pull-down" flyout mode ([FluentUI rendering](../FormEditor/forms.md#fluent-ui-rendering) required):  
-  ![](../assets/en/FormObjects/dropdown-windows.png)
+![](../assets/en/FormObjects/dropdown-windows.png)
 
 - Windows (Classic rendering):  
-  ![](../assets/en/FormObjects/dropdown-windows-classic.png)
+![](../assets/en/FormObjects/dropdown-windows-classic.png)
 
 ## ドロップダウンリストの種類
 

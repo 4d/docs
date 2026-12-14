@@ -185,4 +185,4 @@ Actívela solo para recálculos grandes, como el cálculo de los vectores de una
 - [Embedder](Embedder.md)
 - [ProcessResult](ProcessResult.md)
 - [Phrase](Phrase.md)
-- [Limitación de velocidad](../RateLimit.md)
+- [Limitación de velocidad](../rateLimit.md)

@@ -3,7 +3,7 @@ id: documentation
 title: Documentar un proyecto
 ---
 
-In application projects, you can document your methods, classes, and forms. La creación de documentación es especialmente apropiada para proyectos desarrollados por varios programadores y, en general, es una buena práctica de programación. La documentación puede contener una descripción de un elemento, así como cualquier información necesaria para entender cómo funciona el elemento en la aplicación.
+En los proyectos de aplicaciones, puede documentar sus métodos, clases y formularios. La creación de documentación es especialmente apropiada para proyectos desarrollados por varios programadores y, en general, es una buena práctica de programación. La documentación puede contener una descripción de un elemento, así como cualquier información necesaria para entender cómo funciona el elemento en la aplicación.
 
 Los siguientes elementos del proyecto aceptan la documentación:
 

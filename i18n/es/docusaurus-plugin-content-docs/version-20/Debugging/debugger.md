@@ -9,7 +9,7 @@ El depurador es útil cuando se necesita detectar errores o controlar la ejecuci
 
 :::note
 
-The debugger can only be called when your code **runs interpreted**. If you want to debug some code in a compiled application, you need to restart your project in interpreted mode beforehand.
+El depurador solo se puede activar cuando el código **se ejecuta en modo interpretado**. Si desea depurar algún código en una aplicación compilada, necesita reiniciar previamente su proyecto en modo interpretado.
 
 :::
 

@@ -116,7 +116,7 @@ Par exemple, si l’utilisateur clique sur le 3e onglet, 4D affichera la page 3 
 
 ## Actions standard prises en charge
 
-- [gotoPage](../Desktop-legacy/standard-actions.md#gotopage): Uses the selected tab number as described in [Goto Page action](#goto-page-action).
+- [gotoPage](../Desktop-legacy/standard-actions.md#gotopage) : Utilise le numéro d'onglet sélectionné tel que décrit dans [Goto page](#goto-page-action).
 
 Voir le [tableau de compatibilité des actions standard](../Desktop-legacy/standard-actions.md#supported-form-objects).
 

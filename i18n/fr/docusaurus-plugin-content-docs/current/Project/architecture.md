@@ -43,7 +43,7 @@ La hiérarchie du dossier Project se présente généralement comme suit :
 Le fichier de développement de projet, utilisé pour désigner et lancer le projet. Ce fichier peut être ouvert par :
 
 - 4D
-- 4D Server (lecture seule, voir [Ouvrir un projet distant](Desktop/clientServer.md#opening-a-remote-project))
+- 4D Server (read-only, see [Client connection](../Desktop/cs-connect.md#standard-connection-dialog))
 
 > Dans les projets 4D, le développement est réalisé avec 4D et le développement multi-utilisateurs est géré par des outils de contrôle de version. 4D Server peut ouvrir des fichiers .4DProject à des fins de test.
 

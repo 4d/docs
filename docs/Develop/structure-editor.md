@@ -111,7 +111,7 @@ To select:
 
 You can resize or move the table images in the Structure editor according to your requirements.
 
-**4D Server**: In [development mode](../Desktop/clientServer.md#development-mode), any modification in table images (resize, location...) is propagated to all developers in the Design environment.
+**4D Server**: In [development mode](../Desktop/cs-connect.md#development-mode), any modification in table images (resize, location...) is propagated to all developers in the Design environment.
 
 
 ### Scrolling the field list

@@ -59,8 +59,8 @@ $mode:=OBJECT Get flyout mode(*; "myDrop")
 ## See also 
 
 [OBJECT SET FLYOUT MODE](../commands/object-set-flyout-mode)  
-[Drop-down List](../FormObjects/dropdownList_Overview.md)  
-[Flyout mode](../FormObjects/properties_Display.md#flyout-mode)
+[Drop-down List](../../FormObjects/dropdownList_Overview.md)  
+[Flyout mode](../../FormObjects/properties_Display.md#flyout-mode)
 
 
 ## Properties

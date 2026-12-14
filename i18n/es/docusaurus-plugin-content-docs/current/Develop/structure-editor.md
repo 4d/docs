@@ -105,7 +105,7 @@ Para seleccionar:
 
 Puede cambiar el tamaño o mover las imágenes de la tabla en el editor de estructuras de acuerdo con sus necesidades.
 
-**4D Server**: en [modo desarrollo](../Desktop/clientServer.md#development-mode), cualquier modificación en las imágenes de las tablas (cambio de tamaño, ubicación...) se propaga a todos los desarrolladores en el entorno Diseño.
+**4D Server**: en [modo desarrollo](../Desktop/cs-connect.md#development-mode), cualquier modificación en las imágenes de las tablas (cambio de tamaño, ubicación...) se propaga a todos los desarrolladores en el entorno Diseño.
 
 ### Desplazarse por la lista de campos
 
@@ -225,7 +225,7 @@ Se pueden definir las siguientes propiedades:
 Para cambiar el formato de visualización de la imagen, seleccione un valor en el menú de formatos de imagen. Los formatos que se ofrecen son los formatos de visualización de imágenes estándar de 4D.
 Para eliminar una imagen personalizada, haga clic en el botón **Limpiar** o haga clic derecho en el área de vista previa y seleccione **Limpiar** del menú contextual.
 - **Color de fondo:** puede cambiar el color usado para el fondo de la ventana del editor. Para ello, haga clic en el área de selección de colores y elija un color en el menú de selección.
-- **Default Font:** To change the default font used for table and field names, choose a value from this menu. You can also use the Size menu to change the default font size.
+- **Fuente por defecto:** para cambiar la fuente predeterminada utilizada para los nombres de las tablas y de campos, elija un valor de este menú. También puede utilizar el menú Tamaño para cambiar el tamaño de fuente predeterminado.
 
 ## Buscar en la estructura
 

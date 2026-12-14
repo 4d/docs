@@ -13,7 +13,7 @@ Este comando jerárquico cuenta con submenús que se pueden utilizar para [crear
 
 ### Abrir.../Abrir Reciente
 
-Estos comandos se pueden utilizar para [abrir un proyecto con 4D Server](../Desktop/clientServer.md#opening-a-remote-project). El comando **Abrir recientes>** muestra un submenú con la lista de proyectos que 4D Server ha abierto recientemente. Para restablecer este menú, seleccione el comando **Limpiar menú**.
+Estos comandos se pueden utilizar para [abrir un proyecto con 4D Server](../Desktop/cs-connect.md#standard-connection-dialog). El comando **Abrir recientes>** muestra un submenú con la lista de proyectos que 4D Server ha abierto recientemente. Para restablecer este menú, seleccione el comando **Limpiar menú**.
 
 ### Cerrar el proyecto...
 

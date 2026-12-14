@@ -88,7 +88,7 @@ Si es True, se genera una estructura compilada.
 
 Si es True, se genera una aplicación autónoma fusionada con 4D Volume Desktop.
 
-La ruta de 4D Volume Desktop debe definirse mediante la llave [RuntimeVLWinFolder](./source-files.md#runtimevlwinfolder) o [RuntimeVLMacFolder](./source-files.md#runtimevlmacfolder) (según la plataforma de generación). Si la ruta falta o no es válida, se devuelve un error y se detiene la generación.
+La ruta de 4D Volume Desktop debe definirse mediante la llave [RuntimeVLWinFolder](./source-files.md#aplicación-monopuesto-runtimevl) o [RuntimeVLMacFolder](./source-files.md#aplicación-monopuesto-runtimevl) (según la plataforma de generación). Si la ruta falta o no es válida, se devuelve un error y se detiene la generación.
 
 ### IncludeAssociatedFolders
 

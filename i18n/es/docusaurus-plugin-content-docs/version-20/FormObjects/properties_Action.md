@@ -19,9 +19,9 @@ Para más información, consulte [Arrastrar y soltar](https://doc.4d.com/4Dv18/4
 
 #### Gramática JSON
 
-| Nombre   | Tipos de datos | Valores posibles                                                                                                                                          |
-| -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| dragging | text           | "none" (default), "custom" (excluding plug-in area), "automatic" (excluding button and list box) |
+| Nombre   | Tipos de datos | Valores posibles                                                                                                                                                                        |
+| -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| dragging | text           | "ninguno" (por defecto), "personalizado" (excluyendo el área de plugins), "automático" (excluyendo los botones y los list box) |
 
 #### Objetos soportados
 
@@ -47,9 +47,9 @@ Para más información, consulte [Arrastrar y soltar](https://doc.4d.com/4Dv18/4
 
 #### Gramática JSON
 
-| Nombre   | Tipos de datos | Valores posibles                                                                                                                                          |
-| -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| dropping | text           | "none" (default), "custom" (excluding plug-in area), "automatic" (excluding button and list box) |
+| Nombre   | Tipos de datos | Valores posibles                                                                                                                                                                        |
+| -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| dropping | text           | "ninguno" (por defecto), "personalizado" (excluyendo el área de plugins), "automático" (excluyendo los botones y los list box) |
 
 #### Objetos soportados
 

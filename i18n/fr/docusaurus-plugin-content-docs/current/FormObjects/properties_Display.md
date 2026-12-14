@@ -173,7 +173,7 @@ Vous pouvez modifier le mode à l'exécution à l'aide de la commande [`OBJECT S
 
 :::tip Article(s) de blog sur le sujet
 
-[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+[Listes déroulantes modernes : choisissez le mode de déroulement et personnalisez chaque élément]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
 
 :::
 

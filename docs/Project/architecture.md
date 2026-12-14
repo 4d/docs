@@ -45,7 +45,7 @@ The Project folder typically contains the following hierarchy:
 Project development file, used to designate and launch the project. This file can be opened by:
 
 - 4D
-- 4D Server (read-only, see [Opening a remote project](Desktop/clientServer.md#opening-a-remote-project))
+- 4D Server (read-only, see [Client connection](../Desktop/cs-connect.md#standard-connection-dialog))
 
 > In 4D projects, development is done with 4D and multi-user development is managed through source control tools. 4D Server can open .4DProject files for testing purposes.
 

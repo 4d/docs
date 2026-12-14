@@ -25,7 +25,7 @@ title: Text
 
 選択テキストの線を太くし、濃く見えるようにします。
 
-You can set this property using the [OBJECT SET FONT STYLE](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-FONT-STYLE.301-7487832.en.html) command.
+このプロパティは[**OBJECT SET FONT STYLE**](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-FONT-STYLE.301-7487832.ja.html) コマンドを使用しても設定することができます。
 
 > これは通常のテキストです。<br/>これは通常のテキストです。<br/>
 > **これは太字のテキストです。**
@@ -58,7 +58,7 @@ You can set this property using the [OBJECT SET FONT STYLE](https://doc.4d.com/4
 
 選択テキストの線を右斜めに傾けます。
 
-You can also set this property via the [OBJECT SET FONT STYLE](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-FONT-STYLE.301-7487832.en.html) command.
+このプロパティは[**OBJECT SET FONT STYLE**](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-FONT-STYLE.301-7487832.ja.html) コマンドを使用しても設定することができます。
 
 > これは通常のテキストです。<br/>*これはイタリックのテキストです。*
 
@@ -168,7 +168,7 @@ You can also set this property via the [OBJECT SET FONT STYLE](https://doc.4d.co
 - *フォントファミリー:* "times", "courier", "arial" などのフォントファミリーの名称。
 - *総称ファミリー:* "serif", "sans-serif", "cursive", "fantasy", "monospace" などの汎用ファミリーの名称。
 
-You can set this using the [OBJECT SET FONT](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-FONT.301-7487845.en.html) command.
+これは、[`OBJECT SET FONT`](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-FONT.301-7487845.ja.html) コマンドを使用しても設定することができます。
 
 #### JSON 文法
 
@@ -236,7 +236,7 @@ You can set this using the [OBJECT SET FONT](https://doc.4d.com/4Dv20/4D/20.6/OB
 - 16進数値 - 例: "#ff0000"
 - RGB値 - 例: "rgb(255,0,0)"
 
-You can also set this property using the [OBJECT SET RGB COLORS](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-RGB-COLORS.301-7487843.en.html) command.
+このプロパティは[`OBJECT SET RGB COLORS`](https://doc.4d.com/4Dv20/4D/20.6/OBJECT-SET-RGB-COLORS.301-7487843.ja.html) コマンドを使用しても設定することができます。
 
 #### JSON 文法
 

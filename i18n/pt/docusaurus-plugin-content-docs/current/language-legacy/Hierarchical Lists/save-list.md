@@ -1,4 +1,4 @@
-﻿---
+---
 id: save-list
 title: SAVE LIST
 slug: /commands/save-list
@@ -32,7 +32,7 @@ displayed_sidebar: docs
 
 Seus conteúdos são substituídos se houver uma lista com o mesmo nome.
 
-**Nota**: este comando não pode ser usado em uma estrutura carregada em **apenas leitura**, como num projeto .4dz ou em um componente.
+**Nota**: este comando não pode ser usado em uma estrutura carregada em **apenas leitura**, como num projeto .4dz (que inclui [projetos remotos](../../Desktop/cs-overview.md)) ou em um componente.
 
 ## Ver também 
 

@@ -111,7 +111,7 @@ Para selecionar:
 
 Você pode redimensionar ou mover as imagens das tabelas no editor de estrutura conforme necessário.
 
-**4D Server**: No [modo de desenvolvimento](../Desktop/clientServer.md#development-mode), qualquer modificação nas imagens das tabelas (redimensionamento, localização...) é propagada para todos os desenvolvedores no ambiente Design.
+**4D Server**: No [modo de desenvolvimento](../Desktop/cs-connect.md#development-mode), qualquer modificação nas imagens das tabelas (redimensionamento, localização...) é propagada para todos os desenvolvedores no ambiente Design.
 
 
 ### Rolando a lista de campos

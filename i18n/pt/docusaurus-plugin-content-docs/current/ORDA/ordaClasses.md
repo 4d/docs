@@ -958,11 +958,6 @@ exposed Function <functionName>
 ```
 
 ```4d
-// declara uma função MCP exposta
-exposed mcp Function <functionName>
-```
-
-```4d
 // declare an exposed alias
 exposed Alias <attributeName> <targetPath>   
 ```
@@ -1252,4 +1247,5 @@ Function mcpGrant($user : Text; $password : Text; $clientId : Text) : Variant
 	End if
 	return {roles: $account.role; userName: $account.login}
 ```
+
 

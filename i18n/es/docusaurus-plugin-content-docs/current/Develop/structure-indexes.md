@@ -20,16 +20,19 @@ Los campos indexados se muestran en el tipo **negrita** en el editor de estructu
 
 ## Tipos de índices
 
-4D ofrece diferentes tipos de índices. La elección entre los diferentes tipos se basa generalmente en el resultado esperado y el tipo de datos presentes en el campo. Hay cuatro tipos principales de índices:
+4D ofrece diferentes tipos de índices. La elección entre los diferentes tipos se basa generalmente en el resultado esperado y el tipo de datos presentes en el campo. There are several main types of indexes:
 
-- **Índice estándar:** estos son índices de un solo campo utilizados para acelerar las operaciones estándar de bases de datos (búsquedas y ordenes). 4D le permite elegir la arquitectura interna de este tipo de índice (excepto los campos de objetos): B-Tree o Cluster B-Tree.
-- **Índice compuesto:** este índice almacena los valores combinados de dos o más campos que a menudo se buscan juntos, por ejemplo Apellido+Nombre.
+- **Índice estándar:** estos son índices de un solo campo utilizados para acelerar las operaciones estándar de bases de datos (búsquedas y ordenes).
+- **Composite indexes:** These indexes store the combined values of two or more fields that are often searched for together, for example LastName+FirstName.
 - **Índice de palabras clave:** estos índices solo están disponibles para campos de tipo Alfa, Texto e Imagen. Su objetivo es facilitar la búsqueda rápida dentro del texto o, en el caso de las imágenes, entre las palabras clave asociadas a las imágenes.
-- **Índices vectoriales**: estos índices están diseñados para acelerar las consultas IA basadas en los campos objeto almacenando las [representaciones vectoriales](./field-properties.md#4dvector-class).
+- **Object Standard indexes:** For Object type fields only. These indexes store all paths in object fields.
+- **Vector indexes**: For Object type fields only. These indexes are designed to accelerate AI-based queries on Object fields storing [embeddings](./field-properties.md#4dvector-class).
 
 ### Índices estándar
 
-Un índice estándar está destinado a acelerar las operaciones de base de datos (un índice estándar se refiere a un índice genérico frente a una palabra clave o índice compuesto). 4D ofrece dos tipos de arquitecturas para índices estándar: B-Tree y Cluster B-Tree.
+A standard index is intended to accelerate database operations (a *standard* index refers to a generic index as opposed to a *keyword* or *composite* index which is specialized).
+
+For standard indexes associated to scalar data, 4D offers two types of architectures: B-Tree and Cluster B-Tree.
 
 - **B-Tree:** Índice de tipo B-Tree estándar. Este tipo de índice polivalente satisface la mayoría de los requisitos de indexación.
 - **B-Clúster B-Tree:** índice de tipo B-Tree usando clusters. Esta arquitectura es más eficiente cuando el índice no contiene un gran número de llaves, es decir, cuando los mismos valores ocurren frecuentemente en los datos.
@@ -40,8 +43,7 @@ Un índice B-Tree asociado a un campo de tipo Texto almacena los primeros 1024 c
 
 :::
 
-Cuando elige la arquitectura de índice, 4D también ofrece la opción Automática. En este caso, 4D selecciona automáticamente la arquitectura de acuerdo con el tipo de datos en cuestión.
-La opción **Automática** es la única opción disponible para campos de tipo Objeto, excepto si asoció una clase 4D.Vector al campo ([ver abajo](#vector-index)). De hecho, con la opción **Automático**, todas las rutas de atributos se indexan automáticamente.
+When you select an index for scalar data fields, 4D also provides the **Automatic** option. En este caso, 4D selecciona automáticamente la arquitectura de acuerdo con el tipo de datos en cuestión.
 
 ### Índices compuestos
 
@@ -51,7 +53,7 @@ Los índices compuestos almacenan los valores combinados de dos o más campos pa
 
 En el editor de estructuras, los índices compuestos solo se pueden crear usando el cuadro de diálogo de creación de índices. Para una descripción detallada de este cuadro de diálogo, consulte la sección "Crear un índice" a continuación.
 
-### Índice de palabras claves
+### Keywords indexes
 
 Puede utilizar un tipo específico de índice con los campos Alfa, Texto e Imagen: un índice de palabras claves.
 
@@ -72,6 +74,16 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 
 Esto funciona de la misma manera para todos los comandos de consulta y ordenación: [`QUERY BY FORMULA`](../commands/query-by-formula), [`QUERY SELECTION`](../commands/query-selection), [`ORDER BY`](../commands/order-by), etc.
 
+### Object Standard index
+
+The Object standard index is available for any Object type field, regardless of whether that field has a defined class or not. When it is selected, all attribute paths are automatically indexed.
+
+:::tip Entrada de blog relacionada
+
+[Object Standard: a Real Name for Object Field Indexes](http://blog.4d.com/object-standard-a-real-name-for-object-field-indexes)
+
+:::
+
 ### Índice vectorial
 
 Un índice vectorial puede asociarse a un campo de tipo Object asociado a una `[clase](./field-properties.md#4dvector-class) `4D.Vector\`. En este caso, están disponibles las siguientes opciones:
@@ -81,56 +93,61 @@ Un índice vectorial puede asociarse a un campo de tipo Object asociado a una `[
 - **Coseno**: el índice vectorial está optimizado para cálculos de [similitud coseno](../API/VectorClass.md#understanding-the-different-vector-computations).
 - **Dot**: el índice vectorial está optimizado para cálculos de [similitud dot](../API/VectorClass.md#understanding-the-different-vector-computations).
 - **Euclidiano**: el índice vectorial está optimizado para cálculos de [distancia euclidiana](../API/VectorClass.md#understanding-the-different-vector-computations).
-- **Automático**: tipo de índice de objeto estándar ([ver arriba](#standard-indexes)). You can select this index type to handle null vectors, it will be automatically used in this case.
 
-You can select one or more index types for your vector fields, the appropriate index will be automatically used depending on the actual computation. For optimization reasons, it is recommended to only select necessary index types.
+Puede seleccionar uno o más tipos de índice para sus campos vectoriales, el índice apropiado se utilizará automáticamente dependiendo del cálculo efectuado. Por motivos de optimización, se recomienda seleccionar únicamente los tipos de índice necesarios.
+
+:::tip
+
+Selecting the [**Object Standard**](#object-standard) index in addition to vector index(es) can significantly speed up processing, especially when the field contains null vectors.
+
+:::
 
 :::tip Entrada de blog relacionada
 
-[Vector Indexing in 4D: Faster Similarity Search for 4D.Vector Fields](http://blog.4d.com/vector-indexing-in-4d-faster-similarity-search-for-4d-vector-fields)
+[Indexación vectorial en 4D: búsqueda de similitud más rápida para campos vectoriales 4D](http://blog.4d.com/vector-indexing-in-4d-faster-similarity-search-for-4d-vector-fields)
 
 :::
 
 :::warning Limitación: índices vectoriales y transacciones
 
-Vector indexes are not compatible with [transaction processing](../Develop/transactions). When vector-indexed records are inserted, updated, or deleted within a transaction, the corresponding index changes are not committed or rolled back with the transaction. As a result, the vector index may become inconsistent with the database state after a rollback, and search results may not reflect the persisted data.
+Los índices vectoriales no son compatibles con el [procesamiento de transacciones](../Develop/transactions). Cuando los registros indexados por vector son insertados, actualizados o eliminados en una transacción, los cambios correspondientes en el índice no son validados ni anulados con la transacción. Como resultado, el índice vectorial puede volverse inconsistente con el estado de la base de datos después de una anulación, y los resultados de búsqueda pueden no reflejar los datos guardados.
 
 :::
 
 ## Lista de índices
 
-The ![](../assets/en/Develop/index-list.png) button of the toolbar in the Structure editor displays the Index List window. This window displays the list of all the indexes of the structure, regardless of their type:
+El botón ![](../assets/en/Develop/index-list.png) de la barra de herramientas en el editor de estructuras muestra la ventana Lista de índices. Esta ventana muestra la lista de todos los índices de la estructura, independientemente de su tipo:
 
 ![](../assets/en/Develop/index-window.png)
 
-The Index List can be used to view the main properties of the indexes:
+La lista de índices se puede utilizar para ver las propiedades principales de los índices:
 
-- **Tipo:** tipo de índice. Each type of index (B-tree, Cluster B-tree, Keyword, Euclidean, Cosine, Dot) is depicted with a different icon.
-- **Descripción:** tabla y campo(s) del índice. For a composite index, this list contains all the fields of the index.
-- **Nombre:** nombre del índice. This property is used in particular by the language commands. You can change or add an index name by double-clicking in this column.
+- **Tipo:** tipo de índice. Each type of index (Automatic, B-tree, Cluster B-tree, Keyword, Object Standard, Euclidean, Cosine, Dot) is depicted with a different icon.
+- **Descripción:** tabla y campo(s) del índice. Para un índice compuesto, esta lista contiene todos los campos del índice.
+- **Nombre:** nombre del índice. Esta propiedad se utiliza, sobre todo, en los comandos del lenguaje. Puede cambiar o añadir un nombre de índice haciendo doble clic en esta columna.
 
-The **[+]** button displays the index property dialog box and allows you to edit the selected index or to add a new index when no index was selected.  
-The **[-]** button deletes the selected index (a confirmation dialog box appears).  
-This button can be used more particularly to delete composite indexes.
+El botón **[+]** muestra el cuadro de diálogo de la propiedad de índice y le permite editar el índice seleccionado o agregar un nuevo índice cuando ningún índicen se seleccionó.  
+El botón **[-]** elimina el índice seleccionado (aparece un cuadro de diálogo de confirmación).  
+Este botón sirve, sobre todo, para eliminar índices compuestos.
 
-Two additional commands are available in the menu associated with the tool button (enabled when an index is selected:
+Dos comandos adicionales están disponibles en el menú asociado con el botón de la herramienta (activado cuando se selecciona un índice:
 
-- **Edit:** Displays the properties of the selected index in the index property dialog box (see next paragraph). This command has the same effect as double-clicking on a row of the list (except for in the name area).
-- **Rebuild:** Can be used to delete and rebuild the selected index. A confirmation dialog box appears when you select this command.
+- **Edición:** muestra las propiedades del índice seleccionado en el cuadro de diálogo de las propiedades del índice (ver el párrafo siguiente). Este comando tiene el mismo efecto que hacer doble clic en una línea de la lista (excepto en el área del nombre).
+- **Reconstruir:** se puede utilizar para eliminar y reconstruir el índice seleccionado. Al seleccionar este comando, aparece un cuadro de diálogo de confirmación.
 
 ## Creación de un índice
 
 Para crear directamente un **índice estándar**:
 
-1. Select a field then choose a value from the "Index" menu of the **Inspector palette**.
+1. Seleccione un campo y luego elija un valor en el menú "Index" de la **paleta Inspector**.  
 **OR**  
 Right-click on the field then select a value from the **Index>** submenu of the context menu.
 
-To create a **composite index** or any other type of index using the index creation dialog box:
+Para crear un **índice compuesto** o cualquier otro tipo de índice usando el cuadro de diálogo de creación de índice:
 
-1. Select several fields while holding down the **Shift** key (for adjacent selection) or **Ctrl** (Windows) or **Command** (macOS) button then right click on one of the fields and select **New Composite Index...** in the context menu.
+1. Seleccione varios campos mientras mantiene presionada la tecla **Mayús** (para selección adyacente) o **Ctrl** (Windows) o **Comando** (macOS), luego haga clic derecho en uno de los campos y seleccione **Nuevo índice compuesto. .** en el menú contextual.  
 **OR**  
-Select the **New Index...** in the context menu of the table or select **Index** in the add objects menu of the Structure editor tool bar.
+Select the **New Index...** in the context menu of the table or select **Index** in the add objects menu of the [Structure editor toolbar](./structure-editor.md#toolbar).
 
 A continuación, aparece el cuadro de diálogo de configuración del índice.
 
@@ -138,37 +155,39 @@ A continuación, aparece el cuadro de diálogo de configuración del índice.
 
 Contiene los siguientes elementos:
 
-- **Tabla:** lista de todas las tablas de la base de datos. Choose the table to which the index will belong from this menu.
+- **Tabla:** lista de todas las tablas de la base de datos. Seleccione en este menú la tabla a la que pertenecerá el índice asociado.
 - **Nombre:** campo para introducir el nombre del índice. Este nombre se utiliza en los comandos del lenguaje 4D.
-- **Type:** Selection menu for type of index to be created. If you keep the "Automatic" option, 4D will automatically choose the index type according to the contents of the field.
-- **List of Fields:** This area is used to specify the field(s) associated with the index. Puede contener un campo por defecto dependiendo de la selección actual en el editor.
+- **Tipo:** menú de selección del tipo de índice a crear. Si mantiene la opción "Automático", 4D elegirá automáticamente el tipo de índice de acuerdo con el contenido del campo.
+- **Lista de campos:** esta área se utiliza para especificar los campos asociados con el índice. Puede contener un campo por defecto dependiendo de la selección actual en el editor.
 
-To add a field to the index, click on the **[+]** button. The list of fields of the selected table is displayed so that you can indicate the field to be added to the index.
+Para agregar un campo al índice, haga clic en el botón **[+]**. Fields of the selected table that are compatible with the selected index type are listed so that you can choose the field to be added to the index.
 
-- If you want to create a composite index, add each field to be included in the index successively. Once the list is completed, you can reorder the fields using the arrow buttons or using drag and drop.
-- If you create a composite index based on primary key fields, make sure you put the fields in the same order in the primary key and in the index.
-- If you have chosen the “Keyword Index” type, only Alpha, Text, or Picture fields can be selected. Also in this case, you can include only one field in the index.
+- Si desea crear un índice compuesto, añada cada campo que se incluirá en el índice sucesivamente. Una vez completada la lista, puede reordenar los campos usando los botones de flecha o usando arrastrar y soltar.
+- Si crea un índice compuesto basado en los campos de la llave primaria, asegúrese de poner los campos en el mismo orden en la llave primaria y en el índice.
+- Si ha seleccionado el tipo de “Índice de palabras claves”, sólo se pueden seleccionar los campos Alpha, Texto o Imagen. También en este caso, solo puede incluir un campo en el índice.
 
-To delete a field from the index, select it in the list and click on the **[-]** button.
+Para eliminar un campo del índice, selecciónelo en la lista y haga clic en el botón **[-]**.
 
-Once the index has been configured, click on **OK** to generate the index.
+Una vez configurado el índice, haga clic en **OK** para generarlo.
 
 ## Eliminación de un índice en el editor de estructuras
 
-You can delete indexes that are no longer useful at any time. This can be carried out directly in the Structure editor or using the [Index List](#index-list) window.
+Puede eliminar índices que ya no son útiles. Esto se puede hacer directamente en el editor de estructura o mediante la ventana [Lista de índices](#index-list).
 
-To delete a standard index in the Structure editor:
+Para eliminar un índice estándar en el editor de estructuras
 
-1. Select the field associated with the index you want to delete, then choose the **None** or uncheck the **Keyword Index** option (for a keyword index) in the Index menu of the **Inspector palette**
+1. Right-click on the field associated with the index you want to delete, then uncheck the corresponding index name in the **Index>** submenu of the context menu.  
 **OR**  
-Right-click on the field associated with the index, then choose the **None** or uncheck the **Keywords** option from the **Index>** submenu of the context menu.
+Double-click on the field associated with the index, then choose **None** in the Standard menu or uncheck the corresponding index option.
 
-The deletion (and viewing) of a composite index can only be carried out from the List Index window, see above.
+Index associated with **Unique** fields cannot be deleted directly, you must first uncheck the **Unique** attribute for the field.
+
+La eliminación (y visualización) de un índice compuesto solo se puede efectuar desde la ventana Lista de índices, ver arriba.
 
 ## Reindexación de un campo
 
-You can reindex a field at any time; in other words, rebuild the index table(s) associated with it, in accordance with the data present. This can be useful in the case of application maintenance.
+Puede reindexar un campo en cualquier momento; en otras palabras, reconstruir la(s) tabla(s) de índices asociados a él, de acuerdo con los datos presentes. Esto puede resultar útil en el caso del mantenimiento de aplicaciones.
 
-Reindexing can be carried out using the **Rebuild** command in the [Index List](#index-list) window.
+La reindexación se puede llevar a cabo usando el comando **Rebuild** en la ventana [Lista de índices](#index-list).
 
-Note that modifying the [data language](../settings/database.md#text-comparison) or maintenance operations such as [compacting](../MSC/compact.md) will also cause the indexes to be rebuilt.
+Tenga en cuenta que modificar el [lenguaje de datos](../settings/database.md#text-comparison) o ciertas operaciones de mantenimiento como la  [compactación](../MSC/compact.md) también causará la reconstrucción de los índices.

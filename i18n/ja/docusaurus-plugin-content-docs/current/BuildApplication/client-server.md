@@ -57,7 +57,7 @@ keywords: ["BuildApplication", "XML key", "CS", "client/server"]
 
 **値**: True / False (デフォルト)
 
-True の場合、クライアント/サーバーアプリケーションがビルドされます。4D Server のパスは [ServerWinFolder](./source-files.md#serverwinfolder) または [ServerMacFolder](./source-files.md#servermacfolder) キーを使用して設定する必要があります。
+True の場合、クライアント/サーバーアプリケーションがビルドされます。4D Server のパスは [ServerWinFolder](./source-files.md#サーバー) または [ServerMacFolder](./source-files.md#サーバー) キーを使用して設定する必要があります。
 
 ### BuildCSUpgradeable
 

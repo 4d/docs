@@ -77,4 +77,4 @@ $r.resetTokens       // → "6m0s"
 
 - [Embedder](Embedder.md) — creates EmbedderResult instances
 - [ProcessResult](ProcessResult.md) — run-level report that accumulates EmbedderResult usage
-- [Rate Limiting](../RateLimit.md) — how the pipeline uses rate-limit fields for throttling and batch sizing
+- [Rate Limiting](../rateLimit.md) — how the pipeline uses rate-limit fields for throttling and batch sizing

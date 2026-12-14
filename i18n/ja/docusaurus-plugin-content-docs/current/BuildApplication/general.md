@@ -88,7 +88,7 @@ True の場合、コンパイル済みストラクチャーがビルドされま
 
 True の場合、4D Volume Desktop を組み込んだスタンドアロンアプリケーションがビルドされます。
 
-4D Volume Desktop へのパスは、(ビルドするプラットフォームに応じて) [RuntimeVLWinFolder](./source-files.md#runtimevlwinfolder) または [RuntimeVLMacFolder](./source-files.md#runtimevlmacfolder) キーを使用して設定する必要があります。パスが存在しないか無効な場合、エラーが返され、ビルドは中止されます。
+4D Volume Desktop へのパスは、(ビルドするプラットフォームに応じて) [RuntimeVLWinFolder](./source-files.md#シングルユーザーアプリケーション-runtimevl) または [RuntimeVLMacFolder](./source-files.md#シングルユーザーアプリケーション-runtimevl) キーを使用して設定する必要があります。パスが存在しないか無効な場合、エラーが返され、ビルドは中止されます。
 
 ### IncludeAssociatedFolders
 

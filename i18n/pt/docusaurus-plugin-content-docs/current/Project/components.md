@@ -3,7 +3,7 @@ id: components
 title: Dependências
 ---
 
-A [arquitetura dos projetos](../Project/architecture.md) 4D é modular. Você pode fornecer funcionalidades adicionais aos seus projetos 4D instalando [**componentes**](../Concepts/components.md) e [**plug-ins**](Concepts/plug-ins.md). Components are made of 4D code, while plug-ins can be [built using any language](../Extensions/develop-plug-ins.md).
+A [arquitetura dos projetos](../Project/architecture.md) 4D é modular. Você pode fornecer funcionalidades adicionais aos seus projetos 4D instalando [**componentes**](../Concepts/components.md) e [**plug-ins**](../Concepts/plug-ins.md). Components are made of 4D code, while plug-ins can be [built using any language](../Extensions/develop-plug-ins.md).
 
 You can [develop](../Extensions/develop-components.md) and [build](../Desktop/building.md) your own 4D components, or download public components proposed by 4D or the 4D community on the [**4D Corner platform**](https://corner.4d.com/).
 
@@ -31,15 +31,15 @@ A arquitetura da pasta "Contents" é recomendada para componentes, se você dese
 
 :::
 
-## Component Locations
+## Locais de componentes
 
 When developing in 4D, the component files can be transparently stored in your computer or located on an external GitHub or GitLab repository.
 
 :::note
 
-This section describes how to work with components in the **4D** and **4D Server** environments. Em outros ambientes, os componentes são geridos de forma diferente:
+Esta seção descreve como trabalhar com componentes nos ambientes **4D** e **4D Server**. Em outros ambientes, os componentes são geridos de forma diferente:
 
-- em [4D no modo remoto](../Desktop/clientServer.md), componentes são carregados pelo servidor e enviados para o aplicativo remoto.
+- em [4D no modo remoto](../Desktop/cs-overview.md), componentes são carregados pelo servidor e enviados para o aplicativo remoto.
 - em aplicações mescladas, componentes são [incluídos na etapa de compilação](../Desktop/building.md#plugins--components-page).
 
 :::
@@ -311,7 +311,7 @@ Eis alguns exemplos:
 
 Se você não especificar uma tag ou uma versão, 4D recupera automaticamente a "versão mais recente".
 
-The Dependency manager checks periodically if component updates are available on the Git hosting platform. Se uma nova versão estiver disponível para um componente, um indicador de atualização é então exibido para o componente na lista de dependências, [dependendo das configurações](#defining-a-dependency-version-range).
+O gerenciador de dependências verifica periodicamente se há atualizações de componentes disponíveis na plataforma de hospedagem Git. Se uma nova versão estiver disponível para um componente, um indicador de atualização é então exibido para o componente na lista de dependências, [dependendo das configurações](#defining-a-dependency-version-range).
 
 #### Nomeando convenções para tags de versão 4D
 
@@ -374,7 +374,7 @@ Um arquivo `dependency-lock.json` foi criado na pasta [`userPreferences`](archit
 
 Este arquivo registra informações como o estado das dependências, caminhos, urls, erros de carregamento, bem como outras informações. Pode ser útil para o gerenciamento de carregamentos de componentes ou solução de problemas.
 
-## Monitoring Project Dependencies {#monitoring-project-dependencies}
+## Monitorando dependências do projeto {#monitoring-project-dependencies}
 
 Em um projeto aberto, você pode adicionar, remover, atualizar e obter informações sobre dependências e seu status de carregamento atual no painel **Dependências**.
 
@@ -426,7 +426,7 @@ Estão disponíveis as seguintes etiquetas de status:
 - **Inactive**: a dependência não é carregada porque não é compatível com o projeto (por exemplo, o componente não é compilado para a plataforma atual).
 - **Duplicated**: a dependência não é carregada porque existe uma outra dependência com o mesmo nome no mesmo local (e é carregado).
 - **Disponível após a reinicialização**: A referência de dependência acabou de ser adicionada ou atualizada [usando a interface] (#monitoring-project-dependencies) e será carregada quando o aplicativo for reiniciado.
-- **Disponível após a reinicialização**: A referência de dependência acabou de ser adicionada ou atualizada [usando a interface] (#removing-a-dependency) e será carregada quando o aplicativo for reiniciado.
+- **Unloaded after restart**: A referência de dependência acabou de ser removida [usando a interface](#removing-a-dependency), ela será descarregada quando o aplicativo for reiniciado.
 - **Update available \<version\>**: A new version of the dependency matching your [component version configuration](#defining-a-dependency-version-range) has been detected.
 - **Refreshed after restart**: The [component version configuration](#defining-a-dependency-version-range) of the dependency has been modified, it will be adjusted at the next startup.
 - **Recent update**: A new version of the dependency has been loaded at startup.
@@ -559,7 +559,7 @@ The current dependency version is displayed on the right side of the dependency 
 
 #### Modifying the dependency version range
 
-In the "Edit the dependency" dialog box, edit the Dependency Rule menu and click **Apply**. You can modify the [version setting](#defining-a-dependency-version-range) for a listed dependency: select the dependency to modify and select **Edit the dependency...** from the contextual menu.
+Você pode modificar a configuração de versão para uma dependência listada: selecione a dependência a ser modificada e selecione **Editar a dependência...** no menu contextual. Na caixa de diálogo "Editar a dependência", edite o menu Regra de Dependência e clique em **Aplicar**.
 
 Modificar o intervalo de versão é útil, por exemplo, se você usar o recurso de atualização automática e deseja bloquear a dependência de um número de versão específico.
 
@@ -649,7 +649,7 @@ Em qualquer caso, independentemente do status atual da dependência, é feita um
 Quando você seleciona um comando de atualização:
 
 - uma caixa de diálogo é exibida e propõe **reiniciar o projeto**, para que as dependências atualizadas estejam imediatamente disponíveis. Em geral, recomenda-se reiniciar o projeto para avaliar as dependências atualizadas.
-- if you click **Later**, the update command is no longer available in the menu, meaning the action has been planned for the next startup.
+- se você clicar em **Mais tarde**, o comando de atualização não estará mais disponível no menu, o que significa que a ação foi planejada para a próxima inicialização.
 
 #### Atualização automática
 
@@ -704,8 +704,8 @@ Only primary dependencies declared in the [**dependencies.json**](#dependenciesj
 
 Se você confirmar a caixa de diálogo, a dependência [estado](#dependency-status) removida é automaticamente sinalizada "Unload after restart". Ele será descarregado quando o aplicativo for reiniciado.
 
-#### Dependency usage warnings
+#### Avisos de uso de dependência
 
-When you attempt to remove a primary dependency that is required by other dependencies in your project, you will be warned that the dependency is still in use. The system will display which other dependencies require it and prompt you to confirm the removal, as removing it may cause those dependent components to stop working properly.
+Quando você tenta remover uma dependência primária que é exigida por outras dependências em seu projeto, você será avisado de que a dependência ainda está em uso. O sistema exibirá quais outras dependências a exigem e solicitará que você confirme a remoção, pois removê-la pode fazer com que esses componentes dependentes parem de funcionar corretamente.
 
 

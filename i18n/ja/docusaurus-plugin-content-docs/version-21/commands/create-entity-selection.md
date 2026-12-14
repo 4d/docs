@@ -46,7 +46,7 @@ displayed_sidebar: docs
 
 :::info
 
-For performance reasons, in 4D single-user and 4D Server, the returned entity selection is directly connected to the current selection of *dsTable* (it is not a copy). Until the current selection is replaced, changes made to one are reflected in the other. For example, [`REDUCE SELECTION`](../commands-legacy/reduce-selection.md) shortens the entity selection, and [`.add()`](../API/EntitySelectionClass.md#add) on the entity selection adds the entity to the current selection. To get an independent entity selection, call [`.copy()`](../API/EntitySelectionClass.md#copy) on the result:
+パフォーマンス上の理由から、シングルユーザー版4D と4D Server においては、返されたエンティティセレクションは*dsTable* のカレントセレクションと直接連動しています(つまりコピーではありません)。カレントセレクションが置き換えられるまで、どちらかに加えられた変更はもう片方にも反映されます。例えば、[`REDUCE SELECTION`](../commands-legacy/reduce-selection.md) を使用した場合にはエンティティセレクションも短くなり、[`.add()`](../API/EntitySelectionClass.md#add) をエンティティセレクションに使用した場合にはカレントセレクションにもエンティティが持つレコードが追加されます。独立したエンティティセレクションを取得するためには、結果のエンティティセレクションに対して[`.copy()`](../API/EntitySelectionClass.md#copy) を呼び出してください:
 
 ```4d
 $es:=Create entity selection([Employee]).copy()

@@ -435,7 +435,6 @@ module.exports =
             "WebServer/preemptiveWeb"
           ]
         },
-        "WebServer/mcp-server",
         {
           type: "category",
           label: "REST API",
@@ -547,9 +546,17 @@ module.exports =
       },
       items: [
         {
-          type: "doc",
+          type: "category",
           label: "Client/Server",
-          id: "Desktop/clientServer"
+          link: {
+             type: "doc",
+             id: "Desktop/cs-overview"
+          },
+          items: [
+            "Desktop/cs-get-started",
+            "Desktop/cs-connect",
+            "Desktop/clientServer"
+          ]
         },
        {
           type: "doc",

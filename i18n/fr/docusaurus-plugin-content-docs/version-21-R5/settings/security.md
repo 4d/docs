@@ -29,7 +29,7 @@ L’intérêt de cette option est de simplifier les accès multiples à la base 
 
 - Si vous avez associé un mot de passe à l’utilisateur par défaut, une boîte de dialogue apparaît à l’ouverture de la base, les utilisateurs doivent uniquement saisir un mot de passe.
 - Si vous n’avez pas associé de mot de passe à l’utilisateur par défaut, aucune boîte de dialogue n’apparaît.  
-  **Note :** Vous pouvez « forcer » l'affichage de la boîte de dialogue d'identification de l'utilisateur lorsque le mode Utilisateur par défaut est activé, par exemple pour vous connecter en tant qu'Administrateur ou Super_Utilisateur. Pour cela, ouvrez (ou connectez-vous à) la base de données tout en maintenant la touche **Majuscule** enfoncée.
+**Note :** Vous pouvez « forcer » l'affichage de la boîte de dialogue d'identification de l'utilisateur lorsque le mode Utilisateur par défaut est activé, par exemple pour vous connecter en tant qu'Administrateur ou Super_Utilisateur. Pour cela, ouvrez (ou connectez-vous à) la base de données tout en maintenant la touche **Majuscule** enfoncée.
 
 #### Afficher les utilisateurs dans la fenêtre Mots de passe
 
@@ -52,10 +52,10 @@ Pour des raisons de sécurité, 4D restreint par défaut l’accès aux commande
 - **Activé pour tous** (par défaut) : L'accès aux commandes, fonctions et méthodes projets est limité pour tous les utilisateurs, y compris au Super Utilisateur et à l'Administrateur.
 
 - **Désactivé pour le Super Utilisateur et l'Administrateur** : Cette option accorde, uniquement au Super Utilisateur et à l'Administrateur, un accès complet aux commandes et méthodes 4D. Elle peut être utilisée pour définir un mode d'accès illimité aux commandes et méthodes tout en gardant le contrôle des actions effectuées. En phase de développement, ce mode peut être utilisé pour tester librement toutes les formules, les états, etc. En cours d'exploitation, il peut être utilisé pour mettre en oeuvre des solutions sécurisées permettant un accès temporaire à toutes les commandes et méthodes. Cela consiste à changer l'utilisateur (via la commande [`CHANGE CURRENT USER`](../commands/change-current-user)) avant d'appeler une boîte de dialogue ou de démarrer un process d'impression qui nécessite un accès complet aux commandes, puis à retourner à l'utilisateur d'origine lorsque l'opération spécifique est terminée.
-  **Note :** Si l'accès complet a été activé à l'aide de l'option précédente, cette option n'aura pas d'effet.
+**Note :** Si l'accès complet a été activé à l'aide de l'option précédente, cette option n'aura pas d'effet.
 
 - **Désactivé pour tous** : Cette option désactive le contrôle dans les formules. Lorsque cette option est cochée, les utilisateurs ont accès à l'ensemble des commandes, plug-ins et méthodes projets (à l'exception de ceux qui sont invisibles).
-  **Note :** Cette option est prioritaire sur la commande [`SET ALLOWED METHODS`](../commands/set-allowed-methods). Lorsqu'elle est cochée, cette commande ne fait rien.
+**Note :** Cette option est prioritaire sur la commande [`SET ALLOWED METHODS`](../commands/set-allowed-methods). Lorsqu'elle est cochée, cette commande ne fait rien.
 
 #### Autoriser les propriétés utilisateur
 

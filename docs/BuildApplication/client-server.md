@@ -57,7 +57,7 @@ These keys set options for [client/server applications](../Desktop/building.md#c
 
 **Values**: True / False (default)
 
-If True, a client/server application is built. The 4D Server path must be set using the [ServerWinFolder](./source-files.md#serverwinfolder) or [ServerMacFolder](./source-files.md#servermacfolder) key.
+If True, a client/server application is built. The 4D Server path must be set using the [ServerWinFolder](./source-files.md#server) or [ServerMacFolder](./source-files.md#server) key.
 
 ### BuildCSUpgradeable
 

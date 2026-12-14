@@ -77,4 +77,4 @@ $r.resetTokens       // → "6m0s"
 
 - [Embedder](Embedder.md) — EmbedderResult インスタンスを作成します
 - [ProcessResult](ProcessResult.md) — EmbedderResult の使用量を集計する、実行単位のレポートです
-- [レート制限](../RateLimit.md) — パイプラインがレート制限フィールドをどのようにスロットリングとバッチサイズの調整に使用するかを説明します
+- [レート制限](../rateLimit.md) — パイプラインがレート制限フィールドをどのようにスロットリングとバッチサイズの調整に使用するかを説明します

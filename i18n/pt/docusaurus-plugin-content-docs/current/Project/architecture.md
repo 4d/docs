@@ -43,7 +43,7 @@ A pasta Project contém normalmente a seguinte hierarquia:
 Arquivo de desenvolvimento do projeto, utilizado para designar e lançar o projeto. Esse arquivo pode ser aberto por:
 
 - 4D
-- 4D Server (sólo lectura, ver [Abrir un proyecto remoto](Desktop/clientServer.md#opening-a-remote-project))
+- 4D Server (sólo lectura, ver [Client connection](../Desktop/cs-connect.md#standard-connection-dialog))
 
 > <strong x-id="1">Nota:</strong> nos projetos 4D, o desenvolvimento se realiza com 4D Developer e o desenvolvimento multiusuários se gerencia através das ferramentas de controle de versão. 4D Server pode abrir arquivos .4DProject para fins de teste.
 

@@ -185,4 +185,4 @@ Enable it only for large recalculations, such as computing the vectors of a whol
 - [Embedder](Embedder.md)
 - [ProcessResult](ProcessResult.md)
 - [Phrase](Phrase.md)
-- [Rate Limiting](../RateLimit.md)
+- [Rate Limiting](../rateLimit.md)

@@ -109,20 +109,20 @@ XX はアプリケーションのバージョン番号を意味します。た�
 
 ## ファイルの保存
 
-4D でプロジェクトを開発するにあたって、ストラクチャー要素やメソッド、フォームの作成・変更・保存には 4D のビルトインエディターを利用することができます。 Modifications are saved to disk when you select a **Save** menu item, or when the editor's window loses or gets the focus.
+4D でプロジェクトを開発するにあたって、ストラクチャー要素やメソッド、フォームの作成・変更・保存には 4D のビルトインエディターを利用することができます。**保存** メニューを選択するか、エディターウィンドウがフォーカスを得た/失ったときに、編集内容がディスクに保存されます。
 
-このエディターの作業対象はディスク上のファイルなため、同じファイルが同時に編集されていたり削除されていたりといった場合には競合が発生します。 For example, if the same method is edited in a Code Editor window *and* in a text editor, saving both modifications will result in a conflict.
+このエディターの作業対象はディスク上のファイルなため、同じファイルが同時に編集されていたり削除されていたりといった場合には競合が発生します。たとえば、一つのメソッドをコードエディターで編集しつつ、*同時に* 標準のテキストエディターでも開いて変更した場合に競合が起こりえます。
 
 4D のフレームワークには同時アクセスを制御するためのファイルアクセスマネージャーが含まれています:
 
-- if an open file is read-only at the OS level, a locked icon is displayed in the editor:
+- 開かれたファイルがOS レベルで読み取り専用になっている場合、ロックされたアイコンがエディターに表示されます:
 ![](../assets/en/Project/lockicon.png)
 - 開かれているファイルが複数のアクセスによって同時編集を受けている場合、4D は保存時に警告ダイアログを表示します:
 
 ![](../assets/en/Project/projectReload.png)
 
-- **Yes**: discard editor changes and reload the modified version
-- **No**: save changes and overwrite the other version
-- **Cancel**: do not save
+- **はい**: 編集内容を破棄してリロードします
+- **いいえ**: 編集内容で上書き保存します
+- **キャンセル**: 保存しません
 
 この機能はすべてのビルトインエディター (ストラクチャー、フォーム、メソッド、設定、ツールボックス) において有効化されています).

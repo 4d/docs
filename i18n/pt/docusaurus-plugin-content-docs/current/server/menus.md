@@ -13,7 +13,7 @@ This hierarchical command has submenus that can be used to [create a project](..
 
 ### Open.../Open Recent
 
-These commands can be used to [open a project with 4D Server](../Desktop/clientServer.md#opening-a-remote-project). The **Open Recent>** command displays a submenu listing projects that have been opened recently by 4D Server. To reset this menu, choose the **Clear Menu** command.
+These commands can be used to [open a project with 4D Server](../Desktop/cs-connect.md#standard-connection-dialog). The **Open Recent>** command displays a submenu listing projects that have been opened recently by 4D Server. To reset this menu, choose the **Clear Menu** command.
 
 ### Close Project...
 
@@ -35,7 +35,7 @@ This command closes all the windows of the 4D Server application. Note that in t
 
 This command can be used to "force" the saving of data in the cache to the disk. By default, 4D Server automatically flushes the cache after a [time limit set in the Settings](../settings/database.md#database-cache-settings).
 
-### Página de Backup
+### Backup
 
 This command lets you launch a back-up of the project at any time. When you select this command, the following dialog box appears:
 
@@ -49,7 +49,7 @@ This command lets you launch a back-up of the project at any time. When you sele
 
 This command displays an open file dialog box so that you can select the archive to restore.
 
-### Salir
+### Quit
 
 This command lets you [close the 4D Server application](./exit.md).
 
@@ -59,7 +59,7 @@ Under macos, the **Quit** command is located in the **4D Server** menu (applicat
 
 :::
 
-## Editar
+## Edit
 
 The **Edit** menu of 4D Server includes standard copy/paste commands, the **Show Clipboard** command, etc.
 

@@ -164,7 +164,7 @@ Número de columnas que no se pueden mover durante la ejecución.
 
 ## Número de columnas
 
-Sets the length of the [column collection](#columns) of the list box.
+Define la longitud de la [colección de columnas](#columns) del list box.
 
 > Puede añadir o eliminar columnas dinámicamente por programación, utilizando comandos como [`LISTBOX INSERT COLUMN`](../commands/listbox-insert-column) o [`LISTBOX DELETE COLUMN`](../commands/listbox-delete-column).
 

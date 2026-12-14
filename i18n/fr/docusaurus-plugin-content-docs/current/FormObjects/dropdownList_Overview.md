@@ -8,13 +8,13 @@ Les listes déroulantes sont des objets de formulaire qui permettent à l'utilis
 Sous macOS, les listes déroulantes sont aussi parfois appelées "pop-up menu". Les deux noms font référence aux mêmes objets. Comme le montre l'exemple suivant, l'apparence de ces objets peut varier légèrement selon la plate-forme et le [mode de menu déroulant](./properties_Display.md#flyout-mode) sélectionné :
 
 - macOS avec le mode "pop-up" :  
-  ![](../assets/en/FormObjects/dropdown-mac.png)
+![](../assets/en/FormObjects/dropdown-mac.png)
 
 - Windows avec mode "pull-down" ([rendu FluentUI](../FormEditor/forms.md#fluent-ui-rendering) requis):  
-  ![](../assets/en/FormObjects/dropdown-windows.png)
+![](../assets/en/FormObjects/dropdown-windows.png)
 
 - Windows (rendu classic) :  
-  ![](../assets/en/FormObjects/dropdown-windows-classic.png)
+![](../assets/en/FormObjects/dropdown-windows-classic.png)
 
 ## Types de listes déroulantes
 
@@ -108,7 +108,7 @@ Au sein de la collection d'objets `values`, chaque élément peut être un objet
 
 :::tip Article(s) de blog sur le sujet
 
-[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+[Listes déroulantes modernes : choisissez le mode de déroulement et personnalisez chaque élément]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
 
 :::
 
@@ -271,7 +271,7 @@ Vous pouvez construire automatiquement une liste déroulante en utilisant une [a
 - Utilisation d'une action standard qui affiche une sous-liste d'éléments, par exemple `backgroundColor`. Cette fonctionnalité nécessite que :
   - une zone de texte stylée (zone [4D Write Pro](writeProArea_overview.md) ou [input](input_overview.md) avec propriété [multistyle](properties_Text.md#multi-style)) soit présente dans le formulaire comme cible de l'action standard.
   - la propriété [focusable](properties_Entry.md#focusable) n'est pas attribuée à la liste déroulante.
-    Lors de l'exécution, la liste déroulante affichera une liste automatique de valeurs, par exemple les couleurs d'arrière-plan. Vous pouvez remplacer cette liste automatique par une liste personnalisée en associant à l'objet une énumération dans laquelle chaque élément a lui-même été assigné à une action standard.
+Lors de l'exécution, la liste déroulante affichera une liste automatique de valeurs, par exemple les couleurs d'arrière-plan. Vous pouvez remplacer cette liste automatique par une liste personnalisée en associant à l'objet une énumération dans laquelle chaque élément a lui-même été assigné à une action standard.
 
 > Cette fonctionnalité ne peut pas être utilisée avec une liste déroulante hiérarchique.
 

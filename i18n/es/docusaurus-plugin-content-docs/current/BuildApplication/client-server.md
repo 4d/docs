@@ -57,7 +57,7 @@ Estas llaves definen opciones para las [aplicaciones cliente/servidor](../Deskto
 
 **Valores**: True / False (por defecto)
 
-Si es True, se genera una aplicación cliente/servidor. La ruta de 4D Server debe definirse mediante la llave [ServerWinFolder](./source-files.md#serverwinfolder) o [ServerMacFolder](./source-files.md#servermacfolder).
+Si es True, se genera una aplicación cliente/servidor. La ruta de 4D Server debe definirse mediante la llave [ServerWinFolder](./source-files.md#servidor) o [ServerMacFolder](./source-files.md#servidor).
 
 ### BuildCSUpgradeable
 

@@ -17,13 +17,13 @@ title: フォームオブジェクト
 4D フォームオブジェクトの追加や編集は次の方法でおこなえます:
 
 - **[フォームエディター](FormEditor/formEditor.md):** ツールバーからオブジェクトをフォーム上にドラッグ＆ドロップします。次に、プロパティリストでオブジェクトのプロパティを指定します。  
-See the [Building Forms](https://doc.4d.com/4Dv20/4D/20.2/Building-forms.200-6750076.en.html) chapter for more information.
+詳細な情報については[フォームの作成](https://doc.4d.com/4Dv20/4D/20.2/Building-forms.200-6750076.ja.html) の章を参照してください。
 
-- **4D language**: Commands from the [Objects (Forms)](https://doc.4d.com/4Dv20/4D/20.6/Objects-Forms.201-7486936.en.html) theme such as `OBJECT DUPLICATE` or `OBJECT SET FONT STYLE` allow to create and define form objects.
+- **4D ランゲージ**: `OBJECT DUPLICATE` や `OBJECT SET FONT STYLE` など、 [オブジェクト(フォーム)](https://doc.4d.com/4Dv20/4D/20.6/Objects-Forms.201-7486936.ja.html) テーマからのコマンドを使用するとフォームオブジェクトの作成・定義ができます。
 
-- **ダイナミックフォーム内の JSON コード:** JSON を使ってプロパティを定義します。 Use the [type](properties_Object.md#type) property to define the object type, then set its available properties.  See the [Dynamic Forms](https://doc.4d.com/4Dv20/4D/20.2/Dynamic-Forms.300-6750140.en.html) page for information.
+- **ダイナミックフォーム内の JSON コード:** JSON を使ってプロパティを定義します。 [type](properties_Object.md#type) プロパティでオブジェクトタイプを定義し、提供されている他のプロパティのうち必要なものを設定します。詳細については[ダイナミックフォーム](https://doc.4d.com/4Dv20/4D/20.2/Dynamic-Forms.300-6750140.ja.html) のページを参照してください。
 
-Example for a button object:```json
+ボタンオブジェクトの一例:```json
 	{
 		"type": "button", 
 		"style": "bevel", 

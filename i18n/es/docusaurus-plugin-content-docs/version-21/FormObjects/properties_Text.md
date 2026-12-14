@@ -286,7 +286,7 @@ Ubicación horizontal del texto dentro del área que lo contiene.
 
 :::note
 
-- "automatic" is not supported by [buttons](button_overview.md), [check boxes](checkbox_overview.md), and [radio buttons](radio_overview.md)
+- "automatic" no está soportado por los [botones](button_overview.md), [casillas de verificación](checkbox_overview.md) y [botones de radio](radio_overview.md)
 - "justify" sólo es compatible con las [entradas ](input_overview.md) y [áreas de texto](text.md)
 
 :::

@@ -102,19 +102,6 @@ If either quota is exceeded, the request is rejected with an **HTTP 429 Too Many
 
 If an output byte quota is exceeded while a response is being sent, the current request is interrupted. The preprocessing rules above apply to the next request in the same time window.
 
-### MCP requests
-
-Requests to the [MCP server](mcp-server.md) (`/mcp` URL) are Web server requests: they count in the server global quotas, and each MCP session counts as a session in the session quotas. Requests over a quota get the **HTTP 429 Too Many Requests** response before any 4D code runs, including authentication code.
-
-For example, to limit each session, including MCP sessions used by AI agents, to 30 requests per minute:
-
-```4d
-var $webServer : 4D.WebServer:=WEB Server
-$webServer.quotas.nbRequestsPerMinPerSession:=30
-```
-
-MCP sessions cannot get their own quotas: the session default quotas apply to every Web session alike, and [`Session.quotas`](../API/SessionClass.md#quotas) only holds the REST entity-set limits.
-
 ### Rate limiting responses
 
 Rate-limiting quotas use fixed time windows. When a quota is reached, subsequent requests are rejected until the current one-minute or one-hour window ends. The **HTTP 429 Too Many Requests** response includes a `Retry-After` header containing the time to wait before sending another request.
@@ -126,6 +113,12 @@ The input byte quotas apply to all data received for a request, including its he
 ## Quota values
 
 Quota limits must be positive integers. An *Undefined* value means that the quota is not configured and is not enforced. Setting a quota value to zero or a negative number raises an error, and the existing quota value remains unchanged.
+
+Para redefinir um valor de quota, passe *Null* na propriedade, por exemplo:
+
+```4d
+WEB Server.quotas.inBytesPerHour:=Null //resets the quota
+```
 
 Quota counters are stored in memory for each 4D Server instance and are not shared between multiple server instances.
 

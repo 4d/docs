@@ -20,16 +20,19 @@ Les champs indexés apparaissent en **gras** dans l'éditeur de structure.
 
 ## Types d'index
 
-4D propose différents types d'index. Le choix entre les différents types dépend généralement du résultat attendu et du type de données présentes dans le champ. Il existe quatre grands types d'index :
+4D propose différents types d'index. Le choix entre les différents types dépend généralement du résultat attendu et du type de données présentes dans le champ. Il existe plusieurs types d'index :
 
-- **Index standard :** il s'agit d'index à champ unique utilisés pour accélérer les opérations standard sur la base de données (recherches et tri). 4D vous permet de choisir l'architecture interne de ce type d'index (à l'exception des champs de type Objet) : B-Tree ou Cluster B-Tree.
-- **Index composés :** cet index stocke les valeurs combinées de deux champs ou plus qui font souvent l'objet de recherches conjointes, par exemple « Nom + Prénom ».
+- **Index standard :** il s'agit d'index à champ unique utilisés pour accélérer les opérations standard sur la base de données (recherches et tri).
+- **Index composite :** cet index stocke les valeurs combinées de deux champs ou plus qui font souvent l'objet de recherches conjointes, par exemple "Nom + Prénom".
 - **Index de mots-clés :** Ces index ne sont disponibles que pour les champs de type Alpha, Texte et Image. Ils ont pour but de faciliter la recherche rapide dans un texte ou, dans le cas des images, parmi les mots-clés associés à celles-ci.
-- **Index vectoriels** : ces index sont conçus pour accélérer les requêtes IA portant sur les champs objets stockant des [représentations vectorielles](./field-properties.md#4dvector-class) (ou *embeddings*).
+- **Index objet standard :** Pour les champs de type Objet uniquement. Ces index stockent tous les chemins d'accès dans les champs objet.
+- **Index vectoriel** : Pour les champs de type Objet uniquement. Ces index sont conçus pour accélérer les requêtes IA portant sur les champs objets stockant des [représentations vectorielles](./field-properties.md#4dvector-class) (ou *embeddings*).
 
 ### Index standard
 
-Un index standard a pour but d'accélérer les opérations sur la base de données (par "index standard", on entend un index générique, par opposition à un index par mot-clé ou à un index composite). 4D propose deux types d'architectures pour les index standard : B-Tree et Cluster B-Tree.
+Un index standard a pour but d'accélérer les opérations de base de données (par "index standard", on entend un index générique, par opposition à un index de mot-clé ou à un index composite).
+
+Pour les index standard associés à des données scalaires, 4D propose deux types d'architectures : B-Tree et Cluster B-Tree.
 
 - **B-Tree:** Index de type B-Tree standard. Ce type d'index polyvalent répond à la plupart des besoins en matière d'indexation.
 - **Cluster B-Tree:** index de type B-Tree utilisant des *clusters*, i.e. des grappes. Cette architecture est plus efficace lorsque l'index ne contient pas un grand nombre de clés, c'est-à-dire lorsque les mêmes valeurs apparaissent fréquemment dans les données.
@@ -40,8 +43,7 @@ Un index B-Tree associé à un champ de type Texte stocke les 1 024 premiers car
 
 :::
 
-Lorsque vous choisissez l'architecture d'index, 4D propose également l'option **Automatique**. Dans ce cas, 4D sélectionne automatiquement l'architecture en fonction du type de données concerné.
-L'option **Automatique** est la seule disponible pour les champs de type Objet, sauf si vous avez associé une classe 4D.Vector à ce champ ([voir ci-dessous](#vector-index)). En fait, avec l'option **Automatique**, tous les chemins d'accès aux attributs sont automatiquement indexés.
+Lorsque vous sélectionnez un index pour des champs de données scalaires, 4D propose également l'option **Automatique**. Dans ce cas, 4D sélectionne automatiquement l'architecture en fonction du type de données concerné.
 
 ### Indices composés
 
@@ -72,6 +74,16 @@ QUERY([PICTURES];[PICTURES]Photos %"cats")
 
 Cela fonctionne de la même manière pour toutes les commandes de recherhce et de tri : [`QUERY BY FORMULA`](../commands/query-by-formula), [`QUERY SELECTION`](../commands/query-selection), [`ORDER BY`](../commands/order-by), etc.
 
+### Index objet standard
+
+L'index objet standard est disponible pour tout champ de type Objet, que ce champ ait ou non une classe associée. Lorsque cette option est sélectionnée, tous les chemins d'accès des attributs sont automatiquement indexés.
+
+:::tip Article(s) de blog sur le sujet
+
+[Objet Standard : un vrai nom pour les index des champs objet](http://blog.4d.com/object-standard-a-real-name-for-object-field-indexes)
+
+:::
+
 ### Index vectoriels
 
 Un index vectoriel peut être associé à un champ de type Objet associé à une [classe](./field-properties.md#4dvector-class) `4D.Vector`. Dans ce cas, les options suivantes sont disponibles :
@@ -81,9 +93,14 @@ Un index vectoriel peut être associé à un champ de type Objet associé à une
 - **Cosine** : l'index vectoriel est optimisé pour les calculs de [similarité cosinus](../API/VectorClass.md#understanding-the-different-vector-computations).
 - **Dot** : l'index vectoriel est optimisé pour les calculs de [similarité par produit scalaire](../API/VectorClass.md#understanding-the-different-vector-computations).
 - **Euclidien** : l'index vectoriel est optimisé pour les calculs de [distance euclidienne](../API/VectorClass.md#understanding-the-different-vector-computations).
-- **Automatique** : type d'index d'objet standard ([voir ci-dessus](#standard-indexes)). Vous pouvez sélectionner ce type d'index pour gérer les vecteurs nuls ; il sera alors automatiquement utilisé.
 
 Vous pouvez sélectionner un ou plusieurs types d'indice pour vos champs vectoriels ; l'indice approprié sera automatiquement utilisé en fonction du calcul effectué. Pour des raisons d'optimisation, il est recommandé de ne sélectionner que les types d'index nécessaires.
+
+:::tip
+
+Sélectionner l'index [**Objet Standard**](#object-standard) en plus d'un ou plusieurs index vectoriel(s) peut accélérer considérablement les traitements, en particulier lorsque le champ contient des vecteurs nuls.
+
+:::
 
 :::tip Article(s) de blog sur le sujet
 
@@ -105,7 +122,7 @@ Le bouton ![](../assets/en/Develop/index-list.png) de la barre d'outils de l'éd
 
 La liste des index permet de consulter les principales propriétés des index :
 
-- **Type :** Type d'index. Chaque type d'index (B-tree, Cluster B-tree, Keyword, Euclidean, Cosinus, Dot) est représenté par une icône différente.
+- **Type :** Type d'index. Chaque type d'index (Automatiquec, B-tree, Cluster B-tree, Mots-clés, Objet Standard, Euclidean, Cosinus, Dot) est représenté par une icône différente.
 - **Description :** Table et champ(s) de l'index. Pour un index composé, cette liste contient tous les champs de l'index.
 - **Nom :** Nom de l'index. Cette propriété est notamment utilisée par les commandes du langage 4D. Vous pouvez modifier ou ajouter un nom d'index en double-cliquant dans cette colonne.
 
@@ -122,15 +139,15 @@ Deux commandes supplémentaires sont disponibles dans le menu associé au bouton
 
 Pour créer directement un **index standard** :
 
-1. Sélectionnez un champ, puis choisissez une valeur dans le menu "Index" de la **palette Inspecteur**.
+1. Sélectionnez un champ, puis choisissez une valeur dans le menu "Index" de la **palette Inspecteur**.  
 **OU**  
 Cliquez avec le bouton droit de la souris sur le champ, puis sélectionnez une valeur dans le sous-menu **Index>** du menu contextuel.
 
 Pour créer un **index composé** ou tout autre type d'index à l'aide de la boîte de dialogue de création d'index :
 
-1. Sélectionnez plusieurs champs en maintenant enfoncée la touche **Maj** (pour sélectionner des champs adjacents) ou la touche **Ctrl** (Windows) ou **Commande** (macOS), puis cliquez avec le bouton droit sur l'un des champs et sélectionnez **Nouvel index composite...** dans le menu contextuel.
+1. Sélectionnez plusieurs champs en maintenant enfoncée la touche **Maj** (pour sélectionner des champs adjacents) ou la touche **Ctrl** (Windows) ou **Commande** (macOS), puis cliquez avec le bouton droit sur l'un des champs et sélectionnez **Nouvel index composite...** dans le menu contextuel.  
 **OU**  
-Sélectionnez **Nouvel index...** dans le menu contextuel de la table ou sélectionnez **Index** dans le menu d'ajout d'objets de la barre d'outils de l'éditeur de structure.
+Sélectionnez **Nouvel index...** dans le menu contextuel de la table ou sélectionnez **Index** dans le menu d'ajout d'objets de la [barre d'outils de l'éditeur de structure](./structure-editor.md#toolbar).
 
 La boîte de dialogue de configuration de l'index s'affiche alors.
 
@@ -143,7 +160,7 @@ Elle contient les propriétés suivantes :
 - **Type :** Menu de sélection permettant de choisir le type d'index à créer. Si vous conservez l'option "Automatique", 4D choisira automatiquement le type d'index en fonction du contenu du champ.
 - **Liste des champs :** Cette zone permet de spécifier le ou les champ(s) associé(s) à l'index. Il peut contenir un champ par défaut, en fonction de la sélection actuelle dans l'éditeur.
 
-Pour ajouter un champ à l'index, cliquez sur le bouton **[+]**. La liste des champs de la table sélectionnée s'affiche afin que vous puissiez indiquer le champ à ajouter à l'index.
+Pour ajouter un champ à l'index, cliquez sur le bouton **[+]**. Les champs de la table sélectionnée compatibles avec le type d'index choisi sont listés afin que vous puissiez sélectionner le champ à ajouter à l'index.
 
 - Si vous souhaitez créer un index composite, ajoutez successivement chaque champ à inclure dans l'index. Une fois la liste complétée, vous pouvez réorganiser les champs à l'aide des boutons fléchés ou par glisser-déposer.
 - Si vous créez un index composite basé sur les champs de la clé primaire, veillez à ce que l'ordre des champs soit identique dans la clé primaire et dans l'index.
@@ -157,11 +174,13 @@ Une fois l'index configuré, cliquez sur **OK** pour le générer.
 
 Vous pouvez à tout moment supprimer les index qui ne vous sont plus utiles. Cette opération peut être effectuée directement dans l'éditeur de structure ou à l'aide de la fenêtre [Liste des index](#index-list).
 
-Pour supprimer un index standard dans l'éditeur de structure :
+Pour supprimer un index standard dans l'éditeur de Structure :
 
-1. Sélectionnez le champ associé à l'index que vous souhaitez supprimer, puis choisissez **Aucun** ou décochez l'option **Index des mots-clés** (pour un index de mots-clés) dans le menu Index de la **palette Inspecteur**
+1. Cliquez avec le bouton droit de la souris sur le champ associé à l'index que vous souhaitez supprimer, puis désélectionnez le nom de l'index correspondant dans le sous-menu **Index>** du menu contextuel.  
 **OU**  
-Cliquez avec le bouton droit de la souris sur le champ associé à l'index, puis sélectionnez **Aucun** ou décochez l'option **Mots-clés** dans le sous-menu **Index>** du menu contextuel.
+Double-cliquez sur le champ associé à l'index, puis sélectionnez **Aucun** dans le menu Standard ou désélectionnez l'option d'index correspondante.
+
+Les index associés à des champs **uniques** ne peuvent pas être supprimés directement ; vous devez d'abord désélectionner l'attribut **unique** des champs.
 
 La suppression (et la consultation) d'un index composite ne peut s'effectuer qu'à partir de la fenêtre Liste des index, voir ci-dessus.
 

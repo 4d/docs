@@ -114,6 +114,12 @@ The input byte quotas apply to all data received for a request, including its he
 
 Quota limits must be positive integers. An *Undefined* value means that the quota is not configured and is not enforced. Setting a quota value to zero or a negative number raises an error, and the existing quota value remains unchanged.
 
+Para redefinir um valor de quota, passe *Null* na propriedade, por exemplo:
+
+```4d
+WEB Server.quotas.inBytesPerHour:=Null //resets the quota
+```
+
 Quota counters are stored in memory for each 4D Server instance and are not shared between multiple server instances.
 
 ## Component Web servers

@@ -57,7 +57,7 @@ Ces clés définissent les options des [applications client/serveur](../Desktop/
 
 **Valeurs** : True / False (défaut)
 
-Si True, une application client/serveur est générée. Le chemin de 4D Server doit être défini à l'aide de la clé [ServerWinFolder](./source-files.md#serverwinfolder) ou [ServerMacFolder](./source-files.md#servermacfolder).
+Si True, une application client/serveur est générée. Le chemin de 4D Server doit être défini à l'aide de la clé [ServerWinFolder](./source-files.md#serveur) ou [ServerMacFolder](./source-files.md#serveur).
 
 ### BuildCSUpgradeable
 

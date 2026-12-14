@@ -88,7 +88,7 @@ Se True, uma estrutura compilada é gerada.
 
 Se True, uma aplicação autônoma fusionada com 4D Volume Desktop é gerada.
 
-O caminho do 4D Volume Desktop deve ser definido com a chave [RuntimeVLWinFolder](./source-files.md#runtimevlwinfolder) ou [RuntimeVLMacFolder](./source-files.md#runtimevlmacfolder) (dependendo da plataforma de geração). Se o caminho estiver ausente ou for inválido, um erro é retornado e a geração é interrompida.
+O caminho do 4D Volume Desktop deve ser definido com a chave [RuntimeVLWinFolder](./source-files.md#single-user-application-runtimevl) ou [RuntimeVLMacFolder](./source-files.md#single-user-application-runtimevl) (dependendo da plataforma de geração). Se o caminho estiver ausente ou for inválido, um erro é retornado e a geração é interrompida.
 
 ### IncludeAssociatedFolders
 

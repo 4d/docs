@@ -29,7 +29,7 @@ Les permissions contrôlent l'accès aux objets ou fonctions du datastore. Si vo
 
 ## Portée
 
-Les permissions s'appliquent aux **sessions Web et REST** : [les requêtes REST](../REST/gettingStarted.md), y compris les [pages Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), les sessions [`Open datastore`](../commands/open-datastore), les [sessions MCP](../WebServer/mcp-server.md) et le **code 4D exécuté dans un process Web**. Cela inclut les [fonctions exposées](./ordaClasses.md), les [gestionnaires de requêtes HTTP](../WebServer/http-request-handler.md), la méthode base [Sur connexion Web](../commands/on-web-connection-database-method), et tout le code qu'ils appellent. Par exemple, un appel à une fonction autorisée échoue malgré tout si la fonction lit une dataclass pour laquelle la session n'a pas de permission de lecture.
+Les permissions s'appliquent aux **sessions Web et REST** : les [requêtes REST](../REST/gettingStarted.md), y compris les [pages Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), les sessions [`Open datastore`](../commands/open-datastore) et le **code 4D exécuté dans un process Web**. Cela inclut les [fonctions exposées](./ordaClasses.md), les [gestionnaires de requêtes HTTP](../WebServer/http-request-handler.md), la méthode base [Sur connexion Web](../commands/on-web-connection-database-method), et tout le code qu'ils appellent. Par exemple, un appel à une fonction autorisée échoue malgré tout si la fonction lit une dataclass pour laquelle la session n'a pas de permission de lecture.
 
 :::info Exception
 
@@ -300,76 +300,76 @@ Dans Qodly Studio pour 4D, le mode de connexion peut être réglé en utilisant 
 
 ## Modes de restriction
 
-`restrictedByDefault` determines access to a [resource](#resources) when no [specific permission](#permissions) is defined:
+`restrictedByDefault` détermine l'accès à une [ressource](#resources) lorsqu'aucune [permission spécifique](#permissions) n'est définie :
 
-- **Unrestricted mode** (`restrictedByDefault: false`): Resources without defined permissions are accessible to all requests.
-- **Restricted mode** (`restrictedByDefault: true`): Resources without defined permissions are blocked. Access is granted explicitly, and the [permission inheritance rules](#inherited-permissions) still apply.
+- **Mode sans restriction** (`restrictedByDefault: false`) : les ressources pour lesquelles aucune permission n'a été définie sont accessibles à toutes les requêtes.
+- **Mode restreint** (`restrictedByDefault: true`) : les ressources pour lesquelles aucune permission n'a été définie sont verrouillées. L'accès doit être accordé de manière explicite, et les [règles d'héritage des permissions](#inherited-permissions) restent applicables.
 
 :::note Compatibilité
 
-- New projects set `restrictedByDefault` to `false` by default; see [recommended configurations](#recommended-configuration).
-- For projects converted from earlier releases, enabling access to Qodly Studio through the [One-click configuration dialog](https://developer.4d.com/qodly/4DQodlyPro/gettingStarted#one-click-configuration) adds `restrictedByDefault: true` to `roles.json`.
+- Les nouveaux projets définissent par défaut `restrictedByDefault` sur `false` ; voir la [configuration recommandée](#recommended-configuration).
+- Pour les projets convertis à partir de versions antérieures, l'activation de l'accès à Qodly Studio via la [boîte de dialogue de configuration en un clic](https://developer.4d.com/qodly/4DQodlyPro/gettingStarted#one-click-configuration) ajoute `restrictedByDefault: true` au fichier `roles.json`.
 
 :::
 
-### Restriction strategies
+### Stratégies de restriction
 
-#### Lock everything and open gradually
+#### Tout verrouiller et ouvrir progressivement
 
-Choose either restricted mode or a lock privilege to close access by default:
+Choisissez soit le mode restreint, soit un privilège de verrouillage pour limiter l'accès par défaut :
 
-|                              | Restricted mode                                                                                                                                                                                                                                                                                                                                            | Lock privilege                                                                                                                                     |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Setting                      | `"restrictedByDefault": true` (Qodly Studio: **Restrict Access By Default**)                                                                                                                                                                                                                                            | `"restrictedByDefault": false`, with every action on `ds` granted to a privilege that no session receives (for example, `none`) |
-| What is closed               | Every resource without a permission                                                                                                                                                                                                                                                                                                                        | Every resource that inherits datastore permissions                                                                                                 |
-| How to open                  | Grant permissions on the datastore, dataclasses, attributes, and functions                                                                                                                                                                                                                                                                                 | Grant permissions on dataclasses and functions to replace the lock                                                                                 |
-| If 4D drops an invalid entry | The resource stays closed                                                                                                                                                                                                                                                                                                                                  | The resource falls back to the lock and stays closed                                                                                               |
-| Important                    | Explicitly grant access to public resources, usually to `guest`, including the login function unless [force login](../REST/authUsers.md#force-login-mode) is used, and [HTTP request handlers](../WebServer/http-request-handler.md) called before login. In this mode, Qodly Studio's role review is currently incorrect. | Never assign the lock privilege to a role, including the administration role.                                                      |
+|                                   | Mode restreint                                                                                                                                                                                                                                                                                                                                        | Privilège de verrouillage                                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Réglage                           | `"restrictedByDefault": true` (Qodly Studio : **Accès restreint par défaut**)                                                                                                                                                                                                                                      | `"restrictedByDefault": false`, avec chaque action sur `ds` accordée à un privilège qu'aucune session ne reçoit (par exemple, `none`) |
+| Ce qui est fermé                  | Toute ressource sans permission                                                                                                                                                                                                                                                                                                                       | Toute ressource qui hérite des permissions du datastore                                                                                                  |
+| Comment ouvrir                    | Accorder des permission sur le datastore, les dataclasses, les attributs et les fonctions                                                                                                                                                                                                                                                             | Accorder des permissions sur les dataclasses et les fonctions pour remplacer le verrou                                                                   |
+| Si 4D rejette une entrée invalide | La ressource reste fermée                                                                                                                                                                                                                                                                                                                             | La ressource retourne à l'état verrouillé et reste fermée                                                                                                |
+| Important                         | Accordez explicitement l'accès aux ressources publiques, généralement à l'utilisateur `guest`, y compris la fonction de connexion sauf si le mode [*force login*](../REST/authUsers.md#force-login-mode) est utilisé, ainsi qu'aux [gestionnaires de requêtes HTTP](../WebServer/http-request-handler.md) appelés avant la connexion. | N'attribuez jamais le privilège de verrouillage à un rôle, y compris au rôle d'administration.                                           |
 
-Both approaches close access by default and follow the same inheritance and replacement rules. A lock privilege makes the lock visible in the editor; restricted mode requires no extra privilege.
+Ces deux approches bloquent l'accès par défaut et suivent les mêmes règles d'héritage et de remplacement. Un privilège de verrouillage rend le verrou visible dans l'éditeur ; le mode restreint ne nécessite aucun privilège supplémentaire.
 
-#### Open everything, restrict gradually
+#### Tout ouvrir et restreindre progressivement
 
-Set unrestricted mode (`"restrictedByDefault": false`), grant `guest` read access to `ds`, then restrict sensitive dataclasses with dataclass-level permissions.
+Activez le mode sans restriction (`"restrictedByDefault": false`), accordez à l'utilisateur `guest` un accès en lecture à `ds`, puis limitez l'accès aux dataclasses sensibles à l'aide de permissions au niveau des dataclasses.
 
-Remember that [guest](#guest-privilege) permissions apply to every session. Without a lock privilege, an invalid entry dropped by 4D leaves the resource open in unrestricted mode.
+N'oubliez pas que les permissions accordées au [guest](#guest-privilege) s'appliquent à chaque session. En l'absence de privilège de verrouillage, une entrée invalide rejetée par 4D laisse la ressource ouverte en mode illimité.
 
 #### Configuration recommandée {#recommended-configuration}
 
-Use these settings as a starting point:
+Utilisez ces paramètres comme point de départ :
 
-- **Development**: Set both properties to `false` for easier access while developing and debugging. Apply restrictions gradually as needed.
-- **Production**: Set `restrictedByDefault` and [`forceLogin`](../REST/authUsers.md#force-login-mode) to `true` so that users must authenticate and resource access must be explicitly granted.
+- **Développement** : Définissez les deux propriétés sur `false` pour faciliter l'accès pendant le développement et le débogage. Appliquez les restrictions progressivement, selon les besoins.
+- **Production** : Définissez `restrictedByDefault` et [`forceLogin`](../REST/authUsers.md#force-login-mode) sur `true` afin que les utilisateurs soient tenus de s'authentifier et que l'accès aux ressources soit explicitement autorisé.
 
-## Permission errors
+## Erreurs de permissions
 
 ### `Roles_Errors.json`
 
-4D parses `roles.json` at startup. Restart the application for changes to take effect.
+4D analyse le fichier `roles.json` au démarrage. Vous devez redémarrer l'application pour que les modifications prennent effet.
 
-If parsing fails, 4D writes the errors to `Roles_Errors.json` in the project's [`Logs` folder](../Project/architecture.md#logs). It deletes this file after `roles.json` is corrected.
+En cas d'échec de l'analyse, 4D enregistre les erreurs dans le fichier `Roles_Errors.json` situé dans le [dossier `Logs`](../Project/architecture.md#logs) du projet. Ce fichier est supprimé une fois que le fichier `roles.json` a été corrigé.
 
-Check at startup, especially in production, whether `Roles_Errors.json` exists. Its presence indicates a parsing error, and permissions may not be enforced as intended. Vous pouvez écrire par exemple :
+Vérifiez au démarrage, en particulier en production, si le fichier `Roles_Errors.json` existe. Sa présence indique une erreur d'analyse, et les autorisations risquent de ne pas être appliquées comme prévu. Vous pouvez écrire par exemple :
 
 ```4d title="/Sources/DatabaseMethods/onStartup.4dm"
 If (Not(File("/LOGS/"+"Roles_Errors.json").exists))
-...
-Else // you can prevent the project to open
+…
+Else // vous pouvez empêcher l'ouverture du projet
  ALERT("The roles.json file is malformed or contains inconsistencies, the application will quit.")
  QUIT 4D
 End if
 ```
 
-Permission errors are returned as follows:
+Les erreurs de permission sont retournées ainsi :
 
-| Chemin                                | read / create / update / drop refused                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | execute refused                                                                                                                               |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| REST                                  | HTTP 401 with message                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | **HTTP 500** with message (singleton: "Bad permission...") |
-| Code (web session) | Read: error 1557 (dataclass) or 1607 (attribute). Create: error 1608 when assigning an attribute to a new entity if create is restricted by a permission; in restricted mode without permission, `save()` returns `success: false` and `statusText: "Permission Error"`. Update/drop: error 1557 when loading the entity (both require read). | Error 1561                                                                                                                                    |
+| Chemin                                | read / create / update / drop refusé                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | execute refusé                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REST                                  | HTTP 401 avec message                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | **HTTP 500** avec le message (singleton : "Autorisation incorrecte...") |
+| Code (session Web) | Read : erreur 1557 (dataclass) ou 1607 (attribut). Create : erreur 1608 lors de l'attribution d'un attribut à une nouvelle entité si la création est restreinte par une permission ; en mode restreint sans permission, le `save()` renvoie `success: false` et `statusText: "Erreur de permission"`. Update/drop : erreur 1557 lors du chargement de l'entité (les deux opérations nécessitent un accès en lecture). | Erreur 1561                                                                                                                                                |
 
 ## Exemple
 
-This example grants a broad set of permissions through a `manager` privilege, while the `payroll` privilege grants read access to the sensitive `Salaries` dataclass.
+Cet exemple accorde un large éventail de permissions via un privilège `manager`, tandis que le privilège `payroll` accorde un accès en lecture à la dataclass sensible `Salaries`.
 
 ```json title="roles.json"
 {
@@ -404,12 +404,12 @@ This example grants a broad set of permissions through a `manager` privilege, wh
 
 ```
 
-Here are the resulting rules:
+Voici les règles qui en découlent :
 
-| Session              | Read Salaries                                                                                 | Create Salaries                                                                    | Update/drop Salaries                          | Read other dataclasses |
-| -------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------- |
-| `manager`            | Refused (the `Salaries` read permission replaces the datastore permission) | Allowed (inherited from the datastore)                          | Refused (read is required) | Allowed                |
-| `payroll`            | Allowed                                                                                       | Refused (the datastore permission is granted only to `manager`) | Refused                                       | Refused                |
-| `administrator` role | Allowed                                                                                       | Allowed                                                                            | Allowed                                       | Allowed                |
+| Session              | Lire les salaires                                                                                            | Créer des salaires                                                                           | Mettre à jour/supprimer les salaires        | Lire d'autres dataclasses |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------- |
+| `manager`            | Refusé (la permission de lecture sur `Salaries` remplace la permission sur le datastore ) | Autorisé (hérité du datastore)                                            | Refusé (lecture requise) | Autorisé                  |
+| `payroll`            | Autorisé                                                                                                     | Refusé (la permission d'accès au datastore n'est accordée qu'à `manager`) | Refusé                                      | Refusé                    |
+| rôle `administrator` | Autorisé                                                                                                     | Autorisé                                                                                     | Autorisé                                    | Autorisé                  |
 
-The `Salaries` read permission replaces the datastore read permission, so `manager` alone cannot read that dataclass. The `administrator` role receives the combined permissions of `manager` and `payroll`.
+La permission de lecture `Salaries` remplace la permission de lecture du datastore, donc `manager` ne peut pas à lui seul lire cette dataclass. Le rôle `administrator` reçoit les permissions combinées de `manager` et `payroll`.

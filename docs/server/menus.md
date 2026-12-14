@@ -14,7 +14,7 @@ This hierarchical command has submenus that can be used to [create a project](..
 
 ### Open.../Open Recent 
 
-These commands can be used to [open a project with 4D Server](../Desktop/clientServer.md#opening-a-remote-project). The **Open Recent>** command displays a submenu listing projects that have been opened recently by 4D Server. To reset this menu, choose the **Clear Menu** command.
+These commands can be used to [open a project with 4D Server](../Desktop/cs-connect.md#standard-connection-dialog). The **Open Recent>** command displays a submenu listing projects that have been opened recently by 4D Server. To reset this menu, choose the **Clear Menu** command.
 
 ### Close Project...
 

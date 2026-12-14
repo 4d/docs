@@ -82,6 +82,12 @@ Isso funciona da mesma forma para todos os comandos de consulta e ordenação: [
 
 O índice padrão de Object está disponível para qualquer campo do tipo Object, independentemente de o campo ter uma classe definida ou não. Quando selecionado, todos os caminhos de atributos são indexados automaticamente.
 
+:::tip Post relacionado no blog
+
+[Object Standard: a Real Name for Object Field Indexes](http://blog.4d.com/object-standard-a-real-name-for-object-field-indexes)
+
+:::
+
 
 ### Índice vetorial
 

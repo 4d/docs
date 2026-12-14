@@ -9,6 +9,20 @@ Leia [**O que há de novo no 4D 21**](https://blog.4d.com/whats-new-in-4d-21lts/
 
 :::
 
+## 4D 21.3 LTS
+
+#### Destaques
+
+- [**Fixed bug list**](https://developer.4d.com/FixedBugsList/versions/21.3): list of all bugs that have been fixed in 4D 21.3.
+
+#### Verificação e Ativação de Licença
+
+A partir do 4D 21.3 LTS, uma atualização para uma build mais recente (como de 21.2 para 21.3) aciona uma verificação automática de licença (semelhante ao que o 4D já faz para Feature Releases há vários anos).   
+O processo requer uma conexão com a internet com acesso a `4d.com` e é totalmente automático para produtos de implantação (como 4D Server ou 4D Desktop), desde que a licença atual tenha sido ativada no computador atual. Para licenças 4D Developer (fornecidas através do contrato 4D Partner), o gerenciamento de licença funciona através da sua conta 4D, conforme descrito no post do blog [4D Developer automatic activation](https://blog.4d.com/4d-developer-automatic-activation/). Enquanto você estiver [conectado](../GettingStarted/Installation.md#sign-in), tudo funciona automaticamente. Se você não estiver conectado, pode ser necessário inserir suas credenciais.
+
+Se sua máquina não tiver acesso à internet, ou se a conexão for bloqueada por um firewall ou proxy, o 4D 21.3 não conseguirá verificar sua licença e não será executado. Para evitar isso, recomendamos permitir o acesso a `https://autoregistration.4d.fr` e `https://autoregistration.4d.com` na configuração do seu firewall ou proxy. Caso contrário, será necessário realizar uma [ativação diferida](../Admin/licenses.md#deferred-activation). 
+ 
+
 ## 4D 21.2 LTS
 
 #### Destaques
@@ -309,7 +323,7 @@ Se suas aplicações 4D utilizam conexões TLS, é recomendado que você faça a
 | ---------- | -------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | BoringSSL  | 9b86817                                | **21**           | Usado para QUIC                                                                                                                                    |
 | CEF        | 7258                                   | **21**           | Chromium 139                                                                                                                                       |
-| Hunspell   | 7.3.27 | 20               | Usado para verificação ortográfica em formulários 4D e 4D Write Pro                                                                                |
+| Hunspell   | 1.7.2 | 20               | Usado para verificação ortográfica em formulários 4D e 4D Write Pro                                                                                |
 | ICU        | 77.1                   | **21**           | This upgrade forces an automatic rebuild of alphanumeric, text and object indexes.                                                 |
 | libldap    | 2.6.10 | **21**           |                                                                                                                                                    |
 | libsasl    | 2.1.28 | 20               |                                                                                                                                                    |
@@ -318,7 +332,7 @@ Se suas aplicações 4D utilizam conexões TLS, é recomendado que você faça a
 | libZip     | 1.11.4 | **21**           | Utilizado pelos componentes zip class, 4D Write Pro, svg e serverNet                                                                               |
 | LZMA       | 5.8.1  | **21**           |                                                                                                                                                    |
 | ngtcp2     | 1.18.0 | **21**           | Usado para QUIC                                                                                                                                    |
-| OpenSSL    | 3.5.7  | **21**           |                                                                                                                                                    |
+| OpenSSL    | 3.5.10  | **21.3**           |                                                                                                                                                    |
 | PDFWriter  | 4.7.0  | **21**           | Used for [`WP Export document`](../WritePro/commands/wp-export-document.md) and [`WP Export variable`](../WritePro/commands/wp-export-variable.md) |
 | SpreadJS   | 17.1.0 | 20 R7            | Veja [este post de blog](https://blog.4d.com/4d-view-pro-whats-new-in-4d-20-r7/) para uma visão geral dos novos recursos                           |
 | webKit     | WKWebView                              | 19               |                                                                                                                                                    |

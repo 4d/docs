@@ -8,13 +8,13 @@ Las listas desplegables son objetos de formulario que permiten al usuario selecc
 En macOS, las listas desplegables también se denominan a veces "menú emergente". Ambos nombres se refieren a los mismos objetos. As the following example shows, the appearance of these objects can differ slightly according to the platform and the selected [flyout mode](./properties_Display.md#flyout-mode):
 
 - macOS with "pop-up" flyout mode:  
-  ![](../assets/en/FormObjects/dropdown-mac.png)
+![](../assets/en/FormObjects/dropdown-mac.png)
 
 - Windows with "pull-down" flyout mode ([FluentUI rendering](../FormEditor/forms.md#fluent-ui-rendering) required):  
-  ![](../assets/en/FormObjects/dropdown-windows.png)
+![](../assets/en/FormObjects/dropdown-windows.png)
 
 - Windows (Classic rendering):  
-  ![](../assets/en/FormObjects/dropdown-windows-classic.png)
+![](../assets/en/FormObjects/dropdown-windows-classic.png)
 
 ## Tipos de listas desplegables
 
@@ -108,7 +108,7 @@ Inside the `values` collection of objects, each entry can be an object which def
 
 :::tip Entrada de blog relacionada
 
-[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+[Listas desplegables modernas: elija el modo de despliegue y personalice el estilo de cada elemento]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
 
 :::
 
@@ -271,7 +271,7 @@ Puede crear automáticamente una lista desplegable utilizando una acción están
 - Uso de una acción estándar que muestra una sublista de elementos, por ejemplo `backgroundColor`. Esta funcionalidad requiere que:
   - un área de texto con estilo ([área 4D Write Pro](writeProArea_overview.md) o [entrada](input_overview.md) con la propiedad [multiestilo](properties_Text.md#multi-style)) está presente en el formulario como objetivo de la acción estándar.
   - la propiedad [focusable](properties_Entry.md#focusable) no está definida en la lista desplegable.
-    En tiempo de ejecución, la lista desplegable mostrará una lista automática de valores, por ejemplo, colores de fondo. Puede reemplazar esta lista automática asignando además una lista de selección en la que cada elemento tenga asignada una acción estándar personalizada.
+En tiempo de ejecución, la lista desplegable mostrará una lista automática de valores, por ejemplo, colores de fondo. Puede reemplazar esta lista automática asignando además una lista de selección en la que cada elemento tenga asignada una acción estándar personalizada.
 
 > Esta funcionalidad no puede utilizarse con una lista desplegable jerárquica.
 

@@ -55,11 +55,11 @@ Los objetos vectoriales son compartidos, inmutables y transmisibles.
 
 <div class="no-index">
 
-| Parámetros | Tipo                      |                             | Descripción                                                                                                   |
-| ---------- | ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| parámetros | Collection                | ->                          | Colección de números reales que representan un vector                                                         |
-| precision  | Integer                   | ->                          | Vector precision: `mk single precision` (default) or `mk double precision` |
-| Resultado  | 4D.Vector | <- | Nuevo objeto vector                                                                                           |
+| Parámetros | Tipo                      |                             | Descripción                                                                                                        |
+| ---------- | ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| parámetros | Collection                | ->                          | Colección de números reales que representan un vector                                                              |
+| precision  | Integer                   | ->                          | Precisión vectorial: `mk precisión simple` (por defecto) o `mk precisión doble` |
+| Resultado  | 4D.Vector | <- | Nuevo objeto vector                                                                                                |
 
 </div>
 <!-- END REF -->
@@ -70,14 +70,14 @@ La función `4D.Vector.new()` <!-- REF #4D.Vector.new().Summary -->crea y devuel
 
 En *parameter*, pase una colección de números reales que representen el vector a crear. Estos valores los ofrecen las inteligencias artificiales y representan matemáticamente objetos como palabras o datos.
 
-In the *precision* optional parameter, you can pass the numeric precision you want to apply to the vector creation. Puede utilizar las siguientes constantes:
+En el parámetro opcional *precisión*, puede pasar la precisión numérica que desea aplicar a la creación del vector. Puede utilizar las siguientes constantes:
 
 | Constante             | Valor | Comentario                                                                                      |
 | --------------------- | ----- | ----------------------------------------------------------------------------------------------- |
 | `mk single precision` | 32    | Precisión de coma flotante simple (32 bits) (por defecto) |
 | `mk double precision` | 64    | Precisión de coma flotante doble (64 bits)                                   |
 
-By default, if you omit the *precision* parameter, the vector is created with a 32-bit floating-point precision. A 32-bit floating-point precision reduces the storage footprint by half compared to 64-bit vectors while retaining enough precision for similarity and distance calculations, which is why it is the recommended default for most use cases.
+Por defecto, si se omite el parámetro *precision*, el vector se crea con una precisión de coma flotante de 32 bits. Una precisión de coma flotante de 32 bits reduce el espacio de almacenamiento a la mitad en comparación con los vectores de 64 bits, al tiempo que conserva la precisión suficiente para los cálculos de similitud y distancia; por eso es la opción predeterminada recomendada para la mayoría de los casos de uso.
 
 #### Ejemplo 1
 
@@ -337,7 +337,7 @@ La propiedad `.length` contiene <!-- REF #VectorClass.length.Summary -->el núme
 
 #### Descripción
 
-The `.precision` property contains <!-- REF #VectorClass.precision.Summary -->the precision value used to build the vector<!-- END REF -->: 32 (`mk single precision`, default) or 64 (`mk double precision`).
+La propiedad `.precision` contiene <!-- REF #VectorClass.precision.Summary -->el valor de precisión utilizado para construir el vector<!-- END REF -->: 32 (`mk single precision`, por defecto) o 64 (`mk double precision`).
 
 ## .toCollection()
 

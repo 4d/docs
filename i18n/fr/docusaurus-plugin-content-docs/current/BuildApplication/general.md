@@ -88,7 +88,7 @@ Si True, une structure compilée est générée.
 
 Si True, une application autonome fusionnée avec 4D Volume Desktop est générée.
 
-Le chemin de 4D Volume Desktop doit être défini à l'aide de la clé [RuntimeVLWinFolder](./source-files.md#runtimevlwinfolder) ou [RuntimeVLMacFolder](./source-files.md#runtimevlmacfolder) (selon la plate-forme de génération). Si le chemin est absent ou invalide, une erreur est retournée et la génération est interrompue.
+Le chemin de 4D Volume Desktop doit être défini à l'aide de la clé [RuntimeVLWinFolder](./source-files.md#application-monoposte-runtimevl) ou [RuntimeVLMacFolder](./source-files.md#application-monoposte-runtimevl) (selon la plate-forme de génération). Si le chemin est absent ou invalide, une erreur est retournée et la génération est interrompue.
 
 ### IncludeAssociatedFolders
 

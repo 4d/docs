@@ -293,7 +293,7 @@ La structure du fichier 4DCEFParameters.json contient :
 
 - **switches** : une liste de commutateurs CEF et leurs valeurs correspondantes appliqués à la fois sur macOS et Windows.
 - **macOS.switches** : commutateurs CEF spécifiques à macOS.
-- **windows.switches** : Commutateurs CEF spécifiques à Windows.
+- **windows.switches** : commutateurs CEF spécifiques à Windows.
 
 Les commutateurs du fichier personnalisé sont prioritaires. En cas de duplication de commutateurs dans le même fichier, les commutateurs définis dans la sous-section spécifique à la plateforme ("macOS.switches" ou "windows.switches") sont prioritaires et utilisés pour la configuration.
 

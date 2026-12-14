@@ -89,7 +89,7 @@ If True, a compiled structure is built.
 
 If True, a stand-alone application merged with 4D Volume Desktop is built.
 
-The path to 4D Volume Desktop must be set using the [RuntimeVLWinFolder](./source-files.md#runtimevlwinfolder) or [RuntimeVLMacFolder](./source-files.md#runtimevlmacfolder) key (depending on the build platform). If the path is missing or invalid, an error is returned and the build is stopped.
+The path to 4D Volume Desktop must be set using the [RuntimeVLWinFolder](./source-files.md#single-user-application-runtimevl) or [RuntimeVLMacFolder](./source-files.md#single-user-application-runtimevl) key (depending on the build platform). If the path is missing or invalid, an error is returned and the build is stopped.
 
 ### IncludeAssociatedFolders
 

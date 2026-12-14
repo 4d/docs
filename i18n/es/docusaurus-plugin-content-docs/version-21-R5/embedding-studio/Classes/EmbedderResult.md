@@ -77,4 +77,4 @@ $r.resetTokens       // → "6m0s"
 
 - [Embedder](Embedder.md) — crea instancias de EmbedderResult
 - [ProcessResult](ProcessResult.md) — informe a nivel de ejecución que acumula el uso de EmbedderResult
-- [Limitación de velocidad](../RateLimit.md) — cómo utiliza el pipeline los campos de limitación de velocidad para la regulación y el dimensionamiento de lotes
+- [Limitación de velocidad](../rateLimit.md) — cómo utiliza el pipeline los campos de limitación de velocidad para la regulación y el dimensionamiento de lotes

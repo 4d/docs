@@ -191,8 +191,7 @@ title: データソース
 
 ## 式
 
-This description is specific to [selection](FormObjects/listbox-object.md#selection-list-boxes)
-and [collection](FormObjects/listbox-object.md#collection-or-entity-selection-list-boxes) type list box columns. **[変数あるいは式](properties_Object.md#variable-or-expression)** の章も参照ください。
+[セレクション型](FormObjects/listbox-object.md#セレクションリストボックス) および [コレクション / エンティティセレクション型](/FormObjects/listbox-object.md#コレクションまたはエンティティセレクションリストボックス) リストボックス特有のプロパティです。**[変数あるいは式](properties_Object.md#variable-or-expression)** の章も参照ください。
 
 列に割り当てる 4D式です。以下のものを指定できます:
 

@@ -9,6 +9,19 @@ title: リリースノート
 
 :::
 
+## 4D 21.3 LTS
+
+#### ハイライト
+
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21.3): 4D 21.3 で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
+
+#### ライセンスの検証とアクティベーション
+
+4D 21.3 LTS 以降、より新しいビルドへのアップデート(例えば21.2 から21.3 など)は、自動ライセンス検証をトリガーします(ここ何年も4D がR リリースに対して行ってきたことと似ています)。  
+このプロセスは `4d.com` へのアクセスが可能なインターネット接続を必要とし、配布された製品環境(4D Server や 4D Desktop など)内では、カレントのライセンスがカレントのコンピューターに対して有効化されている限りは完全に自動的に実行されます。 (4D パートナー契約を通して提供される)4D Developer ライセンスに対しては、ライセンス管理は4D アカウントを通して行われます。詳細は[4D Developer 自動アクティベーション](https://blog.4d.com/4d-developer-automatic-activation/) のblog 記事内にまとめられています。[ログイン](../GettingStarted/Installation.md#ログイン) している場合、これは完全に自動に動作します。ログインしていない場合、ログイン情報を入力する必要がある場合があります。
+
+If your machine has no internet access, or if the connection is blocked by a firewall or proxy, 4D 21.3 will not be able to verify your license and will not run. To avoid this, we recommend allowing access to `https://autoregistration.4d.fr` and `https://autoregistration.4d.com` in your firewall or proxy configuration. Otherwise, you will need to perform a [deferred activation](../Admin/licenses.md#deferred-activation).
+
 ## 4D 21.2 LTS
 
 #### ハイライト
@@ -306,22 +319,22 @@ title: リリースノート
 
 ## ライブラリの一覧 (4D 21 LTS)
 
-| ライブラリ     | 現在のバージョン                               | 更新された 4D バージョン | 説明                                                                                                                                                   |
-| --------- | -------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BoringSSL | 9b86817                                | **21**         | QUIC に使用                                                                                                                                             |
-| CEF       | 7258                                   | **21**         | Chromium 139                                                                                                                                         |
-| Hunspell  | 1.7.2  | 20             | 4D フォームと 4D Write Pro でスペルチェックに使用されます。                                                                                                               |
-| ICU       | 77.1                   | **21**         | このアップグレードにより、英数字とテキスト、オブジェクトのインデックスが自動的に再構築されます。                                                                                                     |
-| libldap   | 2.6.10 | **21**         |                                                                                                                                                      |
-| libsasl   | 2.1.28 | 20             |                                                                                                                                                      |
-| Liblsquic | 4.2.0  | 20 R10         | QUIC に使用                                                                                                                                             |
-| Libuv     | 1.51.0 | **21**         | QUIC に使用                                                                                                                                             |
-| libZip    | 1.11.4 | **21**         | Zip クラス、4D Write Pro、svg および serverNet コンポーネントによって使用。                                                                                                |
-| LZMA      | 5.8.1  | **21**         |                                                                                                                                                      |
-| ngtcp2    | 1.18.0 | **21**         | QUIC に使用                                                                                                                                             |
-| OpenSSL   | 3.5.7  | **21**         |                                                                                                                                                      |
-| PDFWriter | 4.7.0  | **21**         | [`WP Export document`](../WritePro/commands/wp-export-document.md) および [`WP Export variable`](../WritePro/commands/wp-export-variable.md) において使用されます |
-| SpreadJS  | 17.1.0 | 20 R7          | 新機能の概要については、[このブログ記事](https://blog.4d.com/ja/4d-view-pro-whats-new-in-4d-20-r7/) を参照ください。                                                            |
-| webKit    | WKWebView                              | 19             |                                                                                                                                                      |
-| Xerces    | 3.3.0  | **21**         | XML コマンドにおいて使用されます                                                                                                                                   |
-| Zlib      | 1.3.1  | **21**         |                                                                                                                                                      |
+| ライブラリ     | 現在のバージョン                               | 更新された 4D バージョン           | 説明                                                                                                                                                   |
+| --------- | -------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BoringSSL | 9b86817                                | **21**                   | QUIC に使用                                                                                                                                             |
+| CEF       | 7258                                   | **21**                   | Chromium 139                                                                                                                                         |
+| Hunspell  | 1.7.2  | 20                       | 4D フォームと 4D Write Pro でスペルチェックに使用されます。                                                                                                               |
+| ICU       | 77.1                   | **21**                   | このアップグレードにより、英数字とテキスト、オブジェクトのインデックスが自動的に再構築されます。                                                                                                     |
+| libldap   | 2.6.10 | **21**                   |                                                                                                                                                      |
+| libsasl   | 2.1.28 | 20                       |                                                                                                                                                      |
+| Liblsquic | 4.2.0  | 20 R10                   | QUIC に使用                                                                                                                                             |
+| Libuv     | 1.51.0 | **21**                   | QUIC に使用                                                                                                                                             |
+| libZip    | 1.11.4 | **21**                   | Zip クラス、4D Write Pro、svg および serverNet コンポーネントによって使用。                                                                                                |
+| LZMA      | 5.8.1  | **21**                   |                                                                                                                                                      |
+| ngtcp2    | 1.18.0 | **21**                   | QUIC に使用                                                                                                                                             |
+| OpenSSL   | 3.5.10 | **21.3** |                                                                                                                                                      |
+| PDFWriter | 4.7.0  | **21**                   | [`WP Export document`](../WritePro/commands/wp-export-document.md) および [`WP Export variable`](../WritePro/commands/wp-export-variable.md) において使用されます |
+| SpreadJS  | 17.1.0 | 20 R7                    | 新機能の概要については、[このブログ記事](https://blog.4d.com/ja/4d-view-pro-whats-new-in-4d-20-r7/) を参照ください。                                                            |
+| webKit    | WKWebView                              | 19                       |                                                                                                                                                      |
+| Xerces    | 3.3.0  | **21**                   | XML コマンドにおいて使用されます                                                                                                                                   |
+| Zlib      | 1.3.1  | **21**                   |                                                                                                                                                      |

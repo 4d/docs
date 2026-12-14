@@ -1,133 +1,17 @@
 ---
 id: clientServer
-title: Client/Serveur
+title: Développement
 ---
 
-Les applications 4D Desktop peuvent être utilisées dans une configuration Client/Serveur, en tant qu'applications client/serveur fusionnées ou en tant que projets distants.
+This section describes specificities and features related to the development of client/server 4D applications.
 
-- Les **applications client/serveur fusionnées** sont générées par le [Générateur d'application](building.md#clientserver-page). Elles sont utilisées pour les déploiements d'applications.
+:::info
 
-- Les **projets distants** sont des fichiers [.4DProject](Project/architecture.md) ouverts par 4D Server et accessibles avec 4D en mode distant. Le serveur envoie une version .4dz du projet ([format compressé](building.md#build-compiled-structure)) au 4D distant, donc les fichiers de structure sont en lecture seule. Cette configuration est généralement utilisée pour les tests d'application.
-
-![](../assets/en/getStart/localremote.png)
-
-> La connexion à un projet distant à partir de **la même machine que 4D Server** permet de modifier les fichiers du projet. Cette [fonctionnalité spécifique](#using-4d-and-4d-server-on-the-same-machine) permet de développer une application client/serveur dans le même contexte que le contexte de déploiement.
-
-## Ouvrir une application client/serveur fusionnée
-
-Une application client/serveur fusionnée est personnalisée et son démarrage est simplifié :
-
-- Pour lancer la partie serveur, l’utilisateur double-clique simplement sur l’application serveur. Il n’est pas nécessaire de sélectionner le fichier projet.
-- Pour lancer la partie cliente, l’utilisateur double-clique simplement sur l’application cliente, qui se connecte directement à l’application serveur.
-
-Ces principes sont détaillés dans la page du [Générateur d'application](building.md#what-is-a-clientserver-application).
-
-## Ouvrir un projet distant
-
-La première fois que vous vous connectez à un projet 4D Server via un 4D distant, vous utiliserez généralement la boîte de dialogue de connexion standard. A chaque fois que 4D effectue une action **Enregistrer tout** depuis l'environnement de développement (explicitement depuis le menu **Fichier** ou implicitement en passant en mode application par exemple), 4D Server recharge de manière synchrone les fichiers du projet.
-
-Pour vous connecter à distance à un projet 4D Server :
-
-1. Effectuez l'une des opérations suivantes :
-   - Sélectionnez **Se connecter à 4D Server** dans la boîte de dialogue de l'Assistant de bienvenue
-   - Sélectionnez **Ouvrir > Projet distant...** à partir du menu **Fichier** ou du bouton **Ouvrir** de la barre d'outils.
-
-La boîte de dialogue de connexion à 4D Server apparaît. Cette boîte de dialogue comporte trois onglets : **Récent**, **Disponible** et **Personnalisé**.
-
-Si 4D Server est connecté au même sous-réseau que le 4D distant, sélectionnez **Disponible**. 4D Server inclut un système de diffusion intégré qui, par défaut, publie le nom des projets 4D Server disponibles sur le réseau. La liste est triée par ordre d'apparition et est mise à jour dynamiquement.
-
-![](../assets/en/getStart/serverConnect.png)
-
-Pour vous connecter à un serveur de la liste, double-cliquez sur son nom ou sélectionnez-le et cliquez sur le bouton **OK**.
-
-Si le projet publié n'est pas affiché dans la liste **Disponible**, sélectionnez **Personnalisé**. La page Personnalisé vous permet de vous connecter à un serveur publié sur le réseau en utilisant son adresse réseau et en lui attribuant un nom personnalisé.
-
-![](../assets/en/Desktop/serverConnect2.png)
-
-- **Nom du projet** : définit le nom local du projet 4D Server. Ce nom sera utilisé dans la page **Récent** pour faire référence au projet.
-- **Adresse réseau** : L'adresse IP de la machine sur laquelle le 4D Server a été lancé.
-  - Si deux serveurs sont exécutés simultanément sur la même machine, l'adresse IP doit être suivie de deux points et d'un numéro de port, par exemple : `192.168.92.104:19814`.
-  - Par défaut, le port de publication d'un 4D Server est 19813. Ce numéro peut être modifié dans les paramètres du projet.
-
-> L'option [**Activer le mode développement**](#development-mode) ouvre la connexion à distance dans un mode lecture/écriture spécial et nécessite de pouvoir accéder au dossier du projet depuis le 4D distant.
-
-Une fois que cette page attribue un serveur, cliquez sur le bouton **OK** pour vous connecter au serveur.
-
-Une fois la connexion au serveur établie, le projet distant sera répertorié dans l'onglet **Récent**.
-
-### Mettre à jour des fichiers de projet sur le serveur
-
-4D Server crée et envoie automatiquement aux machines distantes une version [.4dz](building.md#build-compiled-structure) du fichier de projet *.4DProject* (non compressé) en mode interprété.
-
-- Une version .4dz mise à jour du projet est automatiquement produite lorsque cela est nécessaire, c'est-à-dire lorsque le projet a été modifié et rechargé par 4D Server. Le projet est rechargé :
-  - automatiquement, lorsque la fenêtre de l'application 4D Server arrive à l'avant de l'OS ou lorsque l'application 4D sur la même machine enregistre une modification (voir ci-dessous).
-  - lorsque la commande [`RELOAD PROJECT`](../commands/reload-project) est exécutée. L'appel de cette commande est nécessaire lorsque, par exemple, vous avez extrait une nouvelle version du projet depuis la plateforme de contrôle de version.
-
-### Mettre à jour des fichiers de projet sur les machines distantes
-
-Lorsqu'une version .4dz mise à jour du projet a été produite sur 4D Server, les machines 4D distantes connectées doivent se déconnecter et se reconnecter à 4D Server afin de bénéficier de la version mise à jour.
-
-### Mode développement
-
-Le **Mode développement** de 4D Server est un mode spécial d'ouverture de projet qui permet l'accès en lecture/écriture aux applications 4D distantes connectées. Le projet doit être disponible en [**interprété**](../Concepts/interpreted.md).
-
-Ce mode permet à un ou plusieurs développeurs de travailler simultanément sur le même projet dans l'environnement de Développement. Lorsqu'un projet est ouvert en **mode développement** :
-
-- les fichiers du projet sont disponibles en lecture/écriture afin que vous puissiez éditer les méthodes, les formulaires, etc.
-- plusieurs développeurs 4D distants peuvent ouvrir simultanément les mêmes fichiers du projet interprété et les modifier. Un système de verrouillage automatique empêche les accès simultanés à la même ressource.
-- les modifications sont mises à la disposition de tous les développeurs distants. A noter cependant qu'il n'y a pas de "push" automatique vers les développeurs distants., ils doivent actualiser pour obtenir les dernières versions des fichiers (un rafraîchissement est effectué chaque fois que le développeur passe du mode développement au mode application par exemple, ou lorsqu'il sélectionne **Enregistrer tout** dans le menu **Fichier**).
-
-Pour utiliser ce mode, sélectionnez l'option **Activer le mode développement** dans la [boîte de dialogue de connexion](#opening-a-remote-project) à partir de votre 4D distant. Vous êtes invité à **Sélectionner le fichier de projet 4D** : vous devez sélectionner le [fichier .project](../Project/architecture.md#applicationname4dproject-file) que 4D Server a ouvert. Si vous sélectionnez un autre fichier, une boîte de dialogue d'alerte vous avertit que le mode développement n'est pas disponible. Cela signifie que le 4D distant doit avoir accès au dossier du projet sur le réseau (l'ensemble du dossier du projet doit être partagé, c'est-à-dire le dossier racine du projet).
-
-:::caution
-
-Pour des raisons de performance avec cette configuration, il est fortement recommandé de stocker le dossier du projet sur un serveur de fichiers dédié (par exemple un NAS) sur un réseau local.
+See also [ORDA client/server optimizations](../ORDA/client-server-optimization.md).
 
 :::
 
-:::note
-
-Lorsque le serveur et le 4D distant se trouvent sur la même machine, [des règles supplémentaires s'appliquent](#using-4d-and-4d-server-on-the-same-machine).
-
-:::
-
-Voici un aperçu de l'architecture du mode de développement :
-
-![](../assets/en/Desktop/develop-mode.png)
-
-:::note Compatibilité
-
-Cette fonctionnalité est destinée aux équipes de développement qui ont l'habitude de travailler sur des bases de données binaires et qui souhaitent bénéficier des fonctionnalités des projets tout en conservant leur organisation actuelle. Cependant, pour un développement multi-utilisateurs sur des projets 4D, nous recommandons d'utiliser une architecture standard où les développeurs travaillent sur leur machine et gèrent leur travail à l'aide d'outils de gestion de version (Git, SVN, etc.). Cette organisation offre une grande flexibilité en permettant aux développeurs de travailler sur différentes branches, et de comparer, fusionner, ou annuler les modifications qui ont été apportées.
-
-:::
-
-:::tip Article(s) de blog sur le sujet
-
-[Développement simultané sur 4D Server en mode projet](https://blog.4d.com/developing-concurrently-on-4d-server-in-project-mode/)
-
-:::
-
-## Utiliser 4D et 4D Server sur la même machine
-
-Lorsque 4D se connecte à un 4D Server sur la même machine, l'application se comporte comme 4D en mode monoposte et l'environnement de développement permet d'éditer les fichiers du projet. Cette fonctionnalité vous permet de développer une application client/serveur dans le même contexte que le contexte de déploiement.
-
-> Lorsque 4D se connecte à un 4D Server sur la même machine, le **mode de développement** est automatiquement activé, quel que soit l'état de l'option [Activer le mode développement](#development-mode).
-
-A chaque fois que 4D effectue une action **Enregistrer tout** depuis l'environnement de développement (explicitement depuis le menu **Fichier** ou implicitement en passant en mode application par exemple), 4D Server recharge de manière synchrone les fichiers du projet. 4D attend que 4D Server termine le rechargement des fichiers du projet avant de continuer.
-
-Veillez cependant aux différences de comportement suivantes, comparées à [l'architecture projet standard](Project/architecture.md) :
-
-- le dossier userPreferences.\{username\} utilisé par 4D n'est pas le même que celui utilisé par 4D Server dans le dossier projet. le dossier userPreferences.\{username\} utilisé par 4D n'est pas le même que celui utilisé par 4D Server dans le dossier projet.
-- le dossier utilisé par 4D pour les données dérivées n'est pas le dossier "DerivedData" du dossier projet. Il s'agit plutôt d'un dossier dédié nommé "DerivedDataRemote" situé dans le dossier système du projet.
-- le fichier catalog.4DCatalog n'est pas édité par 4D mais par 4D Server. Les informations du catalogue sont synchronisées à l'aide des requêtes client/serveur
-- le fichier directory.json n'est pas édité par 4D mais par 4D Server. Les informations du répertoire sont synchronisées à l'aide des requêtes client/serveur
-- 4D utilise ses propres composants internes et plug-ins au lieu de ceux de 4D Server.
-
-> Il n'est pas recommandé d'installer des plug-ins ou des composants au niveau de l'application 4D ou 4D Server.
-
-## Développement Client/Serveur
-
-### Emplacement d'exécution du code
+## Emplacement d'exécution du code
 
 Dans une application client/serveur, il est important de savoir où votre code sera réellement exécuté : **côté serveur** ou **côté client**. Le lieu d'exécution est crucial lorsque vous souhaitez implémenter du code lié à la session utilisateur, partager des informations entre process, accéder à des données, etc.
 
@@ -151,7 +35,7 @@ Le tableau suivant résume l'emplacement par défaut où le code est exécuté e
 | Méthodes base :<ul><li>[On Backup Shutdown](../commands-legacy/on-backup-shutdown-database-method.md)</li><li>[On Backup Startup](../commands-legacy/on-backup-startup-database-method.md)</li><li>[On Server Close Connection](../commands-legacy/on-server-close-connection-database-method.md)</li><li>[On Server Open Connection](../commands-legacy/on-server-open-connection-database-method.md)</li><li>[On Server Shutdown](../commands-legacy/on-server-shutdown-database-method.md)</li><li>[On Server Startup](../commands-legacy/on-server-startup-database-method.md)</li><li>[On SQL Authentication](../commands-legacy/on-sql-authentication-database-method.md)</li><li>[On Web Authentication](../commands-legacy/on-web-authentication-database-method.md)</li><li>[On Web Connection](../commands-legacy/on-web-connection-database-method.md)</li></ul> | server               | n/a                                                                                                                                                                                                                                                                                                      |
 | Méthodes base :<ul><li>[On Startup](../commands-legacy/on-startup-database-method.md)</li><li>[On Exit](../commands-legacy/on-exit-database-method.md)</li><li>[On Drop](../commands-legacy/on-drop-database-method.md)</li></ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | client               | n/a                                                                                                                                                                                                                                                                                                      |
 
-### Triggers
+## Triggers
 
 Les [triggers](../Develop/triggers) sont exécutés sur la machine où se trouve le moteur de base de données. Avec 4D Server, les triggers sont exécutés dans le contexte des process exécutés sur la machine serveur, et non sur la machine cliente. Plus précisément, ils sont exécutés dans le contexte des process "jumeaux" des process utilisateurs qui appellent l'opération de base de données. Ces process jumeaux partagent avec le process utilisateur sur la machine cliente le contexte de base de données (notamment le statut des transactions et le verrouillage des enregistrements) mais PAS le contexte du langage (variables, process, ensembles, sélections courantes). A noter toutefois que l'enregistrement courant de la table du trigger est identique dans tous les contextes.
 
@@ -161,7 +45,7 @@ Sur le serveur, un trigger est exécuté dans le process responsable de l'action
 
 :::
 
-### Procédures stockées
+## Procédures stockées
 
 Une procédure stockée en 4D est une méthode de projet exécutant une méthode process dans un process tournant sur la machine du serveur (ou sur n'importe quel client enregistré), au lieu de la machine cliente qui a lancé la méthode.
 
@@ -173,7 +57,7 @@ Toutes les procédures stockées en cours d'exécution sur le serveur [partagent
 
 :::
 
-#### Architecture
+### Architecture
 
 Comme un process 4D normal, une procédure stockée dispose de son propre environnement :
 
@@ -195,7 +79,7 @@ La propriété de méthode [**Exécuter sur serveur**](../Project/project-method
 
 :::
 
-#### Que peut faire une procédure stockée ?
+### Que peut faire une procédure stockée ?
 
 En dehors de la saisie de données pour les procédures stockées exécutées sur le serveur, presque toutes les capacités des process et du langage 4D s'appliquent aux procédures stockées.
 
@@ -207,60 +91,61 @@ Les procédures stockées exécutées sur un ou plusieurs autres postes clients 
 
 Cependant, l'avantage le plus évident de l'architecture des procédures stockées se trouve dans la dimension supplémentaire qu'elles apportent à 4D Server. Grâce aux procédures stockées, vous pouvez implémenter vos propres services 4D Server. La seule limite est votre imagination.
 
-#### Que ne peut pas faire une procédure stockée ?
+### Que ne peut pas faire une procédure stockée ?
 
 De manière générale, les procédures stockées exécutées sur le serveur ne doivent pas effectuer d'opérations impliquant des éléments d'interface (menus, fenêtres, formulaires...). En effet, les mécanismes de gestion d'interface ne sont pas pris en charge sur le serveur.
 
 Toutes les commandes qui sont susceptibles de générer des boîtes de dialogue modales sur la machine serveur (par ex. [`Open document`](../commands/open-document) avec une chaîne vide comme premier paramètre) doivent être évitées. Gardez à l'esprit qu'il n'y a pas toujours un utilisateur devant un écran de serveur, et l'affichage d'une boîte de dialogue modale nécessitant une action utilisateur peut entraîner un blocage de l'application pendant un certain temps.
 
-#### Commandes interdites sur le serveur
+### Commandes interdites sur le serveur
 
 Voici la liste des commandes qui ne doivent PAS être utilisées dans les procédures stockées exécutées sur le serveur. La présence d'une de ces commandes dans une procédure stockée provoque l'apparition d'une boîte de dialogue d'alerte indiquant que la commande ne peut pas être exécutée sur 4D Server. L'erreur n°67 est retournée ; elle peut être interceptée par une méthode installée dans la commande [`ON ERR CALL`](../commands/on-err-call).
 
-[`ADD RECORD`](../commands/add-record)
-[`APPEND MENU ITEM`](../commands/append-menu-item)
-[`POST OUTSIDE CALL`](../commands/post-outside-call)
-[`CHANGE LICENSES`](../commands/change-licenses)
-[`Count menu items`](../commands/count-menu-items)
-[`Count menus`](../commands/count-menus)
-[`DELETE MENU ITEM`](../commands/delete-menu-item)
-[`DISABLE MENU ITEM`](../commands/disable-menu-item)
-[`DISPLAY SELECTION`](../commands/display-selection)
-[`EDIT ACCESS`](../commands/edit-access)
-[`ENABLE MENU ITEM`](../commands/enable-menu-item)
-[`FILTER EVENT`](../commands/filter-event)
-[`Get menu item`](../commands/get-menu-item)
-[`Get menu item key`](../commands/get-menu-item-key)
-[`Get menu item mark`](../commands/get-menu-item-mark)
-[`Get menu item style`](../commands/get-menu-item-style)
-[`Get menu title`](../commands/get-menu-title)
-[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)
-[`INSERT MENU ITEM`](../commands/insert-menu-item)
-[`Menu selected`](../commands/menu-selected)
-[`MODIFY RECORD`](../commands/modify-record)
-[`MODIFY SELECTION`](../commands/modify-selection)
-[`ON EVENT CALL`](../commands/on-event-call)
-[`QUERY BY EXAMPLE`](../commands/query-by-example)
-[`QR REPORT`](../commands/qr-report)
-[`REMOVE PICTURE FROM LIBRARY`](../commands/remove-picture-from-library)
-[`SET MENU ITEM`](../commands/set-menu-item)
-[`SET MENU ITEM SHORTCUT`](../commands/set-menu-item-shortcut)
-[`SET MENU ITEM MARK`](../commands/set-menu-item-mark)
-[`SET MENU ITEM STYLE`](../commands/set-menu-item-style)
-[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)
-[`SET USER ALIAS`](../commands/set-user-alias)
+[`ADD RECORD`](../commands/add-record)  
+[`APPEND MENU ITEM`](../commands/append-menu-item)  
+[`POST OUTSIDE CALL`](../commands/post-outside-call)  
+[`CHANGE LICENSES`](../commands/change-licenses)  
+[`Count menu items`](../commands/count-menu-items)  
+[`Count menus`](../commands/count-menus)  
+[`DELETE MENU ITEM`](../commands/delete-menu-item)  
+[`DISABLE MENU ITEM`](../commands/disable-menu-item)  
+[`DISPLAY SELECTION`](../commands/display-selection)  
+[`EDIT ACCESS`](../commands/edit-access)  
+[`ENABLE MENU ITEM`](../commands/enable-menu-item)  
+[`FILTER EVENT`](../commands/filter-event)  
+[`Get menu item`](../commands/get-menu-item)  
+[`Get menu item key`](../commands/get-menu-item-key)  
+[`Get menu item mark`](../commands/get-menu-item-mark)  
+[`Get menu item style`](../commands/get-menu-item-style)  
+[`Get menu title`](../commands/get-menu-title)  
+[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)  
+[`INSERT MENU ITEM`](../commands/insert-menu-item)  
+[`Menu selected`](../commands/menu-selected)  
+[`MODIFY RECORD`](../commands/modify-record)  
+[`MODIFY SELECTION`](../commands/modify-selection)  
+[`ON EVENT CALL`](../commands/on-event-call)  
+[`QUERY BY EXAMPLE`](../commands/query-by-example)  
+[`QR REPORT`](../commands/qr-report)  
+[`REMOVE PICTURE FROM LIBRARY`](../commands/remove-picture-from-library)  
+[`SET MENU ITEM`](../commands/set-menu-item)  
+[`SET MENU ITEM SHORTCUT`](../commands/set-menu-item-shortcut)  
+[`SET MENU ITEM MARK`](../commands/set-menu-item-mark)  
+[`SET MENU ITEM STYLE`](../commands/set-menu-item-style)  
+[`SET PICTURE TO LIBRARY`](../commands/set-picture-to-library)  
+[`SET USER ALIAS`](../commands/set-user-alias)  
 [`SHOW MENU BAR`](../commands/show-menu-bar)
 
-Commandes sans effet sur le serveur
-Les commandes suivantes n'ont aucun effet lorsqu'elles sont exécutées dans le cadre d'une procédure stockée sur le serveur. Aucun code d'erreur spécifique n'est retourné.
+### Commands with no effect on the server
 
-[`GRAPH`](../commands/graph)
-[`MESSAGES OFF`](../commands/messages-off)
-[`MESSAGES ON`](../commands/messages-on)
-[`SET MENU BAR`](../commands/set-menu-bar)
+The following commands have no effect when they are executed within a stored procedure on the server. Aucun code d'erreur spécifique n'est retourné.
+
+[`GRAPH`](../commands/graph)  
+[`MESSAGES OFF`](../commands/messages-off)  
+[`MESSAGES ON`](../commands/messages-on)  
+[`SET MENU BAR`](../commands/set-menu-bar)  
 [`SHOW TOOL BAR`](../commands/show-tool-bar)
 
-#### Comment lancer une procédure stockée ?
+### Comment lancer une procédure stockée ?
 
 Depuis 4D, vous pouvez lancer manuellement une procédure stockée dans la boîte de dialogue d'exécution de méthode :
 
@@ -277,7 +162,7 @@ Il n'est pas possible d'utiliser les commandes de gestion de process [`DELAY PRO
 
 :::
 
-#### Communication entre les procédures stockées et les process utilisateur
+### Communication entre les procédures stockées et les process utilisateur
 
 Les procédures stockées peuvent communiquer entre elles à l'aide de :
 
@@ -301,7 +186,7 @@ Les process utilisateur du client (process fonctionnant sur un poste client) peu
 
 Important : La communication process “Intermachine” permise par les commandes [`GET PROCESS VARIABLE`](../commands/get-process-variable), [`SET PROCESS VARIABLE`](../commands/set-process-variable) et [`VARIABLE TO VARIABLE`](../commands/variable-to-variable), n'est possible que du client vers le serveur. C'est toujours un process client qui lit ou écrit les variables d'une procédure stockée.
 
-#### Procédures stockées sur les clients
+### Procédures stockées sur les clients
 
 Des procédures stockées peuvent être exécutées sur un ou plusieurs clients 4D. Les procédures stockées sur les machines clientes sont exécutées de la même manière que les procédures stockées sur le serveur, excepté que sur le client, elles peuvent prendre en charge la saisie de données avec des commandes anciennes telles que [`ADD RECORD`](../commands/add-record).
 
@@ -313,13 +198,13 @@ Tout poste client devant exécuter des procédures à la demande du serveur ou d
 
 Vous pouvez obtenir la liste et la distribution des tâches (nombre de méthodes encore à exécuter) pour les clients enregistrés pour une session en utilisant la commande [`GET REGISTERED CLIENTS`](../commands/get-registered-clients).
 
-### Variables
+## Variables
 
 Comme tous les process, chaque procédure stockée, méthode base et trigger a sa propre table de variables process. Ces variables process peuvent être créées et utilisées de manière dynamique pendant chaque phase de l'exécution.
 
 4D Server maintient une table de [variables interprocess] (../Concepts/variables.md#interprocess-variables) (*obsolète*). La portée de ces variables est le poste serveur. Lorsque 4D Server exécute une base compilée, la définition de la table des variables interprocess est commune entre le serveur et les machines clientes, chaque machine possédant sa propre instance.
 
-### Ensembles et sélections temporaires
+## Ensembles et sélections temporaires
 
 - Ensembles/Sélections temporaires process : Un objet process n'est "visible" que par le process dans lequel il a été créé et, s'il a été créé dans un process client, par le process "jumeau" créé sur le serveur. Les ensembles process sont effacés dès que la méthode process est terminée. Les objets process n'ont pas besoin de préfixe spécial dans le nom.
 - Ensembles/Sélections temporaires interprocess (*obsolète*): Un objet interprocessus est visible pour tous les process sur la machine (client ou serveur) où il a été créé. Un objet est interprocess lorsque son nom est préfixé des symboles (\<>) — le signe “inférieur à” suivi du signe “supérieur à”.
@@ -343,22 +228,22 @@ x = visible
 
 Vous devez garder à l'esprit cette matrice de visibilité en fonction des opérations que vous souhaitez effectuer. Par exemple, si vous voulez faire un [`DIFFERENCE`](../commands/difference), [`INTERSECTION`](../commands/intersection) ou [`UNION`](../commands/union) type opération, assurez-vous que tous les ensembles sont visibles sur la machine qui effectue l'opération.
 
-### Attribut Exécuter sur serveur
+## Attribut Exécuter sur serveur
 
 L'attribut de méthode projet **Exécuter sur serveur** peut être défini en utilisant la boîte de dialogue des attributs ainsi que la boîte de dialogue des [Propriétés](../Project/project-method-properties.md#execute-on-server) des méthodes. Lorsque cette option est cochée, la méthode du projet est toujours exécutée sur le serveur, quelle que soit la manière dont elle est appelée.
 
-#### Contexte d’exécution
+### Contexte d’exécution
 
 Lorsque cet attribut est coché, le contexte d’exécution de la méthode projet est comparable à celui des [triggers](#triggers) : la méthode sur le serveur partage le même contexte de base de données que le contexte correspondant côté client pour le verrouillage d’enregistrements et les transactions, mais pas le même contexte de langage (variables process, ensembles, sélections courantes). Toutefois, à la différence d'un trigger, la méthode exécutée sur le serveur ne partage pas l'enregistrement courant avec le contexte du client.
 Tous les [paramètres de la méthode](../Concepts/parameters.md) sont envoyés au serveur et la valeur retournée, le cas échéant, est retournée au client.
 
 A la différence de la commande [`Execute on server`](../commands/execute-on-server), cette option ne crée pas de process sur le serveur. 4D Server utilise le process "jumeau" du process client qui a demandé l’exécution. En outre, cette option simplifie le principe de délégation de l’exécution d’une méthode sur le serveur car le transfert des paramètres s’effectue automatiquement dans les deux sens, comme pour un appel de méthode "normal". La commande [`Execute on server`](../commands/execute-on-server) fonctionne de manière asynchrone, elle nécessite donc plus de programmation et le recours aux [sémaphores](../Develop/processes.md#semaphores) pour la lecture des résultats.
 
-#### Commandes utilisables
+### Commandes utilisables
 
 Les méthodes ayant l'attribut "Exécuter sur serveur" sont soumises aux mêmes règles que les [procédures stockées](#stored-procedures) en ce qui concerne l'utilisation des commandes en langage 4D.
 
-#### Pointeurs
+### Pointeurs
 
 Si vous passez un pointeur à une variable (simple variable, tableau ou tableau), la valeur pointée est également envoyée au serveur. Si la valeur pointée est modifiée sur le serveur par la méthode, la valeur modifiée est retournée sur le client pour mise à jour de la variable correspondante côté client.
 Les pointeurs sur une table ou un champ sont envoyés sous forme de référence (numéro de table, numéro de champ). La valeur de l’enregistrement courant n’est pas échangée automatiquement.
@@ -369,7 +254,7 @@ Cette option fonctionne de la même façon en [mode interprété et en mode comp
 
 :::
 
-#### Exemple
+### Exemple
 
 Voici le code de la méthode projet *MyAppli* qui a l'attribut "Exécuter sur serveur" :
 
@@ -404,7 +289,7 @@ Chaque client dispose en local d'une copie de ce dossier. Le contenu du dossier 
 En outre, les postes clients peuvent être "notifiés" dynamiquement en cours de session lorsque le contenu du dossier **Resources** sur le serveur a été modifié par un développeur. Cette notification peut être déclenchée :
 
 - automatiquement par le serveur, deux minutes après la dernière modification effectuée par un client (cette temporisation permet d’éviter les notifications intempestives en cas de copie de nombreux fichiers).
-- manuellement via la commande **Aviser les clients** dans le menu d’action de l’[**Explorateur de ressources**](https://doc.4d.com/4Dv20/4D/20.2/Using-the-Resources-explorer.300-6750254.en.html) sur le poste client à l’origine de la modification.
+- or manually via the **Notify clients** command in the action menu of the [**Resources explorer**](https://doc.4d.com/4Dv20/4D/20.2/Using-the-Resources-explorer.300-6750254.en.html) on the Toolbox of the client machine at the origin of the modification.
 - par programmation, via la commande [`NOTIFY RESOURCES FOLDER MODIFICATION`](../commands/notify-resources-folder-notification). Cette commande est utile en cas de modification du contenu du dossier **Resources** sur le poste serveur via une procédure stockée.
 
 Côté client, le mode de prise en compte de l’information de modification (la notification) dépend du paramétrage de la propriété [**Mise à jour du dossier "Resources" en cours de session**](../settings/client-server.md#update-resources-folder-during-a-session). Elle peut également être définie individuellement via le sélecteur [`Auto synchro resources folder` de la commande `SET DATABASE PARAMETER`](../commands/set-database-parameter#auto-synchro-resources-folder-48). Trois choix sont proposés : **pas de synchronisation**, **synchronisation automatique** ou **demander**. Pour plus d'informations, veuillez vous référer à la section [**Options Réseau et Client-Serveur** ](../settings/client-server.md#update-resources-folder-during-a-session).

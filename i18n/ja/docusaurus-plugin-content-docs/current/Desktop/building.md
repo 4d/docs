@@ -111,8 +111,8 @@ macOS 上でアプリケーションを[公証](#ノータリゼーション_\(�
 - *Resources* フォルダー: 関連リソースは自動的にこのフォルダーにコピーされます。コンポーネントは、他のコンポーネントやプラグインを使用できないため、その他の "Components" や "Plugins" フォルダーはコピーされません。
 - *Info.plist* ファイル - このファイルはmacOS 用に[公証可能でステープル可能な](#ノータリゼーション (公証) について) コンポーネントをビルドするためには必須です(Windows においては無視されます)。 *Info.plist* ファイルが、既に[コンポーネントのroot に存在する場合](../Extensions/develop-components.md#infoplist) 、そのファイルはマージされ、そうでない場合はデフォルトのファイルが作成されます。以下の[Apple バンドルキー](https://developer.apple.com/documentation/bundleresources/information-property-list) があらかじめ入力されています:
   - アプリケーション名用に`CFBundleDisplayName` および `CFBundleName`
-  - `NSHumanReadableCopyright` は[XML キーを使用して設定](../BuildApplication/versioning.md#copyright) 可能です。
-  - アプリケーションバージョン用に `CFBundleShortVersionString` および `CFBundleVersion` (x.x.x フォーマット、例: 1.0.5)は、[XML キーを使用して設定](../BuildApplication/versioning.md#version) 可能です。
+  - `NSHumanReadableCopyright` は[XML キーを使用して設定](../BuildApplication/versioning.md#keys) 可能です。
+  - アプリケーションバージョン用に `CFBundleShortVersionString` および `CFBundleVersion` (x.x.x フォーマット、例: 1.0.5)は、[XML キーを使用して設定](../BuildApplication/versioning.md#keys) 可能です。
 
 ## アプリケーションページ
 
@@ -531,14 +531,14 @@ For more information about the data linking mode, refer to the [Last data file o
 :::note 注記
 
 - [`License info`](../commands/license-info) コマンドを使用するとアプリケーションライセンスのタイプ (*.attributes* コレクション) およびそれらの有効期限 (*.expirationDate* オブジェクト) を知ることができます。
-- The BuildApplication [`EvaluationMode`](../BuildApplication/licenses-signature.md#evaluationmode) xml key allows you to manage evaluation versions.
+- The BuildApplication [`EvaluationMode`](../BuildApplication/licenses-signature.md#licenses) xml key allows you to manage evaluation versions.
 - [`CHANGE LICENSES`](../commands/change-licenses) コマンドは、評価版から呼び出された場合には何もしません。
 
 :::
 
 #### 利用可能なライセンスを自動的に埋め込むアプリケーション
 
-このオプションを使用すると、利用可能な[運用ライセンス](../Admin/licenses.md#運用ライセンス) を自動的に埋め込んだ、すぐに使用できるアプリケーション(スタンドアロンまたはクライアントサーバー)をビルドすることができます。 This option corresponds to the [`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#automaticlicenseintegration) XML key.
+このオプションを使用すると、利用可能な[運用ライセンス](../Admin/licenses.md#運用ライセンス) を自動的に埋め込んだ、すぐに使用できるアプリケーション(スタンドアロンまたはクライアントサーバー)をビルドすることができます。 This option corresponds to the [`AutomaticLicenseIntegration`](../BuildApplication/licenses-signature.md#licenses) XML key.
 
 アプリケーションをビルドする際、4D は、マシンの [Licenses フォルダー](../commands/get-4d-folder#licenses-folder) 内にある必要なライセンスを自動的に統合します。もし有効なライセンスが複数見つかった場合、4D は以下の順番に基づいて、最も適切なものを使用します:
 

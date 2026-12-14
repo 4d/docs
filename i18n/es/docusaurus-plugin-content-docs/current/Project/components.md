@@ -39,7 +39,7 @@ Al desarrollar en 4D, los archivos de los componentes se pueden almacenar de for
 
 Esta sección describe cómo trabajar con componentes en los entornos **4D** y **4D Server**. En otros entornos, los componentes se gestionan de manera diferente:
 
-- en [4D en modo remoto](../Desktop/clientServer.md), los componentes son cargados por el servidor y enviados a la aplicación remota.
+- en [4D en modo remoto](../Desktop/cs-overview.md), los componentes son cargados por el servidor y enviados a la aplicación remota.
 - en las aplicaciones fusionadas, los componentes se [incluyen en el paso de compilación](../Desktop/building.md#plugins--components-page).
 
 :::

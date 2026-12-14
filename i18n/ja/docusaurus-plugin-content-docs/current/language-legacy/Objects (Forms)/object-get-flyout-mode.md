@@ -56,8 +56,8 @@ $mode:=OBJECT Get flyout mode(*; "myDrop")
 ## 参照 
 
 [OBJECT SET FLYOUT MODE](../commands/object-set-flyout-mode)  
-[ドロップダウンリスト](../FormObjects/dropdownList_Overview.md)  
-[フライアウトモード](../FormObjects/properties_Display.md#flyout-mode)
+[ドロップダウンリスト](../../FormObjects/dropdownList_Overview.md)  
+[フライアウトモード](../../FormObjects/properties_Display.md#flyout-mode)
 
 ## プロパティ
 

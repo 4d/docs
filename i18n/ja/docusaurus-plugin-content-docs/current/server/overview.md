@@ -3,7 +3,7 @@ id: overview
 title: 4D Server
 ---
 
-4D Server がWindows またはmacOS のインターフェースから起動された場合、[プロジェクトを作成または開く](../Desktop/clientServer.md#リモートプロジェクトを開く) ことができ、メニューバーおよび[グラフィカルな管理ウィンドウ](../ServerWindow/overview.md) を通して管理アクションを実行することができます。
+When 4D Server is launched with interface under Windows or macOS, you can [create or open projects](../Desktop/cs-connect.md#standard-connection-dialog) and execute administration actions through a menu bar and a [graphical administration window](../ServerWindow/overview.md).
 
 > 管理ウィンドウはリモートの 4D からもアクセス可能です。この点についての詳細は、 [リモートマシンからの管理](../ServerWindow/remote-admin.md) を参照ください。
 
