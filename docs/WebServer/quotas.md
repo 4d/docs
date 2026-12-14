@@ -198,12 +198,20 @@ An hour object provides the detailed activity of the hour.
 
 #### Example
 
+Only 2 days out of 30 are represented.
+
+
 ```json
 {
   "serverUsage": [
     {
-      "in": { "bytes": 200000, "requests": 450 },
-      "out": { "bytes": 250000 },
+      "in": {
+        "bytes": 200000,
+        "requests": 450
+      },
+      "out": {
+        "bytes": 250000
+      },
       "hours": [
         {
           "in": {
@@ -214,13 +222,85 @@ An hour object provides the detailed activity of the hour.
             "peakMinuteBytes": 50,
             "peakMinuteRequests": 5
           },
-          "out": { "bytes": 2000, "sessionBytes": 10, "peakMinuteBytes": 500 },
+          "out": {
+            "bytes": 2000,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 500
+          },
           "peakSessionEntitySetCount": 2000,
           "activeSessionsPeak": 100,
           "activeGuestSessionsPeak": 10
+        },
+        {
+          "in": {
+            "bytes": 1052,
+            "sessionBytes": 10,
+            "requests": 50,
+            "sessionRequests": 10,
+            "peakMinuteBytes": 52,
+            "peakMinuteRequests": 5
+          },
+          "out": {
+            "bytes": 2100,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 525
+          },
+          "peakSessionEntitySetCount": 500,
+          "activeSessionsPeak": 5,
+          "activeGuestSessionsPeak": 2
         }
+        // ... Until hour 24
+      ]
+    },
+    {
+      "in": {
+        "bytes": 50000,
+        "requests": 4000
+      },
+      "out": {
+        "bytes": 300000
+      },
+      "hours": [
+        {
+          "in": {
+            "bytes": 3000,
+            "sessionBytes": 10,
+            "requests": 100,
+            "sessionRequests": 10,
+            "peakMinuteBytes": 100,
+            "peakMinuteRequests": 5
+          },
+          "out": {
+            "bytes": 1000,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 30
+          },
+          "peakSessionEntitySetCount": 200,
+          "activeSessionsPeak": 200,
+          "activeGuestSessionsPeak": 10
+        },
+        {
+          "in": {
+            "bytes": 2150,
+            "sessionBytes": 10,
+            "requests": 100,
+            "sessionRequests": 10,
+            "peakMinuteBytes": 105,
+            "peakMinuteRequests": 5
+          },
+          "out": {
+            "bytes": 1050,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 31
+          },
+          "peakSessionEntitySetCount": 1000,
+          "activeSessionsPeak": 5,
+          "activeGuestSessionsPeak": 3
+        }
+                // ... Until hour 24
       ]
     }
+    // ... Until day 30
   ]
 }
 ```
@@ -231,9 +311,12 @@ Usage measures over the last 30 days let you analyze traffic volumes and peaks (
 
 | Web usage | Related quota |
 |---|---|
-| `in.bytes` | [`inBytesPerHour`](../API/QuotaManagerClass.md#inbytesperhour), [`inBytesPerMin`](../API/QuotaManagerClass.md#inbytespermin) |
-| `out.bytes` | [`outBytesPerHour`](../API/QuotaManagerClass.md#outbytesperhour), [`outBytesPerMin`](../API/QuotaManagerClass.md#outbytespermin) |
-| `in.requests` | [`nbRequestsPerHour`](../API/QuotaManagerClass.md#nbrequestsperhour), [`nbRequestsPerMin`](../API/QuotaManagerClass.md#nbrequestspermin) |
+| `in.bytes` | [`inBytesPerHour`](../API/QuotaManagerClass.md#inbytesperhour) |
+| `in.peakMinuteBytes` | [`inBytesPerMin`](../API/QuotaManagerClass.md#inbytespermin) |
+| `out.bytes` | [`outBytesPerHour`](../API/QuotaManagerClass.md#outbytesperhour) |
+| `out.peakMinuteBytes` | [`outBytesPerMin`](../API/QuotaManagerClass.md#outbytespermin) |
+| `in.requests` | [`nbRequestsPerHour`](../API/QuotaManagerClass.md#nbrequestsperhour) |
+| `in.peakMinuteRequests` |[`nbRequestsPerMin`](../API/QuotaManagerClass.md#nbrequestspermin) |
 | `activeSessionsPeak` | [`nbSessions`](../API/QuotaManagerClass.md#nbsessions) |
 | `activeGuestSessionsPeak` | [`nbGuestSessions`](../API/QuotaManagerClass.md#nbguestsessions) |
 | `in.sessionBytes` | [`inBytesPerHourPerSession`](../API/QuotaManagerClass.md#inbytesperhourpersession), [`inBytesPerMinPerSession`](../API/QuotaManagerClass.md#inbytesperminpersession) |
@@ -241,9 +324,26 @@ Usage measures over the last 30 days let you analyze traffic volumes and peaks (
 | `in.sessionRequests` | [`nbRequestsPerHourPerSession`](../API/QuotaManagerClass.md#nbrequestsperhourpersession), [`nbRequestsPerMinPerSession`](../API/QuotaManagerClass.md#nbrequestsperminpersession) |
 | `peakSessionEntitySetCount` | [`nbEntitySetsPerSession`](../API/QuotaManagerClass.md#nbentitysetspersession) |
 
-The `in.peakMinuteBytes`, `out.peakMinuteBytes` and `in.peakMinuteRequests` values help refine the per-minute quotas.
 
 The [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command analyzes a `WebUsage` object and returns recommended quotas, that you can then apply to the web server:
+
+### Examples
+
+If you want to automatically apply all recommended quotas:
+
+```4d
+var $usage; $recommendedQuotas: Object
+var $prop: Text
+
+$usage:=WEB Server().getUsage()
+$recommendedQuotas:=WEB Quotas from usage($usage; 1.1)
+
+For each($prop; $recommendedQuotas)
+    WEB Server().quotas[$prop]:=$recommendedQuotas[$prop]
+End for each
+```
+
+If you want to only apply selected quotas:
 
 ```4d
 var $webServer:=WEB Server
@@ -255,6 +355,8 @@ var $recommended:=WEB Quotas from usage($usage; 1.2)
 $webServer.quotas.inBytesPerHour:=$recommended.inBytesPerHour
 $webServer.quotas.nbSessions:=$recommended.nbSessions
 ```
+
+
 
 ## See also
 
