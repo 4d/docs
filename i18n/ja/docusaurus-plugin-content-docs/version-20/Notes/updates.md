@@ -5,7 +5,7 @@ title: リリースノート
 
 :::tip
 
-Read [**What’s new in 4D 20**](https://blog.4d.com/en-whats-new-in-4d-v20/), the blog post that lists all new features and enhancements in 4D 20.x LTS.
+[**4D 20 の新機能**](https://blog.4d.com/ja-whats-new-in-4d-v20/): 4D 20.x LTS の新機能と拡張機能をすべてリストアップしたブログ記事です。
 
 :::
 
@@ -13,7 +13,7 @@ Read [**What’s new in 4D 20**](https://blog.4d.com/en-whats-new-in-4d-v20/), t
 
 #### ハイライト
 
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.9): list of all bugs that have been fixed in 4D 20.9 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.9): 4D 20.9 で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 4D 20.9 以降の 4D Server に接続する4D クライアントのバージョンは、4D 20.9 以上でなければなりません。
 
@@ -23,13 +23,13 @@ Read [**What’s new in 4D 20**](https://blog.4d.com/en-whats-new-in-4d-v20/), t
 
 - 4D 20.8 LTS は Windows 11 25H2 対応です。
 - 4D 20.8 LTS は macOS Tahoe (macOS 26) 対応です。
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.8): list of all bugs that have been fixed in 4D 20.8 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.8): 4D 20.8 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 ## 4D 20.7 LTS
 
 #### ハイライト
 
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.7): list of all bugs that have been fixed in 4D 20.7 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.7): 4D 20.7 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 :::note 4D v20.7 以降の4D Server に接続する最小クライアントバージョンについて
 
@@ -39,28 +39,28 @@ Read [**What’s new in 4D 20**](https://blog.4d.com/en-whats-new-in-4d-v20/), t
 
 #### 動作の変更
 
-- As of 4D **20.7 HF2**, the [`Time`](https://doc.4d.com/4dv20/help/command/en/page179.html) command returns a negative time expression when the *timeValue* parameter is negative. For instance, `Time("-01:02:03")` will now return -01:02:03. 過去のリリースにおいては、負の符号は無視されていました。
+- 4D **20.7 HF2** 以降、 [`Time`](https://doc.4d.com/4dv20/help/command/en/page179.html) コマンドは、*timeValue* 引数が負の値の場合には、負の時間式を返すようになりました。例えば、`Time("-01:02:03")` は、 -01:02:03 を返すようになりました。過去のリリースにおいては、負の符号は無視されていました。
 
 ## 4D 20.6 LTS
 
 #### ハイライト
 
-:::info Evaluation applications
+:::info 評価版アプリケーション
 
-Starting with nightly build **101734**, the Build application dialog box has a new option allowing to build evaluation applications. See [description in the 4D Rx documentation](../../../docs/Desktop/building#evaluation-application).
+ナイトリービルド **101734** 以降、アプリケーションビルド画面には評価版アプリケーションをビルドするための新しいオプションが表示されるようになりました。詳細に関しては[4D Rリリース版のドキュメンテーションの詳細](../../../docs/Desktop/building#evaluation-application) を参照してください。
 
 :::
 
 - 4D 20.6 LTS はWindows Server 2025 対応です。
 
-:::warning KNOWN ISSUE ON WINDOWS SERVER 2025
+:::warning WINDOWS SERVER 2025 での既知の問題
 
 Windows Server 2025 では、新しいWindows 印刷ダイアログボックス内での一部のカスタムのオプションは利用不可となっており、現在調査中です。この問題はHotfixで修正される予定です。
 
 :::
 
 - [埋め込みライセンスなしでスタンドアロンアプリケーションをビルドすること](../Desktop/building.md#licenses) が可能になりました。
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.6): list of all bugs that have been fixed in 4D 20.6 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.6): 4D 20.6 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 ## 4D 20.5 LTS
 
@@ -69,19 +69,19 @@ Windows Server 2025 では、新しいWindows 印刷ダイアログボックス�
 - 4D 20.5 LTD は Windows 11 24H2 対応です。
 - 4D 20.5 LTS は macOS Sequoia (macOS 15) 対応です。
 
-:::warning Known issue on Windows 11 24H2
+:::warning Windows 11 24H2における既知の問題
 
 Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PDF を生成すると、現在調査中の問題が原因で失敗する可能性があります。 4Dアプリケーションで頻繁に PDF を印刷する場合、Windows 11 24H2 へのアップグレードはされないことをお勧めします。
 
 :::
 
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.5): list of all bugs that have been fixed in 4D 20.5 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.5): 4D 20.5 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 ## 4D 20.4 LTS
 
 #### ハイライト
 
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.4): list of all bugs that have been fixed in 4D 20.4 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.4): 4D 20.4 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 ## 4D 20.3 LTS
 
@@ -89,7 +89,7 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 
 - CEF が Chromium 5993 にアップデートされました。
 - SpreadJS は 4D 20.2 HF1 でバージョン 16.2.6 にアップデートされました。
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.3): list of all bugs that have been fixed in 4D 20.3 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.3): 4D 20.3 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 #### 動作の変更
 
@@ -113,12 +113,12 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 
 :::
 
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.2): list of all bugs that have been fixed in 4D 20.2 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.2): 4D 20.2 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 #### 動作の変更
 
 - 4D 20.2 以降、4D 20 LTS は Windows Server 2012 R2 との互換性がなくなりました。
-- **警告**: [4D.FileHandle](../API/FileHandleClass.md) オブジェクトの [`offset`](../API/FileHandleClass.md#offset) の開始値が誤って 0 ではなく 1 に設定されていました。  **20.1 HF1** および **20 R2** のバージョンで 4D が修正され、この値が 0 になりました。 **20.1 HF1** および **20 R2** のバージョンで 4D が修正され、この値が 0 になりました。 A fix has been made in 4D as of versions **20.2** (20.1 HF1) and **20 R2** and the value is now 0.
+- **警告**: [4D.FileHandle](../API/FileHandleClass.md) オブジェクトの [`offset`](../API/FileHandleClass.md#offset) の開始値が誤って 0 ではなく 1 に設定されていました。  **20.1 HF1** および **20 R2** のバージョンで 4D が修正され、この値が 0 になりました。 **20.1 HF1** および **20 R2** のバージョンで 4D が修正され、この値が 0 になりました。 **20.2** (20.1 HF1) および **20 R2** のバージョンで 4D が修正され、この値が 0 になりました。
 
 ## 4D 20.1 LTS
 
@@ -133,7 +133,7 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 
 :::
 
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20.1): list of all bugs that have been fixed in 4D 20.1 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20.1): 4D 20.1 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 ## 4D 20 LTS
 
@@ -145,8 +145,8 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 
 :::
 
-- New `plugins` property in the *options* parameter for the [`Compile project`](https://doc.4d.com/4dv20/help/command/en/page1760.html) command.
-- 4D Server automatically integrates multiple journals: [Automatic restore](../Backup/settings.md#automatic-restore-and-log-integration).
+- [`Compile project`](https://doc.4d.com/4dv20/help/command/ja/page1760.html) コマンドの *options* パラメーターに `plugins` プロパティが新しく追加されました。
+- 4D Server は、複数のジャーナルを自動的に統合します: [自動復元](../Backup/settings.md#自動復元とログの統合)。
 - [IMAP Transporter クラス](../API/IMAPTransporterClass.md): [`.getBoxInfo()`](../API/IMAPTransporterClass.md#getboxinfo) が *id* を返すようになりました。[`.selectBox()`](../API/IMAPTransporterClass.md#selectbox) が *id*, *flags* および *permanentFlags* を返すようになりました。[`.addFlags()`](../API/IMAPTransporterClass.md#addflags) と [`.removeFlags()`](../API/IMAPTransporterClass.md#removeflags) がカスタムキーワードをサポートするようになりました。
 - 新しい [WebSocketServer](../API/WebSocketServerClass.md) と [WebSocketConnection](../API/WebSocketConnectionClass.md) クラスで、4D から WebSocket 接続を作成および管理できるようになりました。
 - ユーザークラス定義で [`property`](../Concepts/classes.md#property) キーワードをサポート。
@@ -168,7 +168,7 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 - [`4D.HTTPRequest.new()`](../API/HTTPRequestClass.md#4dhttprequestnew) の新しいオプション `validateTLSCertificate` で、証明書の自動検証を管理できるようになりました。
 - 4Dランゲージコマンド: doc.4d.com の [新着](https://doc.4d.com/4Dv20/4D/20/What-s-new.901-6237190.ja.html) ページ。
 - 4D Write Pro: doc.4d.com の [新着](https://doc.4d.com/4Dv20/4D/20/What-s-new.901-6229455.ja.html) ページ。
-- [**Fixed bugs list**](https://developer.4d.com/FixedBugsList/versions/20): list of all bugs that have been fixed in 4D 20 LTS.
+- [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/20): 4D 20 LTS で修正されたバグのリストです(日本語版は [こちら](https://4d-jp.github.io/category/#%E4%BF%AE%E6%AD%A3%E3%83%AA%E3%82%B9%E3%83%88))。
 
 #### 動作の変更
 
@@ -198,7 +198,7 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 #### 動作の変更
 
 - HTTP RFC に準拠するため、[`HTTPRequestClass.response.headers`](../API/HTTPRequestClass.md#response) プロパティは、すべてのヘッダー名を **小文字で** 返すようになりました。以前と同じふるまいが必要な場合には、新しい [`HTTPRequestClass.response.rawHeaders`](../API/HTTPRequestClass.md#response) プロパティを使用します。
-- When a [bevel button with linked pop-up menu](../FormObjects/properties_TextAndPicture.md#with-pop-up-menu) is assigned a standard action, the standard action is no longer generated if a pop-up menu option is selected.
+- 標準アクションが適用されている [リンクされているポップアップメニューの付いたベベルボタン](../FormObjects/properties_TextAndPicture.md#ポップアップメニューあり) で、ポップアップメニューのオプションが選択された場合、その標準アクションは実行されなくなりました。
 - Blink (CEF) を使用する Webエリアにおいて、外部スクリプトによって表示されるダイアログは、 `setTimeout()` JS 関数から呼び出されていないとブロックされるようになりました。これは、現在のCEFのアップデートにより、`alert()` や `print()` などの関数によって表示されるダイアログが、OS ではなく Web エリアで処理されるようになったためです。 [`WA Evaluate JavaScript`](https://doc.4d.com/4dv19/help/command/ja/page1029.html) と [`WA EXECUTE JAVASCRIPT`](https://doc.4d.com/4dv19/help/command/ja/page1043.html) 参照。
 
 ### 4D 19 R7
@@ -240,7 +240,7 @@ Windows 11 24H2 では、Microsoft Print to PDFドライバーを使用して PD
 
 ### 4D 19 R5
 
-- The project [directory.json file](../Users/handling_users_groups.md#directoryjson-file) can now be [embedded in the server](../Desktop/building.md#embed-the-project-users-and-groups-in-built-server-application) at build time, allowing you to deploy a client/server application with a basic security user and group configuration.
+- ビルド時に、プロジェクトの [directory.json ファイル](../Users/handling_users_groups.md#directoryjson-file) を [サーバーに埋め込む](../Desktop/building.md#ビルドしたサーバーアプリケーションにプロジェクトのユーザーとグループを埋め込む) ことができるようになりました。 これにより、基本的なセキュリティのユーザーとグループ構成でクライアント/サーバーアプリケーションを運用することができます。
 - ビルドするアプリケーションで、[使用しないモジュールの選択を解除](../Desktop/building.md#モジュールの選択解除) できるようになりました。
 - *MeCab* ライブラリが、すべての macOS 4Dアプリケーションにデフォルトで含まれるようになりました。日本語テキストの管理に特化したこのライブラリは、以前のリリースでは日本語版の macOS 4D でのみ利用可能でした。最終的なアプリケーションでこのライブラリが必要ない場合は、[選択を解除](../Desktop/building.md#モジュールの選択解除) することができます。
 - [クライアント/サーバーの最適化](../ORDA/remoteDatastores.md#クライアントサーバーの最適化): 新しいクラス関数により、ORDAキャッシュと最適化コンテキストの内容を操作することができます。詳細は、[コンテキストの事前設定](../ORDA/remoteDatastores.md#コンテキストの事前設定) および [ORDAキャッシュ](../ORDA/remoteDatastores.md#ordaキャッシュ) を参照ください。
@@ -274,7 +274,7 @@ WA OPEN URL(*;"WebArea";WA Get last filtered URL(*;"WebArea"))
 - ループにおける [break と continue](../Concepts/flow-control.md#break-と-continue) 文のサポート。
 - [return](../Concepts/flow-control.md#return-expression) 文と、値を返すための [return {expression}](../Concepts/parameters.md#return-expression) 文のサポート。
 - [複合代入演算子](../Concepts/operators.md#複合代入演算子)、[短絡演算子](../Concepts/operators.md#短絡演算子)、および [三項演算子](../Concepts/operators.md#三項演算子) のサポート。
-- The [Code Editor](../code-editor/overview.md) now includes an dropdown tool and supports markers for better code navigation.
+- コードナビゲーションを改善するため、[コードエディター](../code-editor/overview.md) にドロップダウンツールが追加され、コードにマーカーを追加できるようになりました。
 - 新しい環境設定: 一般ページの [**Project ソースファイルにトークンを含める**](../Preferences/general.md#project-ソースファイルにトークンを含める) および、メソッドページの [**クリップボードを表示**](../Preferences/methods.md#クリップボードを表示)。
 - エンティティを [lock/unlock](../REST/$lock.md) するための新しい REST リクエスト。
 - [4D View Pro](../ViewPro/getting-started.md) の章が次の新コマンドとともに追加されました: [VP Copy to object](../ViewPro/method-list.md#vp-copy-to-object), [VP MOVE CELLS](../ViewPro/method-list.md#vp-move-cells), [VP PASTE FROM OBJECT](../ViewPro/method-list.md#vp-paste-from-object)。
@@ -284,7 +284,7 @@ WA OPEN URL(*;"WebArea";WA Get last filtered URL(*;"WebArea"))
 - [三項演算子](../Concepts/operators.md#三項演算子) のサポートに伴い、コロン ":" は今後、変数名、フィールド名、定数名、関数名、プラグイン名、プロジェクトメソッド名に使用できなくなります。データベース/プロジェクトにおいてコロンを含む識別子が使用されている場合には、v19 R4 以降への変換前にそれらを置換する必要があります。 置換しない場合、コード内でエラーが起きる可能性があります。たとえば、*a:b* という名前の変数があった場合、これが三項演算子シンタックスとして誤解されてしまう可能性があります:
 
 ```4d
-$value:=($size>1000)? a:b // Here 'a:b' is viewed as a ternary operator.
+$value:=($size>1000)? a:b // この場合 'a:b' は三項演算子として解釈されます。
 ```
 
 ### 4D 19 R3
@@ -312,9 +312,9 @@ ALERT($param1+" "+$param2)
 
 詳細については、こちらの [ブログ記事](https://blog.4d.com/ja/stop-press-accessing-parameters-not-being-passed-is-possible) を参照ください。この全体的な変更を利点を活かすため、呼び出し先メソッドと呼び出し元メソッドの両方を再コンパイルする必要があります。 そのため、コンポーネントの再コンパイルが必要になります。
 
-- Debugging web server sessions [is easier on 4D Server](../WebServer/sessions.md).
+- Webサーバーセッションのデバッグが [4D Server 上で容易になりました](../WebServer/sessions.md)。
 
-- The new [4D NetKit](https://github.com/4d/4D-NetKit/tree/20.x) component allows you to connect to third-party APIs such as Microsoft Graph.
+- 新しい [4D NetKit](https://github.com/4d/4D-NetKit/tree/20.x) コンポーネントを使って、Microsoft Graph などのサードパーティーAPI に接続することができます。
 
 - ツールボックス、<code>CHANGE PASSWORD</code> コマンド、または <code>Set user properties</code> コマンドを使用してパスワードを変更した際に、この新しいアルゴリズムが自動的に使用されます。ツールボックス、`CHANGE PASSWORD` コマンド、または `Set user properties` コマンドを使用してパスワードを変更した際に、この新しいアルゴリズムが自動的に使用されます。パスワードが一度変更されると、4D 19 R3 より前のバージョンで同じデータベースを開いた際には、そのアカウントの認証が拒否されます (ログインできません)。そのため、4Dパスワードを使用している場合には、4D 19 R3 以降のバージョンにアップグレードする前に .4db ファイル (バイナリーデータベース) または directory.json ファイル (プロジェクトデータベース) をバックアップしておくことが強く推奨されます。
 
