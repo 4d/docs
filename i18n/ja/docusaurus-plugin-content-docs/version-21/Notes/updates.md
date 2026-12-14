@@ -20,6 +20,8 @@ title: リリースノート
 4D 21.3 LTS 以降、より新しいビルドへのアップデート(例えば21.2 から21.3 など)は、自動ライセンス検証をトリガーします(ここ何年も4D がR リリースに対して行ってきたことと似ています)。  
 このプロセスは `4d.com` へのアクセスが可能なインターネット接続を必要とし、配布された製品環境(4D Server や 4D Desktop など)内では、カレントのライセンスがカレントのコンピューターに対して有効化されている限りは完全に自動的に実行されます。 (4D パートナー契約を通して提供される)4D Developer ライセンスに対しては、ライセンス管理は4D アカウントを通して行われます。詳細は[4D Developer 自動アクティベーション](https://blog.4d.com/4d-developer-automatic-activation/) のblog 記事内にまとめられています。[ログイン](../GettingStarted/Installation.md#ログイン) している場合、これは完全に自動に動作します。ログインしていない場合、ログイン情報を入力する必要がある場合があります。
 
+If your machine has no internet access, or if the connection is blocked by a firewall or proxy, 4D 21.3 will not be able to verify your license and will not run. To avoid this, we recommend allowing access to `https://autoregistration.4d.fr` and `https://autoregistration.4d.com` in your firewall or proxy configuration. Otherwise, you will need to perform a [deferred activation](../Admin/licenses.md#deferred-activation).
+
 ## 4D 21.2 LTS
 
 #### ハイライト

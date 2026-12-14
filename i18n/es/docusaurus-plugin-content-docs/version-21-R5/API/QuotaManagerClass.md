@@ -103,7 +103,7 @@ Si se define un valor superior al de la propiedad `maxEntitySetTimeout`, dicho v
 
 :::
 
-No se puede pasar un valor <=0 (en ese caso se produce un error). Para restablecer el valor de la propiedad para la sesión, pase *undefined*.
+No se puede pasar un valor <=0 (en ese caso se produce un error). Para restablecer el valor de la propiedad para la sesión, pase *Null*.
 
 #### Ejemplo
 
@@ -165,7 +165,7 @@ Alcance: [servidor global](./WebServerClass.md#scope-levels)
 
 #### Descripción
 
-La propiedad `.inBytesPerMinPerSession` contiene <!-- REF #QuotaManagerClass.inBytesPerMinPerPerPerSession.Summary -->el número máximo total de bytes que el servidor Web puede recibir para una sesión en un minuto <!-- END REF -->.
+La propiedad `.inBytesPerMinPerSession` contiene <!-- REF #QuotaManagerClass.inBytesPerMinPerSession.Summary -->el número máximo total de bytes que el servidor Web puede recibir para una sesión en un minuto <!-- END REF -->.
 
 Alcance: [sesión por defecto](./WebServerClass.md#scope-levels)
 
@@ -201,7 +201,7 @@ http://127.0.0.1/rest/People?$filter=ID>=4&$method=entityset&$timeout=3000
 
 ... entonces el tiempo de espera definido en la solicitud es ignorado y el conjunto de entidades será liberado después de 40 minutos si no se utiliza durante este período de tiempo.
 
-No se puede pasar un valor <=0 (en ese caso se produce un error). Para restablecer el valor de la propiedad para la sesión, pase *undefined*.
+No se puede pasar un valor <=0 (en ese caso se produce un error). Para restablecer el valor de la propiedad para la sesión, pase *Null*.
 
 #### Ejemplo
 
@@ -235,7 +235,7 @@ Por defecto, no hay límite para conjuntos de entidades [almacenados en memoria 
 
 Cuando se alcanza el número máximo de conjuntos de entidades permitidas, una solicitud REST que necesita crear un entity set obtendrá un [**status code HTTP 429** y una respuesta de error](../REST/REST_requests.md#rest-status-and-response), hasta que al menos un entity set sea liberado. Puede liberar un conjunto de entidades de la caché mediante el [comando `$release` REST](../REST/$entityset.md#entitysetrelease).
 
-No se puede pasar un valor <=0 (en ese caso se produce un error). Para restablecer el valor de la propiedad para la sesión, pase *undefined*.
+No se puede pasar un valor <=0 (en ese caso se produce un error). Para restablecer el valor de la propiedad para la sesión, pase *Null*.
 
 #### Ejemplo
 
@@ -262,7 +262,7 @@ Esta cuota sólo se aplica a una sesión REST.
 
 :::
 
-La propiedad `.nbEntitySetsPerSession` contiene <!-- REF #QuotaManagerClass.deeEntitySetsPerSession.Summary -->el número máximo de conjuntos de entidades permitidos en memoria para cada sesión REST<!-- END REF -->.
+La propiedad `.nbEntitySetsPerSession` contiene <!-- REF #QuotaManagerClass.nbEntitySetsPerSession.Summary -->el número máximo de conjuntos de entidades permitidos en memoria para cada sesión REST<!-- END REF -->.
 
 Alcance: [sesión por defecto](./WebServerClass.md#scope-levels)
 
@@ -278,7 +278,12 @@ Alcance: [sesión por defecto](./WebServerClass.md#scope-levels)
 
 La propiedad `.nbGuestSessions` contiene <!-- REF #QuotaManagerClass.nbGuestSessions.Summary -->el número total máximo de [sesiones de invitado](./SessionClass.md#isguest) activas en el servidor web<!-- END REF -->.
 
-Alcance: [servidor global](./WebServerClass.md#scope-levels)
+:::note
+
+Dado que toda nueva sesión web [comienza como una sesión de invitado](./SessionClass.md#isguest), tener en cuenta que una vez alcanzada la cuota de sesión de invitado, no se puede crear una nueva sesión, incluso si la cuota `.nbSessions` no se alcanza.
+
+:::
+Scope: [server global level](./WebServerClass.md#scope-levels)
 
 <!-- END REF -->
 
@@ -304,7 +309,7 @@ Alcance: [servidor global](./WebServerClass.md#scope-levels)
 
 #### Descripción
 
-La propiedad `.nbRequestsPerHourPerSession` contiene <!-- REF #QuotaManagerClass.deeRequestsPerHourPerSession.Summary -->el número máximo de solicitudes que una sesión puede recibir en una hora<!--END REF -->.
+La propiedad `.nbRequestsPerHourPerSession` contiene <!-- REF #QuotaManagerClass.nbRequestsPerHourPerSession.Summary -->el número máximo de solicitudes que una sesión puede recibir en una hora<!--END REF -->.
 
 Alcance: [sesión por defecto](./WebServerClass.md#scope-levels)
 
@@ -332,7 +337,7 @@ Alcance: [servidor global](./WebServerClass.md#scope-levels)
 
 #### Descripción
 
-La propiedad `.nbRequestsPerMinPerSession` contiene <!-- REF #QuotaManagerClass.deeRequestsPerMinPerSession.Summary -->el número máximo de solicitudes que una sesión puede recibir en un minuto <!--END REF -->.
+La propiedad `.nbRequestsPerMinPerSession` contiene <!-- REF #QuotaManagerClass.nbRequestsPerMinPerSession.Summary -->el número máximo de solicitudes que una sesión puede recibir en un minuto <!--END REF -->.
 
 Alcance: [sesión por defecto](./WebServerClass.md#scope-levels)
 

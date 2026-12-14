@@ -29,7 +29,7 @@ Los permisos controlan el acceso a los objetos o funciones del almacén de datos
 
 ## Alcance
 
-Los permisos se aplican a **las sesiones web y REST**: [solicitudes REST](../REST/gettingStarted.md), incluidas las [páginas Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), las sesiones de [`Open datastore`](../commands/open-datastore), las [sesiones MCP](../WebServer/mcp-server.md) y **el código 4D ejecutado en un proceso web**. Esto incluye [las funciones expuestas](./ordaClasses.md), [los gestores de solicitudes HTTP](../WebServer/http-request-handler.md), el [método base On Web Connection](../commands/on-web-connection-database-method) y cualquier código al que estos hagan referencia. Por ejemplo, una llamada a una función permitida seguirá fallando si la función lee una clase de datos para la que la sesión no tiene permiso de lectura.
+Permissions apply to **web and REST sessions**: [REST requests](../REST/gettingStarted.md), including [Qodly pages](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), [`Open datastore`](../commands/open-datastore) sessions, and **4D code executed in a web process**. Esto incluye [las funciones expuestas](./ordaClasses.md), [los gestores de solicitudes HTTP](../WebServer/http-request-handler.md), el [método base On Web Connection](../commands/on-web-connection-database-method) y cualquier código al que estos hagan referencia. Por ejemplo, una llamada a una función permitida seguirá fallando si la función lee una clase de datos para la que la sesión no tiene permiso de lectura.
 
 :::info Excepción
 

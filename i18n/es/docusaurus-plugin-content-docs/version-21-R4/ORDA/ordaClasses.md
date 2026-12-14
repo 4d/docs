@@ -1041,9 +1041,9 @@ En este caso también debe añadirse la palabra clave `exposed`, de lo contrario
 
 :::caution
 
-`onHTTPGet` permite que la función también sea llamada con GET, por ejemplo siguiendo un enlace. Depending on the session cookie's [`SameSite` value](../WebServer/webServerConfig.md#session-cookie-samesite), a link on another website can then send a request that runs in the session of the user logged in to your application.
+`onHTTPGet` permite que la función también sea llamada con GET, por ejemplo siguiendo un enlace. En función del [valor `SameSite`](../WebServer/webServerConfig.md#session-cookie-samesite) de la cookie de sesión, un enlace de otra página web puede enviar una solicitud que se ejecute en la sesión del usuario que haya iniciado sesión en su aplicación.
 
-Utilice `onHTTPGet` sólo para funciones que leen y devuelvan contenidos, como un archivo para descargar, una imagen o un informe. Do not use `onHTTPGet` for a function that changes anything (i.e. that creates, modifies or deletes data, issues or revokes credentials, sends a message).
+Utilice `onHTTPGet` sólo para funciones que leen y devuelvan contenidos, como un archivo para descargar, una imagen o un informe. No utilices `onHTTPGet` para una función que realice cambios de ningún tipo (es decir, que cree, modifique o elimine datos, emita o revoque credenciales, o envíe un mensaje).
 
 :::
 

@@ -13,7 +13,7 @@ Cette commande hiérarchique comporte des sous-menus permettant de [créer un pr
 
 ### Ouvrir.../Ouvrir récent
 
-Ces commandes permettent d'[ouvrir un projet avec 4D Server](../Desktop/clientServer.md#opening-a-remote-project). La commande **Ouvrir récent>** affiche un sous-menu répertoriant les projets récemment ouverts par 4D Server. Pour réinitialiser ce menu, sélectionnez la commande **Effacer le menu**.
+Ces commandes permettent d'[ouvrir un projet avec 4D Server](../Desktop/cs-connect.md#standard-connection-dialog). La commande **Ouvrir récent>** affiche un sous-menu répertoriant les projets récemment ouverts par 4D Server. Pour réinitialiser ce menu, sélectionnez la commande **Effacer le menu**.
 
 ### Fermer le projet...
 

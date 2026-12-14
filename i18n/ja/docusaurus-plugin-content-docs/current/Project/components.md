@@ -39,7 +39,7 @@ title: 依存関係
 
 この章では、**4D** と **4D Server** 環境でのコンポーネントの使用方法について説明します。他の環境では、コンポーネントの管理は異なります:
 
-- [リモートモードの 4D](../Desktop/clientServer.md) では、サーバーがコンポーネントを読み込み、リモートアプリケーションに送信します。
+- [リモートモードの 4D](../Desktop/cs-overview.md) では、サーバーがコンポーネントを読み込み、リモートアプリケーションに送信します。
 - 統合されたアプリケーションでは、コンポーネントは [ビルドする際に組み込まれます](../Desktop/building.md#プラグインコンポーネントページ)。
 
 :::
@@ -364,7 +364,7 @@ GitHubでリリースが作成されると、そこに**タグ** と**バージ�
 :::note 注記
 
 - [**Components** フォルダー](architecture.md#components) からロードされたコンポーネントに関しては`dependencies.json` は無視されます。
-- You can retrieve the dependency list ordered for compilation using the [`Project dependencies`](../commands/project-dependencies) command.
+- [`Project dependencies`](../commands/project-dependencies) コマンドを使用することで、コンパイル用の順番に並べられた依存関係のリストを取得することができます。
 
 :::
 

@@ -12,8 +12,8 @@ Lea [**Las novedades en 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/),
 - Soporte de la firma de correo electrónico de S/MIME a través de las nuevas propiedades de clase [`4D.SMTPTransporter`](../API/SMTPTransporterClass.md): [`.certificate`](../API/SMTPTransporterClass.md#certificate) o [`.certificateName`](../API/SMTPTransporterClass.md#certificatename) (suministro del certificado) y [`.certificatePassword`](../API/SMTPTransporterClass.md#certificatepassword).
 - Ahora puede [compilar un componente directamente desde el host](../Project/compiler.md#compile-components).
 - Soporte de formularios lista en la [renderización **Fluent UI**](../FormEditor/forms.md#fluent-ui-rendering) en Windows.
-- 4D.Vector fields: [new specific icon](../Develop/field-properties.md#4dvector-class) and new [dedicated index types](../Develop/structure-indexes.md#vector-index).
-- Support of vector indexes in [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index) 4D language commands.
+- Campos 4D.Vector: [nuevo icono específico](../Develop/field-properties.md#4dvector-class) y nuevos [tipos de índice vectoriales dedicados](../Develop/structure-indexes.md#vector-index).
+- Soporte de índices vectoriales en los comandos 4D [`CREATE INDEX`](../commands/create-index) y [`SET INDEX`](../commands/set-index).
 - Nueva función [dataClass.getIndexes()](../API/DataClassClass.md#getindexes).
 - Nueva [propiedad `.precision`](../API/VectorClass.md#precision) en los objetos de la clase `4D.Vector`.
 - Acceso directo a la [plataforma 4D Corner](https://corner.4d.com/) desde el [gestor de dependencias](../Project/components.md#using-4d-corner).
@@ -21,10 +21,10 @@ Lea [**Las novedades en 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/),
 - Text Area and Input objects: New [top padding](../FormObjects/properties_CoordinatesAndSizing.md#top-padding), [bottom padding](../FormObjects/properties_CoordinatesAndSizing.md#bottom-padding), [left padding](../FormObjects/properties_CoordinatesAndSizing.md#left-padding), [right padding](../FormObjects/properties_CoordinatesAndSizing.md#right-padding) with related [CSS support](../FormEditor/createStylesheet.md#attribute-mapping). Soporte de [alineación vertical](../FormObjects/properties_Text.md#vertical-alignment).
 - Nuevos comandos [`OBJECT SET PADDING`](../commands/object-set-padding) y [`OBJECT Get padding`](../commands/object-get-padding) para gestionar las márgenes interiores por programación.
 - New inner border design for [custom buttons](../FormObjects/button_overview.md#custom), [custom check boxes](../FormObjects/checkbox_overview.md#custom) and [custom radio buttons](../FormObjects/radio_overview.md#custom): support of [fill color](../FormObjects/properties_BackgroundAndBorder.md#background-color--fill-color) and [corner radius](../FormObjects/properties_BackgroundAndBorder.md#corner-radius) properties; new [Border width](../FormObjects/properties_BackgroundAndBorder.md#border-width) property.
-- Support of ["System rounded" border line style](../FormObjects/properties_BackgroundAndBorder.md#border-line-style) property for [inputs](../FormObjects/input_overview.md), compliant with macOS *Liquid glass* design. Also supported by [`OBJECT SET BORDER STYLE`](../commands/object-set-border-style) and [`OBJECT GET BORDER STYLE`](../commands/object-get-border-style) commands.
-- New ["Border color" property](../FormObjects/properties_BackgroundAndBorder.md#border-color) available for most form objects. Los comandos [`OBJECT SET RGB COLORS`](../commands/object-set-rgb-colors) y [`OBJECT GET RGB COLORS`](../commands/object-get-rgb-colors) admiten un nuevo parámetro *borderColor*.
+- Soporte de la propiedad [estilo de borde "Sistema redondeado"](../FormObjects/properties_BackgroundAndBorder.md#border-line-style) para los [campos de entrada](../FormObjects/input_overview.md), compatible con el diseño de macOS *Liquid glass*. También soportado por los comandos [`OBJECT SET BORDER STYLE`](../commands/object-set-border-style) y [`OBJECT GET BORDER STYLE`](../commands/object-get-border-style).
+- Nueva propiedad [Color del borde](../FormObjects/properties_BackgroundAndBorder.md#border-color) disponible para la mayoría de los objetos de formulario. Los comandos [`OBJECT SET RGB COLORS`](../commands/object-set-rgb-colors) y [`OBJECT GET RGB COLORS`](../commands/object-get-rgb-colors) admiten un nuevo parámetro *borderColor*.
 - [Nueva preferencia **Editor de código**](../Preferences/methods.md#code-editor) para utilizar automáticamente el editor de código 4D o VS Code al crear o abrir métodos y clases 4D.
-- [New **4D Embedding Studio** component](../embedding-studio/overview.md) that helps you create and manage vector embeddings within your entities.
+- [Nuevo componente **4D Embedding Studio**](../embedding-studio/overview.md) que le ayuda a crear y gestionar representaciones vectoriales dentro de sus entidades.
 - [**Lista de bugs corregidos**](https://developer.4d.com/FixedBugsList/versions/21_R5): lista de todos los bugs que se han corregido en 4D 21 R5.
 
 #### Cambios de comportamiento
@@ -33,7 +33,7 @@ Lea [**Las novedades en 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/),
 
 :::warning Precisión por defecto de los vectores
 
-En 4D 21 R5 y versiones posteriores, los vectores se crean con una [precisión de 32 bits por defecto](../API/VectorClass.md#4dvectornew). En versiones anteriores, solo se disponía de una precisión de 64 bits. If you reopen a project containing vectors created in 4D 21 R5 or later using default precision (or explicitly set to 32-bit) with an ealier version, those vectors will be empty and their values will be lost.
+En 4D 21 R5 y versiones posteriores, los vectores se crean con una [precisión de 32 bits por defecto](../API/VectorClass.md#4dvectornew). En versiones anteriores, solo se disponía de una precisión de 64 bits. Si reabre un proyecto que contiene vectores creados en 4D 21 R5 o más adelante con la precisión por defecto (o explícitamente definida en 32 bits) con una versión anterior, esos vectores estarán vacíos y sus valores se perderán.
 
 :::
 

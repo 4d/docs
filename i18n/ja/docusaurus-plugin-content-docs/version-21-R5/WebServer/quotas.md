@@ -114,6 +114,12 @@ Web サーバーは、受信するリクエストごとに事前処理中にク�
 
 クォータ制限は正の整数でなければなりません。 *Undefined* 値の場合は、クォータが設定されておらず、適用もされていないことを意味します。クォータの値をゼロまたは負の値に設定した場合にはエラーが生成され、既存のクォータの値は変更されないままとなります。
 
+To reset a quota value, pass *Null* in the property, for example:
+
+```4d
+WEB Server.quotas.inBytesPerHour:=Null //resets the quota
+```
+
 クォータのカウンターは各4D Server インスタンスごとにメモリに保存され、複数のサーバーインスタンス間で共有されることはありません。
 
 ## コンポーネントWebサーバー

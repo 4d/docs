@@ -117,7 +117,7 @@ Las funcionalidades estándar del IDE 4D están disponibles para el componente. 
 
 ### Compilación de componentes
 
-You can compile a component [directly from the host project](../Project/compiler.md#compile-components) without having to open it separately, provided it is compliant with the [requirements](../Project/compiler.md#requirements).
+Puede compilar un componente [directamente desde el proyecto host](../Project/compiler.md#compile-components) sin tener que abrirlo por separado, siempre que sea compatible con las [condiciones](../Project/compiler.md#requirements).
 
 ### Buscar y reemplazar
 

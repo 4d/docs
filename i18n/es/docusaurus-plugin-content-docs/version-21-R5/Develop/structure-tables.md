@@ -264,7 +264,7 @@ Para crear una llave primaria desde el editor de estructuras:
 1. Seleccione los campos que componen la llave primaria de la tabla.
 2. Haga clic derecho y elija **Crear llave primaria** en el menú contextual (este comando sólo se muestra para campos cuyo tipo es elegible para las llaves primarias).
 
-No puede tener más de una llave primaria para cada tabla. If a primary key is already specified, a warning dialog box appears indicating that the existing primary key will first be disabled.
+No puede tener más de una llave primaria para cada tabla. Si ya se especificó una llave primaria, aparece un cuadro de diálogo de advertencia que indica que la llave primaria existente se desactivará.
 
 La llave primaria se crea inmediatamente. Los campos incluidos en la llave primaria están *subrayados* en el editor y su descripción SQL muestra la palabra clave **PRIMARY KEY**.
 
@@ -272,7 +272,7 @@ Cuando crea una llave primaria en una tabla que ya contiene registros (usando un
 
 - Los campo(s) pertenecientes a la llave primaria no pueden contener ningún valor duplicado. Si existen valores duplicados para la llave en los registros de la tabla, un cuadro de diálogo de advertencia parece indicar que no es posible crear la llave por esta razón.
 - Si los valores duplicados están en blanco o son nulos (como en el caso de un campo clave añadido), puede marcar la opción de generación automática correspondiente (para campos Alpha o para campos Entero largo).  
-En este caso, 4D examina todos los registros de la tabla y asigna automáticamente un valor calculado a cada llave primaria. Note that this process is sequential and may require a significant amount of time if there are a sizable number of records.
+En este caso, 4D examina todos los registros de la tabla y asigna automáticamente un valor calculado a cada llave primaria. Tenga en cuenta que este proceso es secuencial y puede requerir una cantidad significativa de tiempo si hay un número considerable de registros.
 
 > **Nota:** las columnas pertenecientes a la llave primaria no aceptan valores NULL.
 
@@ -280,19 +280,19 @@ En este caso, 4D examina todos los registros de la tabla y asigna automáticamen
 
 Para eliminar una llave primaria de una tabla:
 
-1. Right-click on the table containing the primary key and choose **Remove primary key** in the context menu.
+1. Haga clic derecho en la tabla que contiene la llave primaria y elija **Eliminar la llave primaria** en el menú contextual.
 Aparece un cuadro de diálogo de confirmación. Haga clic en **OK** para eliminar la llave primaria.
 
 #### Campo llave primaria por defecto
 
-Cada nueva tabla creada en la base de datos contiene una llave primaria por defecto. This field, named **"ID"** by default, is of the Longint type, and has, in particular, the following attributes:
+Cada nueva tabla creada en la base de datos contiene una llave primaria por defecto. Este campo, llamado **"ID"** por defecto, es de tipo Longint, y tiene, en particular, los siguientes atributos:
 
 - Unique,
 - Rechazar la introducción de valores NULL,
 - Autoincremento,
 - Índice automático.
 
-You can use this field as is, or change its name and/or its properties if you want (for example, you may want to use an UUID field). También puede eliminarlo si desea utilizar otro campos como llaves primarias. Sin embargo, se recomienda encarecidamente mantener al menos una llave primaria en cada tabla 4D.
+Puede utilizar este campo tal cual, o cambiar su nombre y/o sus propiedades si lo desea (por ejemplo, puede querer utilizar un campo UUID). También puede eliminarlo si desea utilizar otro campos como llaves primarias. Sin embargo, se recomienda encarecidamente mantener al menos una llave primaria en cada tabla 4D.
 
 :::note
 
@@ -302,30 +302,30 @@ En la [Página Estructura de las Preferencias](../Preferences/structure.md), pue
 
 :::info
 
-Default primary keys are not added to tables that are created using the SQL **CREATE TABLE** command, or tables that are imported into the database.
+Las claves primarias por defecto no se añaden a las tablas que se crean con el comando SQL **CREATE TABLE**, o tablas que se importan en la base de datos.
 
 :::
 
 ## Gestor de llaves primarias
 
-The **Primary key manager** is an assistant intended to facilitate the resolution of errors related to the presence of tables without primary keys, particularly in the context of a journaled database:
+El **gestor de llaves primarias** es una herramienta diseñada para facilitar la resolución de errores relacionados con la existencia de tablas sin llaves primarias, especialmente en el contexto de una base de datos con registro:
 
 ![](../assets/en/Develop/pk-manager.png)
 
 Este asistente permite:
 
 - diagnosticar la compatibilidad de cada tabla de la base de datos con el mecanismo de registro de 4D,
-- propose a correction for each table found that is not compatible, more particularly by creating a primary key.
+- proponer una corrección para cada tabla detectada que no sea compatible, concretamente mediante la creación de una llave primaria.
 
 ### Acceder al asistente
 
 Hay dos formas de mostrar la ventana **Administrador de llaves primarias**:
 
-- From the **Primary key error window**: click on the **Run assistant** button to display the assistant window.
+- Desde la **ventana Error de llave primaria**: haga clic en el botón **Ejecutar el asistente** para que aparezca la ventana del asistente.
 
-**Nota:** el gestor de llaves primarias se muestra en modo Diseño. If the database starts in Application mode, the assistant does not appear right away and you will need to switch to Design mode.
+**Nota:** el gestor de llaves primarias se muestra en modo Diseño. Si la base de datos se inicia en modo Aplicación, el asistente no aparecerá de inmediato y tendrá que pasar al modo Diseño.
 
-- From the **Structure editor**: click on the button in the [toolbar](./structure-editor.md#toolbar) of this window to display the assistant.
+- Desde el **Editor de estructuras**: haga clic en el botón de la [barra de herramientas](./structure-editor.md#toolbar) de esta ventana para abrir el asistente.
 
 ### Cómo utilizar el asistente
 
@@ -340,26 +340,26 @@ El icono que aparece al principio de cada línea indica si la tabla requiere la 
 | Icono                                  | Estado                                                                       | Descripción                                                                                                                                                                                                                                                                                                   |
 | -------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![](../assets/en/Develop/pk-icon1.png) | OK                                                                           | Una llave primaria válida es definida para la tabla.                                                                                                                                                                                                                                          |
-| ![](../assets/en/Develop/pk-icon2.png) | Sin llave primaria, campo(s) válido(s) | The table does not have a primary key but contains at least one field that could become the primary key.                                                                                                                                                                                      |
-| ![](../assets/en/Develop/pk-icon3.png) | Sin llave primaria, no hay campos elegibles                                  | The table does not have a primary key and does not have any fields that could become one (you will have to create a primary key field).                                                                                                                                    |
+| ![](../assets/en/Develop/pk-icon2.png) | Sin llave primaria, campo(s) válido(s) | La tabla no tiene una llave primaria, pero contiene al menos un campo que podría convertirse la llave primaria.                                                                                                                                                                               |
+| ![](../assets/en/Develop/pk-icon3.png) | Sin llave primaria, no hay campos elegibles                                  | La tabla no tiene una llave primaria ni ningún campo que pueda convertirse en ella (tendrá que crear un campo de llave primaria).                                                                                                                                          |
 | ![](../assets/en/Develop/pk-icon4.png) | Atención                                                                     | La tabla no tiene una llave primaria pero no está en el registro (opción "Incluye en el archivo de registro" deshabilitada para la tabla). Es posible ocultar las tablas que se encuentren en este estado desmarcando la opción para mostrar advertencias. |
 
-For each journaled table that does not have a primary key, the assistant displays a menu to set the action to be performed. Puedes elegir entre las siguientes opciones:
+Para cada tabla registrada que no tenga una llave primaria, el asistente muestra un menú para definir la acción a realizar. Puedes elegir entre las siguientes opciones:
 
 - **Ignorar:** no modifica la tabla. Los errores no se corrigen y el estado de la tabla no cambia. Utilice esta opción si desea intervenir más tarde, o si desea crear la llave primaria fuera del asistente. Esta opción resulta especialmente necesaria cuando se desea crear una llave primaria basada en varios campos de la tabla.
 
-- **Use existing field** (only shown for tables with at least one field eligible to be a primary key): designates one of the table fields as the primary key. Cuando elige esta opción, el asistente sugiere el campo más apropiado por defecto. If you want to use another field or if the assistant fails to identify a particularly suitable field (the assistant displays *Select a field*), click on the second menu in the row to display the list of eligible fields.
+- **Utilizar un campo existente** (solo aparece en tablas que tengan al menos un campo que pueda servir como llave primaria): designa uno de los campos de la tabla como llave primaria. Cuando elige esta opción, el asistente sugiere el campo más apropiado por defecto. Si desea utilizar otro campo o si el asistente no puede identificar un campo particularmente apropiado (el asistente muestra *Seleccione un campo*), haga clic en el segundo menú de la línea para mostrar la lista de campos elegibles.
 
-- **Crear un nuevo campo:** crea un nuevo campo llave primaria en la tabla. This field will have the same characteristics as the one [added by default when a new table is created](#default-primary-key-field). Por defecto, el asistente propone crear un campo del tipo Longint, llamado “ID”. You can modify the name and type of default primary key fields in the [Preferences](../Preferences/structure.md#primary-key). También puede cambiar el nombre y/o tipo del campo directamente en la ventana principal del administrador de llaves primarias.
+- **Crear un nuevo campo:** crea un nuevo campo llave primaria en la tabla. Este campo tendrá las mismas características que el que [se añade por defecto al crear una nueva tabla](#default-primary-key-field). Por defecto, el asistente propone crear un campo del tipo Longint, llamado “ID”. Puede modificar el nombre y el tipo de campos llaves primarias por defecto en las [Preferencias](../Preferences/structure.md#primary-key). También puede cambiar el nombre y/o tipo del campo directamente en la ventana principal del administrador de llaves primarias.
 
-- **Do not log this table:** unchecks the [**Include in Log File**](#include-in-log-file) option for the table. Puede elegir esta opción en el caso de tablas temporales. Después de validar este cuadro de diálogo, se asigna a la tabla un estado de “Advertencia”.
+- **No registrar esta tabla:** desactiva la opción [**Incluir en el archivo de historial**](#include-in-log-file) para la tabla. Puede elegir esta opción en el caso de tablas temporales. Después de validar este cuadro de diálogo, se asigna a la tabla un estado de “Advertencia”.
 
-Once you have made your settings, click on **Apply...** to apply the changes to the database or **Close** to close the dialog box without modifying the database. When you click on **Apply...**, a confirmation dialog box appears listing the operations to be performed; you can either confirm or cancel the operation.
+Una vez que haya configurado los parámetros, haga clic en **Aplicar...** para aplicar los cambios a la base de datos o en **Cerrar** para cerrar el cuadro de diálogo sin modificar la base de datos. Al hacer clic en **Aplicar...**, aparece un cuadro de diálogo de confirmación que muestra las operaciones que se realizarán; puede confirmar o cancelar la operación.
 
-If you have designated existing fields as primary keys, 4D checks each table to make sure that its existing data respects the rules concerning uniqueness and null values for this type of field. Si, por ejemplo, un campo contiene valores duplicados o valores nulos, se genera un error. Tendrá que localizar y eliminar estas anomalías antes de poder activar el registro de los datos.
+Si ha designado campos existentes como llaves primarias, 4D comprueba cada tabla para asegurarse de que sus datos existentes respetan las reglas relativas a la singularidad y los valores nulos para este tipo de campo. Si, por ejemplo, un campo contiene valores duplicados o valores nulos, se genera un error. Tendrá que localizar y eliminar estas anomalías antes de poder activar el registro de los datos.
 
 :::note
 
-In order to facilitate the correction of errors related to primary keys, the primary key values are displayed in the [**Activity analysis** page of the Maintenance and Security Center](../MSC/analysis.md).
+Para facilitar la corrección de los errores relacionados con las llaves primarias, los valores de las llaves primarias se muestran en la [página **Análisis de la actividad** del Centro de mantenimiento y seguridad](../MSC/analysis.md).
 
 :::

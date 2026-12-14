@@ -177,7 +177,7 @@ Muestra/oculta tanto las imágenes de fondo como el color de fondo.
 
 ## Mostrar imágenes vacías o no soportadas
 
-Displays/hides a black rectangle for images that cannot be loaded or computed (empty images or images in an unsupported format).
+Muestra u oculta un rectángulo negro en el caso de las imágenes que no se pueden cargar o procesar (imágenes vacías o en un formato no compatible).
 
 #### Gramática JSON
 

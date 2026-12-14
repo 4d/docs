@@ -30,7 +30,7 @@ title: VP PASTE FROM OBJECT
 
 ## Descripción
 
-The `VP PASTE FROM OBJECT` command <!-- REF #_method_.VP PASTE FROM OBJECT.Summary -->pastes the contents, style and formulas stored in *dataObject* to the *rangeObj* object<!-- END REF -->.
+El comando `VP PASTE FROM OBJECT` <!-- REF #_method_.VP PASTE FROM OBJECT.Summary -->pega el contenido, el estilo y las fórmulas almacenados en *dataObject* en el objeto *rangeObj*<!-- END REF -->.
 
 En *rangeObj* pase el objeto rango de celdas donde se pegarán los valores, el formato y/o las celdas de la fórmula. Si *rangeObj* se refiere a más de una celda, sólo se utiliza la primera.
 

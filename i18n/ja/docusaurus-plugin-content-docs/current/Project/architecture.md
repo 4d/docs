@@ -43,7 +43,7 @@ title: アーキテクチャー
 プロジェクトを定義し、起動するためのプロジェクト開発ファイルです。このファイルを開くには次のいずれかが必要です:
 
 - 4D
-- 4D Server (読み取り専用；[リモートプロジェクトを開く](Desktop/clientServer.md#リモートプロジェクトを開く) 参照)
+- 4D Server (read-only, see [Client connection](../Desktop/cs-connect.md#standard-connection-dialog))
 
 > 4D プロジェクトの開発は 4D によっておこない、マルチユーザー開発はソース管理ツールによって管理します。 4D Server は .4DProject ファイルを開くことができますが、クライアントからの開発はおこなえません。
 

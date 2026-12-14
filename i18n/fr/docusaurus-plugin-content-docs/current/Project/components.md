@@ -39,7 +39,7 @@ Lorsque vous développez dans 4D, les fichiers de composants peuvent être stock
 
 Cette section décrit comment travailler avec des composants dans les environnements **4D** et **4D Server**. Dans les autres environnements, les composants sont gérés différemment :
 
-- dans [4D en mode distant](../Desktop/clientServer.md), les composants sont chargés par le serveur et envoyés à l'application distante.
+- dans [4D en mode distant](../Desktop/cs-overview.md), les composants sont chargés par le serveur et envoyés à l'application distante.
 - dans les applications fusionnées, les composants sont [inclus à l'étape de construction](../Desktop/building.md#plugins--components-page).
 
 :::

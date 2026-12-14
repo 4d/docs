@@ -29,7 +29,7 @@ Les permissions contrôlent l'accès aux objets ou fonctions du datastore. Si vo
 
 ## Portée
 
-Les permissions s'appliquent aux **sessions Web et REST** : [les requêtes REST](../REST/gettingStarted.md), y compris les [pages Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), les sessions [`Open datastore`](../commands/open-datastore), les [sessions MCP](../WebServer/mcp-server.md) et le **code 4D exécuté dans un process Web**. Cela inclut les [fonctions exposées](./ordaClasses.md), les [gestionnaires de requêtes HTTP](../WebServer/http-request-handler.md), la méthode base [Sur connexion Web](../commands/on-web-connection-database-method), et tout le code qu'ils appellent. Par exemple, un appel à une fonction autorisée échoue malgré tout si la fonction lit une dataclass pour laquelle la session n'a pas de permission de lecture.
+Les permissions s'appliquent aux **sessions Web et REST** : les [requêtes REST](../REST/gettingStarted.md), y compris les [pages Qodly](https://developer.4d.com/qodly/4DQodlyPro/pageLoaders/pageLoaderOverview), les sessions [`Open datastore`](../commands/open-datastore) et le **code 4D exécuté dans un process Web**. Cela inclut les [fonctions exposées](./ordaClasses.md), les [gestionnaires de requêtes HTTP](../WebServer/http-request-handler.md), la méthode base [Sur connexion Web](../commands/on-web-connection-database-method), et tout le code qu'ils appellent. Par exemple, un appel à une fonction autorisée échoue malgré tout si la fonction lit une dataclass pour laquelle la session n'a pas de permission de lecture.
 
 :::info Exception
 

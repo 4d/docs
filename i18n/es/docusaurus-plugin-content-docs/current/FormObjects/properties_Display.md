@@ -173,7 +173,7 @@ You can change the mode at runtime using [`OBJECT SET FLYOUT MODE`](../commands/
 
 :::tip Entrada de blog relacionada
 
-[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+[Listas desplegables modernas: elija el modo de despliegue y personalice el estilo de cada elemento]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
 
 :::
 
@@ -700,9 +700,9 @@ Tenga en cuenta que, independientemente del valor de la opción Ajuste de texto,
 
 #### Gramática JSON
 
-| Nombre   | Tipos de datos | Valores posibles                                                                        |
-| -------- | -------------- | --------------------------------------------------------------------------------------- |
-| wordwrap | string         | "automatic" (excluding list box column and footer), "normal", "none" |
+| Nombre   | Tipos de datos | Valores posibles                                                                                        |
+| -------- | -------------- | ------------------------------------------------------------------------------------------------------- |
+| wordwrap | string         | "automatic" (excluyendo la columna de la lista y el pie de página), "normal", "none" |
 
 #### Objetos soportados
 

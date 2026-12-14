@@ -939,13 +939,12 @@ $arch.save() //courseName y name son "Archaeology II"
 
 ## Funciones expuestas y no expuestas
 
-For security reasons, all of your data model class functions, including [computed attributes](#computed-attributes-1) and [alias attributes](#alias-attributes-1), as well as [shared singleton functions](../Concepts/classes.md#shared-singleton) and [MCP functions](#mcp-functions) are **not exposed** (i.e., private) by default to **remote requests**.
+Por razones de seguridad, todas las funciones de la clase modelo de datos, incluyendo [atributos calculados](#computed-attributes-1) y los [atributos alias](#alias-attributes-1), así como las [funciones singleton compartidas](../Concepts/classes.md#shared-singleton) **no están expuestas** por defecto a **solicitudes remotas** (privacidad).
 
 Las peticiones remotas son:
 
 - Las peticiones enviadas por las aplicaciones 4D remotas conectadas a través de `Open datastore`
 - Peticiones REST, incluidas las solicitudes de [páginas Qodly](https://developer.4d.com/qodly/)
-- Requests sent to the [MCP server](../WebServer/mcp-server.md)
 
 > Las peticiones cliente/servidor 4D estándar no se ven afectadas. Las funciones de clase del modelo de datos están siempre disponibles en esta arquitectura.
 
@@ -1042,9 +1041,9 @@ En este caso también debe añadirse la palabra clave `exposed`, de lo contrario
 
 :::caution
 
-`onHTTPGet` lets the function also be called with GET, for example by following a link. Depending on the session cookie's [`SameSite` value](../WebServer/webServerConfig.md#session-cookie-samesite), a link on another website can then send a request that runs in the session of the user logged in to your application.
+`onHTTPGet` permite que la función también sea llamada con GET, por ejemplo siguiendo un enlace. En función del [valor `SameSite`](../WebServer/webServerConfig.md#session-cookie-samesite) de la cookie de sesión, un enlace de otra página web puede enviar una solicitud que se ejecute en la sesión del usuario que haya iniciado sesión en su aplicación.
 
-Use `onHTTPGet` only for functions that read and return content, such as a file to download, a picture or a report. Do not use `onHTTPGet` for a function that changes anything (i.e. that creates, modifies or deletes data, issues or revokes credentials, sends a message).
+Utilice `onHTTPGet` sólo para funciones que leen y devuelvan contenidos, como un archivo para descargar, una imagen o un informe. No utilices `onHTTPGet` para una función que realice cambios de ningún tipo (es decir, que cree, modifique o elimine datos, emita o revoque credenciales, o envíe un mensaje).
 
 :::
 

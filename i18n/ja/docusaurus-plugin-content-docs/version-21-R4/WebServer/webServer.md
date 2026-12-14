@@ -63,6 +63,6 @@ RESTリクエストの詳細については、[RESTサーバー](../REST/getting
 
 :::warning 廃止予定の機能
 
-Using the web server on a remote 4D (4D client) is **deprecated** as of 4D 21. この機能を使用することは今後推奨されません。
+リモート4D (4D クライアント)上でWeb サーバーを使用することは、4D 21 以降**廃止予定** となっています。この機能を使用することは今後推奨されません。
 
 :::

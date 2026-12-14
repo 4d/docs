@@ -192,11 +192,11 @@ Permite configurar el editor de código predeterminado a utilizar cuando abra o 
 - **4D o VS Code al mantener pulsada la tecla Alt**: utilizar preferiblemente el editor de código 4D, pero cambia a VS Code si se presiona la tecla **Alt**.
 - **VS Code o 4D al mantener presionada la tecla Alt**: utilizar preferiblemente VS Code, pero cambiar al editor de código de 4D si se presiona la tecla **Alt**.
 
-Options using **VS Code** require that this editor be installed on the machine (see [4D-Analyzer extension](https://github.com/4d/4D-Analyzer-VSCode)), otherwise an error will be sent when the 4D IDE will attempt to use it.
+Las opciones que utilizan **VS Code** requieren que este editor esté instalado en el equipo (ver la [extensión 4D-Analyzer](https://github.com/4d/4D-Analyzer-VSCode)); de lo contrario, se generará un error cuando el IDE de 4D intente utilizarlo.
 
 :::note
 
-Cuando se selecciona la opción **4D o VS Code al mantener presionada la tecla Alt**, agregue la tecla **Mayús** a los atajos existentes que ya usan **Alt** para acceder a VS Code desde el IDE de 4D. For example, to open a method in VS Code from the 4D code editor, press **Alt+Shift** and double-click on the method name (**Alt** and double-click opens it in another window of the 4D code editor).
+Cuando se selecciona la opción **4D o VS Code al mantener presionada la tecla Alt**, agregue la tecla **Mayús** a los atajos existentes que ya usan **Alt** para acceder a VS Code desde el IDE de 4D. Por ejemplo, para abrir un método en VS Code desde el editor de código 4D, presione **Alt+Mayús** y haga doble clic en el nombre del método (si presiona **Alt** y haga doble clic, se abre en otra ventana del editor de código 4D).
 
 :::
 

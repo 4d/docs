@@ -24,7 +24,7 @@ title: VP Get workbook options
 ## Descripción
 
 `VP Get workbook options` <!-- REF #_method_.VP Get workbook options.Summary -->
-returns an object containing all the workbook options in *vpAreaName*<!-- END REF -->
+devuelve un objeto que contiene todas las opciones del libro de trabajo en *vpAreaName*<!-- END REF -->
 
 En *vpAreaName*, pase el nombre del área 4D View Pro.
 

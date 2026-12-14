@@ -102,19 +102,23 @@ Si se supera cualquiera de las dos cuotas, la solicitud se rechaza con una respu
 
 Si se supera una cuota de bytes de salida mientras se envía una respuesta, se interrumpe la solicitud actual. Las reglas de preprocesamiento anteriores se aplican a la siguiente solicitud dentro de la misma ventana de tiempo.
 
-MCP sessions cannot get their own quotas: the session default quotas apply to every Web session alike, and [`Session.quotas`](../API/SessionClass.md#quotas) only holds the REST entity-set limits.
-
 ### Respuestas de limitación de velocidad
 
 Las cuotas de limitación de velocidad utilizan intervalos de tiempo fijos. Cuando se alcanza una cuota, las solicitudes posteriores se rechazan hasta el fin de la ventana actual de un minuto o de una hora. La respuesta **HTTP 429 Too Many Requests** incluye un encabezado `Retry-After` que indica el tiempo que hay que esperar antes de enviar otra solicitud.
 
-When one of concurrent quotas (`nbSessions`, `nbGuestSessions`, and `nbEntitySetsPerSession`) is reached, the response includes an empty `Retry-After` header until the quota is no longer reached.
+Cuando se alcanza las quotas simultáneas (`nbSessions`, `nbGuestSessions` y `nbEntitySetsPerSession`), la respuesta incluye un encabezado `Retry-After` vacío hasta que no se supere dicho límite.
 
 Las cuotas de bytes de entrada se aplican a todos los datos recibidos en una solicitud, incluidos sus encabezados y su cuerpo. Los límites de bytes de salida se calculan en función del tamaño de la respuesta sin comprimir, independientemente de la configuración de compresión del servidor web.
 
 ## Valores de las cuotas
 
 Los límites de cuota deben ser números enteros positivos. Un valor *Undefined* significa que la cuota no está configurada y no se aplica. Establecer un valor de cuota en cero o en un número negativo genera un error, y el valor de cuota existente permanece sin cambios.
+
+Para restablecer el valor de una cuota, pase *Null* en la propiedad; por ejemplo:
+
+```4d
+WEB Server.quotas.inBytesPerHour:=Null //restablece la cuota
+```
 
 Los contadores de cuota se almacenan en la memoria de cada instancia de 4D Server y no se comparten entre las distintas instancias del servidor.
 

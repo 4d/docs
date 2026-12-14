@@ -20,6 +20,8 @@ Lisez [**Les nouveautés de 4D 21**](https://blog.4d.com/fr/whats-new-in-4d-21lt
 À partir de la version 4D 21.3 LTS, une mise à jour vers une version plus récente (par exemple, de la version 21.2 à la version 21.3) déclenche une vérification automatique de la licence (à l'instar de ce que 4D fait depuis plusieurs années pour les versions Feature Release).  
 Ce processus nécessite une connexion Internet permettant d'accéder à `4d.com` et s'exécute de manière entièrement automatique pour les produits de déploiement (tels que 4D Server ou 4D Desktop), à condition que la licence en cours de validité ait été activée sur l'ordinateur utilisé. Pour les licences 4D Developer (fournies dans le cadre du contrat de partenariat 4D), la gestion des licences s'effectue via votre compte 4D, comme décrit dans l'article de blog [Activation automatique de 4D Developer](https://blog.4d.com/4d-developer-automatic-activation/). Lorsque vous êtes [connecté](../GettingStarted/Installation.md#sign-in), cela fonctionne de manière entièrement automatique. Si vous n'êtes pas connecté, vous devrez saisir vos identifiants.
 
+Si votre ordinateur ne dispose pas d'un accès à Internet, ou si la connexion est bloquée par un pare-feu ou un proxy, 4D 21.3 ne pourra pas vérifier votre licence et ne fonctionnera pas. Pour éviter cela, nous vous recommandons d'autoriser l'accès à `https://autoregistration.4d.fr` et `https://autoregistration.4d.com` dans la configuration de votre pare-feu ou de votre proxy. Sinon, vous devrez procéder à une [activation différée](../Admin/licenses.md#deferred-activation).
+
 ## 4D 21.2 LTS
 
 #### Points forts

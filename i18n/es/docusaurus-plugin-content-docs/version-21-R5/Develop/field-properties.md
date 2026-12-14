@@ -31,7 +31,7 @@ Para recuperar el nombre de la clase asociada en tiempo de ejecución, utilice l
 
 :::tip Entrada de blog relacionada
 
-[Stricter class-based typing for objects](https://blog.4d.com/stricter-class-based-typing-for-objects/)
+[Tipificación más estricta de objetos basada en clases](https://blog.4d.com/stricter-class-based-typing-for-objects/)
 
 :::
 
@@ -39,13 +39,13 @@ Para recuperar el nombre de la clase asociada en tiempo de ejecución, utilice l
 
 Si asigna `4D.Vector` como la clase de un campo de tipo Object, define un **campo vectorial**. Estos campos almacenan vectores y pueden utilizarse para consultar datos mediante funcionalidades de IA. Consulte la documentación de la [clase `4D.Vector`](../API/VectorClass.md) para ver cómo realizar consultas con vectores.
 
-Note that the [**4D Embedding Studio** component](https://corner.4d.com/component/4d-embedding-studio) can help you configuring and updating your 4D.Vector fields.
+Tenga en cuenta que el [componente **4D Embedding Studio**](https://corner.4d.com/component/4d-embedding-studio) puede ayudarle a configurar y actualizar sus campos 4D.Vector.
 
-When you assign `4D.Vector` as the class of an Object type field, a specific icon is displayed as field type in the Structure editor: ![](../assets/en/Develop/ai-icon.png)
+Cuando se asigna la clase `4D.Vector` a un campo de tipo Object, aparece un icono específico como tipo de campo en el editor de estructuras: ![](../assets/en/Develop/ai-icon.png)
 
 :::tip Entrada de blog relacionada
 
-[Vector Indexing in 4D: Faster Similarity Search for 4D.Vector Fields](https://blog.4d.com/vector-indexing-in-4d-faster-similarity-search-for-4d-vector-fields)
+[Indexación vectorial en 4D: búsqueda de similitud más rápida para campos vectoriales 4D](https://blog.4d.com/vector-indexing-in-4d-faster-similarity-search-for-4d-vector-fields)
 
 :::
 

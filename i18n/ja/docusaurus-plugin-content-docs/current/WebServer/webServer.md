@@ -31,7 +31,7 @@ Webアプリケーションの公開は、いつでも開始または停止す�
 
 - [デフォルトHTMLルート](webServerConfig.md#ルートフォルダー) フォルダーを定義することによる **サンドボックス化**
 
-- **Control of server resource usage** through [web server quotas](quotas.md) and options such as [maximum concurrent web processes](webServerConfig.md#maximum-concurrent-web-processes).
+- [Web サーバークォータ](quotas.md) および[最大同時Webプロセス](webServerConfig.md#最大同時webプロセス) などのオプションを通して**サーバーリソースの使用状況を管理する**。
 
 > 4Dのセキュリティ機能の概要については、[4D Security guide](https://blog.4d.com/4d-security-guide/) をご覧ください。
 
@@ -63,6 +63,6 @@ RESTリクエストの詳細については、[RESTサーバー](../REST/getting
 
 :::warning 廃止予定の機能
 
-Using the web server on a remote 4D (4D client) is **deprecated** as of 4D 21. この機能を使用することは今後推奨されません。
+リモート4D (4D クライアント)上でWeb サーバーを使用することは、4D 21 以降**廃止予定** となっています。この機能を使用することは今後推奨されません。
 
 :::

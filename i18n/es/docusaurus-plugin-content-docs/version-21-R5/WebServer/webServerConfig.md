@@ -578,7 +578,7 @@ Valor del atributo `SameSite` de la cookie de sesión. Este atributo le permite 
 Hay tres valores disponibles:
 
 - "Strict" (valor por defecto del atributo `SameSite` para las cookies de sesión 4D): la cookie de sesión sólo se envía con las peticiones provenientes de páginas del mismo sitio, y nunca con peticiones provenientes de otros sitios web. Un "site" corresponde a un dominio con todos sus subdominios, con el mismo esquema: `https://app.example.com` y `https://blog.example.com` son el mismo sitio, `http://app.example.com` es otro.
-- "Lax": Cookies are not sent on cross-site subrequests (for example to load images or frames into a third-party site), but are sent when a user is navigating to the origin site with a GET request (i.e. they follow a link).
+- "Lax": las cookies no se envían en las sub peticiones de sitios cruzados (por ejemplo, para cargar imágenes o marcos en un sitio de terceros), sino que se envían cuando un usuario está navegando hacia el sitio de origen con una petición GET (es decir, sigue un enlace).
 - "Ninguna": las cookies se envían en todos los contextos, es decir, en las respuestas a las solicitudes de primera parte y de origen cruzado. Cuando se utiliza el valor "None", el atributo cookie `Secure` también debe ser definido (o la cookie será bloqueada).
 
 #### Incidencia en las funciones expuestas

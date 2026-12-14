@@ -114,6 +114,12 @@ Las cuotas de bytes de entrada se aplican a todos los datos recibidos en una sol
 
 Los límites de cuota deben ser números enteros positivos. Un valor *Undefined* significa que la cuota no está configurada y no se aplica. Establecer un valor de cuota en cero o en un número negativo genera un error, y el valor de cuota existente permanece sin cambios.
 
+Para restablecer el valor de una cuota, pase *Null* en la propiedad; por ejemplo:
+
+```4d
+WEB Server.quotas.inBytesPerHour:=Null //restablece la cuota
+```
+
 Los contadores de cuota se almacenan en la memoria de cada instancia de 4D Server y no se comparten entre las distintas instancias del servidor.
 
 ## Servidores web de componentes

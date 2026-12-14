@@ -19,7 +19,7 @@ title: ステッパー
   - [ステップ](properties_Scale.md#ステップ) = 600 (10\*60)
 - 日付タイプの値では [ステップ](properties_Scale.md#ステップ) プロパティに入力された値が日数を表します。最小と最大プロパティは無視されます。
 
-> For the stepper to work with a time or date variable, it is imperative to set its type in the form AND to declare it explicitly via the [C_TIME](https://doc.4d.com/4Dv20/4D/20.6/C-TIME.301-7487018.en.html) or [C_DATE](https://doc.4d.com/4Dv20/4D/20.6/C-DATE.301-7487002.en.html) command.
+> ステッパーに対して時間または日付型の変数を使用するためには、その型をフォームで指定するとともに、[C_TIME](https://doc.4d.com/4Dv20/4D/20.6/C-TIME.301-7487018.ja.html) または [C_DATE](https://doc.4d.com/4Dv20/4D/20.6/C-DATE.301-7487002.ja.html) コマンドを使用して明示的に宣言することが不可欠です。
 
 詳細については [インジケーターの使用](progressIndicator.md#インジケーターの使用) を参照ください。
 

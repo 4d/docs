@@ -59,7 +59,7 @@ $4d.4DMethodName(param1,paramN,function(result){})
 
 - `function(result)`: 最後の引数として渡される関数です。この "コールバック" 関数は、4Dメソッドが実行を終えると同時に呼び出されます。この関数は `result` 引数を受け取ります。
 
-- `result`: Execution result of the 4D method, returned in the "$0" expression. 戻り値は JavaScript でサポートされている型 (文字列、数値、配列、オブジェクト) のいずれかになります。 You can use the `C_OBJECT` command to return the objects.
+- `result`: "$0" 式に返される、4Dメソッド実行の戻り値です。戻り値は JavaScript でサポートされている型 (文字列、数値、配列、オブジェクト) のいずれかになります。 `C_OBJECT` コマンドを使用して、オブジェクトを返すことができます。
 
 > デフォルトとして、4Dは UTF-8 文字コードで動作しています。(アクセントが付いた文字などの) 拡張文字を含むテキストを返す場合には、Webエリアで表示されるページの文字コードが UTF-8 に宣言されていることを確認してください。この場合、HTML ページに以下の行を追加してエンコーディングを宣言して下さい:
 > `<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />`
@@ -104,7 +104,7 @@ $4d.today(function(dollarZero)
 
 #### 例題 2
 
-The 4D project method `calcSum` receives parameters (`$1...$n`) and returns their sum in `$0`:
+`calcSum` という 4Dプロジェクトメソッドがあり、そのメソッドが (`$1...$n`) という引数を受け取り、その合計を `$0` に返すという場合について考えます。
 
 `calcSum` メソッドの4Dコード:
 
@@ -157,7 +157,7 @@ Webエリアを自動で管理するために、4つの特別な自動アクシ�
 フォームが実行されると、他のフォームエリアとの対話を可能にする、標準のブラウザーインターフェース機能が Web エリア内で利用可能になります。
 
 - **編集メニューコマンド**: Webエリアにフォーカスがあるとき、**編集** メニューコマンドを使用してコピーやペースト、すべてを選択などのアクションを選択に応じて実行できます。
-- **コンテキストメニュー**: Web エリアでは、システムの標準の[コンテキストメニュー](properties_Entry.md#コンテキストメニュー) を使用することができます。  Display of the context menu can be controlled using the `WA SET PREFERENCE` command.
+- **コンテキストメニュー**: Web エリアでは、システムの標準の[コンテキストメニュー](properties_Entry.md#コンテキストメニュー) を使用することができます。コンテキストメニューの表示は、 `WA SET PREFERENCE` コマンドを使用することで管理可能です。
 - **ドラッグ＆ドロップ**: 4D のオブジェクトプロパティに基づき、ユーザーは Webエリア内で、または Webエリアと 4Dフォームオブジェクト間で、テキストやピクチャー、ドキュメントをドラッグ＆ドロップできます。セキュリティ上の理由から、ファイルまたは URL のドラッグ＆ドロップによって Webエリアのコンテンツを変更することは、デフォルトで禁止されています。この場合、カーソルは"禁止"アイコン![](../assets/en/FormObjects/forbidden.png) を表示します。"ドロップ" アイコンを表示し、[`On Window Opening Denied`](Events/onWindowOpeningDenied.md) イベントを発生させるには、`WA SET PREFERENCE(*;"warea";WA enable URL drop;True)` 文を使う必要があります。このイベントにおいては、[`WA OPEN URL`](https://doc.4d.com/4dv19/help/command/en/page1020.html) コマンドを呼び出すか、または[URL 変数](properties_WebArea.md#url) を設定することでユーザードロップに対応することができます。
 
 > 上記のドラッグ&ドロップ機能は[macOS のシステムレンダリングエンジン](properties_WebArea.md#use-embedded-web-rendering-engine) を使用したWeb エリアではサポートされていません。
@@ -198,7 +198,7 @@ Webインスペクターを表示させるには、`WA OPEN WEB INSPECTOR` コ�
 
 > [Windows のシステムレンダリングエンジン](properties_WebArea.md#埋め込みwebレンダリングエンジンを使用) の場合にこの環境設定を変更すると、変更を反映するのにエリア内でのナビゲーション操作 (たとえば、ページの更新など) が必要です。
 
-For more information, refer to the description of the `WA SET PREFERENCE` command.
+詳細は `WA SET PREFERENCE` コマンドの説明を参照してください。
 
 上記のとおり設定を完了すると、エリア内のコンテキストメニュー内に **要素を調査** という新しいオプションが追加されているはずです: この項目を選択すると、Webインスペクターウィンドウが表示されます。
 
