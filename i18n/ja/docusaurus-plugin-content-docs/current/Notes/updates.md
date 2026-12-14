@@ -12,13 +12,13 @@ title: リリースノート
 - [ドロップダウンリスト](../FormObjects/dropdownList_Overview.md) の見た目と感覚をより細かく制御できるようになりました:
   - [新しい`popup` および `pull-down` フライアウトオプション](../FormObjects/properties_Display.md#フライアウトモード); 新しい[`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) および [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) コマンドが追加されました。
   - 項目の属性は、例えば`selectable` あるいは `color` などは[プロパティを通してカスタマイズ可能](../FormObjects/dropdownList_Overview.md#オブジェクトエントリで項目をカスタマイズ) になり、Windows (*Fluent UI*) およびmacOS 上でレンダリングされるようになりました。また[`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) および [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties) コマンドにおいて新しい*selectable* 引数がサポートされるようになりました。
-- The automatic object index has been renamed ["Object standard"](../Develop/structure-indexes.md#object-standard-index) to clearly differentiate it from vector indexes available for object fields. The new `Object standard index` constant is available with [`CREATE INDEX`](../commands/create-index) and [`SET INDEX`](../commands/set-index).
-- New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
+- 自動オブジェクトインデックスは["オブジェクト標準"](../Develop/structure-indexes.md#オブジェクト標準インデックス) と名称変更されました。これはオブジェクトで利用できるベクトルインデックスとの区別を容易にするためです。新しい`Object standard index` 定数は[`CREATE INDEX`](../commands/create-index) および [`SET INDEX`](../commands/set-index) コマンドにおいて利用可能です。
+- 新しい[`Project dependencies`](../commands/project-dependencies) コマンドは、コンパイルに必要な順序でプロジェクトの依存関係を返します。
 - [**修正リスト**](https://developer.4d.com/FixedBugsList/versions/21_R6): 4D 21 R6 で修正されたバグのリストです)。
 
 #### 動作の変更
 
-- In a [choice list](../FormObjects/dropdownList_Overview.md#using-a-choice-list) or [hierarchical choice list](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list) used as a [drop-down list](../FormObjects/dropdownList_Overview.md), item attributes (style, color...) Windows (*Fluent UI*) およびmacOS でレンダリングされるようになりました。以前のリリースでは、[メニュー](../Menus/overview.md) においてのみサポートされていました。
+- [選択肢リスト](../FormObjects/dropdownList_Overview.md#using-a-choice-list)や[階層型選択肢リスト](../FormObjects/dropdownList_Overview.md#using-a-hierarchical-choice-list)を[ドロップダウンリスト](../FormObjects/dropdownList_Overview.md)として使用する場合、項目の属性（スタイル、色など） Windows (*Fluent UI*) およびmacOS でレンダリングされるようになりました。以前のリリースでは、[メニュー](../Menus/overview.md) においてのみサポートされていました。
 - [パーミッションの継承](../ORDA/privileges.md#継承されたパーミッション): 関数のパーミッションは、そのリストに含まれていない各アクションを、シングルトンまたはデータクラスから、その次にデータストアから継承するようになりました。また**promote** パーミッションは**execute** の権限を付与することはありません。以前は、権限のみが定義されていたシングルトン関数の**promote** パーミッションは、データストアの**execute** パーミッションへとフォールバックしていました。これは、データストア上で実行が許可されていた全てのセッション(例えばREST 経由など)に対して、制限された関数が公開されてしまう可能性がありました。昇格された関数を権限が呼び出せるようにするためには、関数の**execute** パーミッションに追加してください。
 
 ## 4D 21 R5
@@ -62,7 +62,7 @@ title: リリースノート
 #### ハイライト
 
 - AI: macOS では、Apple Intelligence **作文ツール** のおかげで、テキストを改善したり要約したりといったことができるようになりました。これは[4D Write Pro](../FormObjects/writeProArea_overview.md) および[入力](../FormObjects/input_overview.md) フォームオブジェクトにおいて、[プロパティ](../FormObjects/properties_Entry.md#writing-tools) および [標準アクション](../Desktop/standard-actions) として利用可能です。
-- Enhanced [support of client/server disconnections](../ServerWindow/sessions.md#management-of-unreachable-peer) with QUIC network layer: new [`QUIC session timeout`](../commands/set-database-parameter#quic-session-timeout-135) database parameter, new [`unreachableSince` session.info](../API/SessionClass.md#info) property.
+- QUIC ネットワークレイヤーにおける、改善された[クライアント/サーバーの接続切断のサポート](../ServerWindow/sessions.md#到達不能なピアの管理): 新しい [`QUIC session timeout`](../commands/set-database-parameter#quic-session-timeout-135) データベースパラメーター、新しい [`unreachableSince` session.info](../API/SessionClass.md#info) プロパティ。
 - マルチレベルスタイルシートが、[4D Write Pro インターフェースでサポートされる](../WritePro/writeprointerface#multi-level-list-style-sheets) ようになり、これによりユーザーはツールバーとサイドバーから構造化されたマルチレベルリストを直接作成・管理できるようになりました。
 - 新しい[`defer`](../commands/defer) コマンドが追加され、これによってメソッドまたは関数の終了時に必ず実行される同じコードを宣言することができるようになりました。また新しい[`Deferred formulas`](../commands/deferred-formulas) コマンドを使用することで、遅延されたフォーミュラの一覧を取得することができます。
 - セッションのREST しきい値を設定するための、セッションオブジェクトの新しい[`.quotas` プロパティ](../API/SessionClass.md#quotas)。
