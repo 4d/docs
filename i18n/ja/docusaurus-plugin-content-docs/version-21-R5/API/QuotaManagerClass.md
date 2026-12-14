@@ -67,7 +67,7 @@ Web サーバーの設定と適用に関する詳細については、[Web serve
 
 `.currentValues` プロパティには<!-- REF #QuotaManagerClass.currentValues.Summary -->クォータマネージャーの現在使用されている値<!-- END REF --> が格納されています。これは4D によって自動的に更新され、また読み出し専用です。
 
-このオブジェクトは`4D.QuotaManager` オブジェクトと同じプロパティを持ちますが、以下のプロパティのみが現在の使用状況を方向します:
+このオブジェクトは`4D.QuotaManager` オブジェクトと同じプロパティを持ちますが、以下のプロパティのみが現在の使用状況を報告します:
 
 - [`nbEntitySets`](#nbentitysets)
 - [`nbSessions`](#nbsessions)

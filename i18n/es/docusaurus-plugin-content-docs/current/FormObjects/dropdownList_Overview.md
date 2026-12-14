@@ -108,7 +108,7 @@ Inside the `values` collection of objects, each entry can be an object which def
 
 :::tip Entrada de blog relacionada
 
-[Modern Drop-down Lists: Choose the Flyout Mode and Style Every Item]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
+[Listas desplegables modernas: elija el modo de despliegue y personalice el estilo de cada elemento]https://blog.4d.com/modern-drop-down-lists-choose-the-flyout-mode-and-style-every-item)
 
 :::
 

@@ -1056,7 +1056,7 @@ Al utilizar un valor constante, deben respetarse las siguientes reglas:
 | Conjunción | Símbolo(s)                                                       |
 | ---------- | ----------------------------------------------------------------------------------- |
 | AND        | &, &&, and              |
-| O          | &#124;,&#124;&#124;, or |
+| OR         | &#124;,&#124;&#124;, or |
 
 - **order by attributePath**: puede incluir una declaración order by *attributePath* en la consulta para que los datos resultantes se ordenen según esa declaración. Puede utilizar varias sentencias order by, separadas por comas (por ejemplo, order by *attributePath1* desc, *attributePath2* asc). Por defecto, el orden es ascendente. Pase 'desc' para definir un orden descendente y 'asc' para definir un orden ascendente.
 

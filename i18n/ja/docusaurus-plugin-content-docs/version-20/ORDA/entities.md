@@ -9,10 +9,10 @@ ORDA では、[エンティティ](dsMapping.md#entity) および [エンティ�
 
 データクラス内に新しいエンティティを作成する方法は二つあります:
 
-- Since entities are references to database records, you can create entities by creating records using the "classic" 4D language and then reference them with ORDA methods such as `entity.next( )` or `entitySelection.first( )`.
-- You can also create an entity using the `dataClass.new( )` method.
+- エンティティはデータベースレコードへの参照であるため、"クラシックな" 4Dランゲージを使用してレコードを作成し、それを`entity.next( )` や `entitySelection.first( )` といった ORDAメソッドで参照することでエンティティを作成できます。
+- また、 `dataClass.new( )` メソッドを使用することでもエンティティも作成することができます。
 
-エンティティはメモリ内にしか作成されないという点に注意してください。 If you want to add it to the datastore, you must call the `entity.save( )` method.
+エンティティはメモリ内にしか作成されないという点に注意してください。データストアに追加したい場合、 `entity.save( )` メソッドを呼ぶ必要があります。
 
 エンティティ属性は、エンティティオブジェクトのプロパティとして直接利用可能です。詳細な情報については、[エンティティ属性の使用](#エンティティ属性の使用) を参照してください。
 

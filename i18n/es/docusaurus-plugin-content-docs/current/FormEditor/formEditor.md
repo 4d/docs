@@ -704,7 +704,7 @@ Simplemente seleccione la vista de destino, haga clic derecho y seleccione **Mov
 
 ![](../assets/en/FormEditor/moveObject.png)
 
-O
+OR
 
 Seleccione la vista de destino de la selección y haga clic en el botón **Mover a** de la parte inferior de la paleta de vistas:
 

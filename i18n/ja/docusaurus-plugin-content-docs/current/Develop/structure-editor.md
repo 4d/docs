@@ -105,7 +105,7 @@ ORDA 名についての詳細な情報に関しては、[データモデルオ�
 
 必要に応じて、ストラクチャーエディター中でテーブルイメージのサイズを変更したり移動したりできます。
 
-**4D Server**: [開発モード](../Desktop/clientServer.md#開発モード) でテーブルイメージをサイズ変更(リサイズや位置の変更など)すると、すべてのユーザーのデザインモードでテーブルイメージサイズが変更されます。
+**4D Server**: In [development mode](../Desktop/cs-connect.md#development-mode), any modification in table images (resize, location...) すべてのユーザーのデザインモードでテーブルイメージサイズが変更されます。
 
 ### フィールドリストのスクロール
 

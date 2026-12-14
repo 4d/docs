@@ -67,7 +67,7 @@ Web サーバーの設定と適用に関する詳細については、[Web serve
 
 `.currentValues` プロパティには<!-- REF #QuotaManagerClass.currentValues.Summary -->クォータマネージャーの現在使用されている値<!-- END REF --> が格納されています。これは4D によって自動的に更新され、また読み出し専用です。
 
-このオブジェクトは`4D.QuotaManager` オブジェクトと同じプロパティを持ちますが、以下のプロパティのみが現在の使用状況を方向します:
+The object has the same properties as the `4D.QuotaManager` object, but **only the following properties report current usage**:
 
 - [`nbEntitySets`](#nbentitysets)
 - [`nbSessions`](#nbsessions)
@@ -103,7 +103,7 @@ Web サーバーの設定と適用に関する詳細については、[Web serve
 
 :::
 
-負の値(<= 0)を渡すことはできません(その場合にはエラーが生成されます)。セッションのプロパティ値をリセットするためには、*undefined* を渡してください。
+負の値(<= 0)を渡すことはできません(その場合にはエラーが生成されます)。 To reset the property value for the session, pass *Null*.
 
 #### 例題
 
@@ -201,7 +201,7 @@ http://127.0.0.1/rest/People?$filter=ID>=4&$method=entityset&$timeout=3000
 
 ... リクエスト内で定義されたタイムアウトは無視され、この期間は何も使用されなかった場合には40分後にエンティティセットは解放されます。
 
-負の値(<= 0)を渡すことはできません(その場合にはエラーが生成されます)。セッションのプロパティ値をリセットするためには、*undefined* を渡してください。
+負の値(<= 0)を渡すことはできません(その場合にはエラーが生成されます)。 To reset the property value for the session, pass *Null*.
 
 #### 例題
 
@@ -235,7 +235,7 @@ Session.quotas.maxEntitySetTimeout:=2400
 
 許可されているエンティティセットの最大数に達すると、エンティティセットの作成を必要とするREST リクエストは、少なくとも1つのエンティティセットが解放されるまでは[**429** HTTP ステータスコードとエラーレスポンス](../REST/REST_requests.md#restステータスとレスポンス) を受け取ります。 [`$release` REST コマンド](../REST/$entityset.md#entitysetrelease) を使用することで、キャッシュからエンティティセットを解放することができます。
 
-負の値(<= 0)を渡すことはできません(その場合にはエラーが生成されます)。セッションのプロパティ値をリセットするためには、*undefined* を渡してください。
+負の値(<= 0)を渡すことはできません(その場合にはエラーが生成されます)。 To reset the property value for the session, pass *Null*.
 
 #### 例題
 
@@ -277,6 +277,12 @@ Session.quotas.nbEntitySets:=50
 #### 説明
 
 `.nbGuestSessions` プロパティには<!-- REF #QuotaManagerClass.nbGuestSessions.Summary -->Web サーバー上のアクティブな[ゲストセッション](./SessionClass.md#isguest) の最大総数<!-- END REF --> が格納されています。
+
+:::note
+
+Since any new web session [starts as a Guest session](./SessionClass.md#isguest), keep in mind that once the Guest session quota is reached, no new session can be created, even if the `.nbSessions` quota itself is not reached.
+
+:::
 
 スコープ: [サーバーグローバルレベル](./WebServerClass.md#スコープレベル)
 
