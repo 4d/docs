@@ -385,7 +385,7 @@ Sólo las acciones que pueden representar un estado verdadero/falso (acciones "m
 
 Para información detallada sobre estas acciones, consulte la sección [Acciones estándar](properties_Action.md#standard-action).
 
-See also the [standard action compatibility table](../Desktop-legacy/standard-actions.md#supported-form-objects).
+Ver también la [tabla de compatibilidad de acciones estándar](../Desktop-legacy/standard-actions.md#supported-form-objects).
 
 ## Propiedades soportadas
 
