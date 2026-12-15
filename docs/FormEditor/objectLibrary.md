@@ -14,7 +14,7 @@ You can use object librairies in your forms. An object library offers a collecti
 
 ## Using the standard object library
 
-The standard object library is available from the Form editor: click on the last button of the toolbar:  
+The standard object library is available from the Form editor: click on the following button in the toolbar:  
 ![](../assets/en/FormEditor/library1.png)
 
 The library is displayed in a separate window:
@@ -40,7 +40,7 @@ The object is then added to the form.
 
 This library is read-only. If you want to edit default objects or create your own library of preconfigured objects or project forms, you need to create a custom object library (see below). 
 
-All objects proposed in the standard object library are described on [this section](../FormEditor/objectLibrary.md).
+To get information about an object, simply hover your mouse over it to display its tooltip. All objects proposed in the standard object library are also described in [this section](https://doc.4d.com/4Dv21/4D/21/Library-objects.200-7676601.en.html).
 
 
 ## Creating and using custom object libraries
