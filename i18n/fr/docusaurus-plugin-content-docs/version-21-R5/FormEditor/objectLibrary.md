@@ -12,7 +12,7 @@ Vous pouvez utiliser des bibliothèques d'objets dans vos formulaires. Une bibli
 
 ## Utilisation de la bibliothèque d'objets standard
 
-La bibliothèque d'objets standard est disponible à partir de l'éditeur de formulaires : cliquez sur le dernier bouton de la barre d'outils :  
+The standard object library is available from the Form editor: click on the following button in the toolbar:  
 ![](../assets/en/FormEditor/library1.png)
 
 La bibliothèque est affichée dans une fenêtre séparée :
@@ -21,7 +21,7 @@ La bibliothèque est affichée dans une fenêtre séparée :
 
 :::info
 
-Certains objets de cette bibliothèque ne sont disponibles que si un [composant spécifique] (../Extensions/overview.md#components-developed-by-4d) est chargé dans l'application. Par exemple, les zones 4D Write Pro nécessitent le chargement du composant [4D Write Pro Interface] (https://github.com/4d/4D-WritePro-Interface).
+Certains objets de cette bibliothèque ne sont disponibles que si un [composant spécifique](../Extensions/overview.md#components-developed-by-4d) est chargé dans l'application. Par exemple, les zones 4D Write Pro nécessitent le chargement du composant [4D Write Pro Interface](https://github.com/4d/4D-WritePro-Interface).
 
 :::
 
@@ -36,7 +36,7 @@ La fenêtre présente les caractéristiques principales suivantes :
 
 Cette bibliothèque est en lecture seule. Si vous souhaitez modifier des objets par défaut ou créer votre propre bibliothèque d'objets préconfigurés ou vos formulaires projets, vous devez créer une bibliothèque d'objets personnalisée (voir ci-dessous).
 
-Tous les objets proposés dans la bibliothèque d'objets standard sont décrits dans [cette section](../FormEditor/objectLibrary.md).
+To get information about an object, simply hover your mouse over it to display its tooltip. All objects proposed in the standard object library are also described in [this section](https://doc.4d.com/4Dv21/4D/21/Library-objects.200-7676601.en.html).
 
 ## Créer et utiliser des bibliothèques d'objets personnalisées
 
