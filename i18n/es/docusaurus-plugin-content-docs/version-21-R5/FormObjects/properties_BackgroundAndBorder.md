@@ -107,14 +107,14 @@ También puede establecer esta propiedad utilizando el comando [`LISTBOX SET PRO
 
 Permite definir el color del borde. El efecto de esta propiedad varía ligeramente dependiendo del tipo de objeto al que se aplique.
 
-- **objects with text properties**: [buttons](./button_overview.md) (all styles except "custom", see  below), [hierarchical lists](list_overview.md), [inputs](input_overview.md), [list boxes](listbox_overview.md), [progress indicators](./progressIndicator.md), [rulers](./ruler.md), and [text areas](text.md).  
+- **objetos con las propiedades de texto**: [botones](./button_overview.md) (todos los estilos excepto "Personalizado", ver más abajo), [listas jerárquicas](list_overview.md), [campos de entrada](input_overview.md), [list boxes](listbox_overview.md), [indicadores de progreso](./progressIndicator.md), [reglas](./ruler.md) y [áreas de texto](text.md).  
 Por defecto, el color del borde de estos objetos se establece automáticamente en función de su propiedad [**color de fuente**](./properties_Text.md#font-color). Esta configuración por defecto corresponde a la opción **Idéntica a la fuente** en la Lista de Propiedades (la propiedad `borderColor` no está definida en JSON).  
-You can separate these two properties by setting a color value for the object's "Border color" property (only available when the [**border line style**](#border-line-style) property is **plain** (`solid` in JSON property) or **dotted**).
+Puede separar estas dos propiedades definiendo un valor de color para la propiedad "Color de borde" del objeto (solo disponible cuando la propiedad [**estilo de línea de borde**](#border-line-style) está **Normal** (`solid` en la propiedad JSON) o **puntado**).
 
 - **objects without text properties**: [4D View Pro areas](viewProArea_overview.md), [4D Write Pro areas](writeProArea_overview.md), [button grids](buttonGrid_overview.md), [picture buttons](pictureButton_overview.md), [picture pop-up menus](picturePopupMenu_overview.md), [plug-in areas](pluginArea_overview.md), [subforms](subform_overview.md), [spinners](spinner.md), [splitters](splitters.md), [steppers](stepper.md), [web areas](webArea_overview.md).  
 La propiedad color del borde permite definir el color de los bordes. El valor de color por defecto es "Automático", es decir, el borde se muestra con el color definido automáticamente por su sistema operativo.
 
-- **custom-styled buttons**: [custom buttons](./button_overview.md#custom) with ["custom" Border Line Style](#border-line-style), [custom check boxes](./checkbox_overview.md#custom), and [custom radio buttons](./radio_overview.md#custom).  
+- **Botones personalizados**: [botones personalizados](./button_overview.md#custom) con [estilo de borde personalizado](#border-line-style), [casillas de selección personalizadas](./checkbox_overview.md#custom) y [botones de opción personalizados](./radio_overview.md#custom).  
 En este caso, la propiedad de color del borde define el color de un borde *interior*, que es un atributo del objeto en sí mismo no una propiedad de decoración. Este borde interior también puede tener un [ancho](#border-width) (solo se muestra si el ancho es mayor que 0).
 
 #### Gramática JSON
@@ -226,11 +226,11 @@ El valor máximo depende del tamaño del rectángulo (no puede superar la mitad 
 En las [áreas de texto](./text.md) y las [áreas de entrada](./input_overview.md):
 
 - la propiedad de radio de la esquina solo está disponible con los [estilos de línea de borde](#border-line-style) "ninguno", "sólido" o "punteado",
-- the corner roundness is drawn **outside** the area of the object (the object appears larger in the form but its [width](./properties_CoordinatesAndSizing.md#width) and [height](./properties_CoordinatesAndSizing.md#height) are not extended).
+- la redondez de la esquina se dibuja **fuera** del área del objeto (el objeto aparece más grande en el formulario pero su [ancho](./properties_CoordinatesAndSizing.md#width) y [alto](./properties_CoordinatesAndSizing.md#height) no se amplían).
 
 ![](../assets/en/FormObjects/radius-text.png)
 
-In [custom buttons](./button_overview.md#custom) (with a ["custom" Border Line Style](#border-line-style)), [custom check boxes](checkbox_overview.md#custom) and [custom radio buttons](radio_overview.md#custom), the corner radius is drawn **inside** the area of the object.
+En los [botones personalizados](./button_overview.md#custom) (con un [estilo de borde personalizado](#border-line-style)), las [casillas de selección personalizadas](checkbox_overview.md#custom) y los [botones de opción personalizados](radio_overview.md#custom), el radio de las esquinas se dibuja **al interior** del área del objeto.
 
 ![](../assets/en/FormObjects/custom-button.png)  
 ![](../assets/en/FormObjects/custom-radius-runtime.png)
@@ -243,7 +243,7 @@ In [custom buttons](./button_overview.md#custom) (with a ["custom" Border Line S
 
 #### Objetos soportados
 
-[Button ("custom" style)](./button_overview.md#custom) (with ["custom" Border Line Style](#border-line-style)) - [Check Box ("custom" style)](checkbox_overview.md#custom) - [Input](input_overview.md) - [Rectangle](shapes_overview.md#rectangle) - [Text Area](text.md) - [Radio Button ("custom" style)](radio_overview.md#custom)
+[Botón (estilo "personalizado")](./button_overview.md#custom) (con estilo de borde ["personalizado"](#border-line-style)) - [Casilla de selección (estilo "personalizado")](checkbox_overview.md#custom) - [Entrada](input_overview.md) - [Rectángulo](shapes_overview.md#rectangle) - [Área de texto](text.md) - [Botón de radio (estilo "personalizado")](radio_overview.md#custom)
 
 #### Comandos
 
