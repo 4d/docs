@@ -10,9 +10,9 @@ Pode utilizar bibliotecas de objectos nos seus formulários. Uma biblioteca de o
 - uma biblioteca de objetos padrão, pré-configurada, disponível em todos os seus projetos.
 - as bibliotecas de objetos personalizados, que você pode usar para armazenar seus objetos formulários favoritos ou formulários projetos completos.
 
-## Criar e utilizar bibliotecas de objetos personalizadas
+## Utilização da biblioteca de objetos padrão
 
-A biblioteca de objetos padrão está disponível no editor de formulários: clique no último botão da barra de ferramentas:  
+A biblioteca de objetos padrão está disponível no editor de formulários: clique no seguinte botão da barra de ferramentas:  
 ![](../assets/en/FormEditor/library1.png)
 
 A biblioteca é apresentada numa janela separada:
@@ -36,9 +36,9 @@ A janela tem as seguintes características principais:
 
 Esta biblioteca é só de leitura. Se quiser editar objetos padrão ou criar sua própria biblioteca de objetos pré-configurados ou formulários projetos, você precisará criar uma biblioteca de objetos personalizada (veja abaixo).
 
-Todos os objetos propostos na biblioteca de objetos padrão estão descritos em [esta seção](../FormEditor/objectLibrary.md).
+Para obter informações sobre um objeto, basta passar o mouse sobre ele para exibir sua dica de ferramenta. Todos os objetos propostos na biblioteca de objetos padrão também estão descritos em [esta seção](https://doc.4d.com/4Dv21/4D/21/Library-objects.200-7676601.en.html).
 
-## Utilização da biblioteca de objetos padrão
+## Criar e utilizar bibliotecas de objetos personalizadas
 
 Pode criar e usar bibliotecas de objetos personalizados em 4D. Uma biblioteca de objetos personalizados é um projeto 4D onde você pode armazenar seus objetos favoritos (botões, textos, imagens etc.) Em seguida, você pode reutilizar esses objetos em diferentes formulários e projetos. Em seguida, você pode reutilizar esses objetos em diferentes formulários e projetos.
 
