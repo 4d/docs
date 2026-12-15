@@ -16,7 +16,7 @@ Para crear un nuevo proyecto:
 
 :::note
 
-The **Database...** and **Database From Structure Definition...** items are only available if you have selected the [**Enable binary database creation** option](../Preferences/general.md#enable-binary-database-creation) in your Preferences (disabled by default).
+Los elementos **Base de datos...** y la \**Base de datos de la definición de la estructura...* solo están disponibles si ha seleccionado la [opción **Activar la creación de base de datos binarias** (../Preferences/general.md#enable-binary-database-creation) en sus preferencias (desactivado por defecto).
 
 :::
 
@@ -78,7 +78,7 @@ Una vez cambiado el archivo de datos actual, 4D lo abre de forma predeterminada.
 
 ### Diálogo de mantenimiento al inicio
 
-If you need to interrupt the startup sequence, for example if the project is not launching properly or if you want to switch to a different data file, hold down the **Alt** (Windows) or **Option** (macOS) key during database startup to display the startup maintenance dialog box:
+Si necesita interrumpir la secuencia de inicio, por ejemplo si el proyecto no se está ejecutando correctamente o si desea cambiar a un archivo de datos diferente, mantenga presionada la tecla **Alt** (Windows) o **Opción** (macOS) durante el arranque de la base de datos para mostrar el cuadro de diálogo de mantenimiento al inicio:
 
 ![](../assets/en/getStart/startup.png)
 

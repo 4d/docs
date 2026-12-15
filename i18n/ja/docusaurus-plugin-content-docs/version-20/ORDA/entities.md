@@ -182,7 +182,7 @@ $emp:=ds.Employee.get(2) // プライマリーキーが 2 の Employee エンテ
 
 - [データクラス](API/DataClassClass.md#query) または [既存のエンティティセレクション](API/EntitySelectionClass.md#query) のエンティティに対してクエリを実行する;
 - [`.all()`](API/DataClassClass.md#all) DataClassクラス関数を使用して、データクラス内の全エンティティを選択する;
-- Using the `Create entity selection` command or the [`.newSelection()`](API/DataClassClass.md#newselection) dataclass function to create a blank entity selection;
+- `Create entity selection` コマンドあるいは [`.newSelection()`](API/DataClassClass.md#newselection) DataClassクラス関数を使用して空のエンティティコレクションオブジェクトを作成する;
 - [`.copy()`](API/EntitySelectionClass.md#copy) EntitySelectionクラス関数を使用して、既存のエンティティセレクションを複製する;
 - [EntitySelectionクラス](API/EntitySelectionClass.md) の様々な関数の中から、[`.or()`](API/EntitySelectionClass.md#or) のように新しいエンティティセレクションを返すものを使用する;
 - "リレートエンティティズ" 型のリレーション属性を使用する (以下参照)
@@ -248,12 +248,12 @@ $toModify:=ds.Company.all().copy() // $toModify は追加可能です
 
 ```4d
 $highSal:=ds.Employee.query("salary >= :1"; 1000000)   
-	//$highSal is shareable because of the query on dataClass
-$comp:=$highSal.employer //$comp is shareable because $highSal is shareable
+	//$highSal はデータクラス上のクエリなので共有可能
+$comp:=$highSal.employer //$comp は、$highSal が共有可能なので共有可能
 
 $lowSal:=ds.Employee.query("salary <= :1"; 10000).copy() 
-	//$lowSal is alterable because of the copy()
-$comp2:=$lowSal.employer //$comp2 is alterable because $lowSal is alterable
+	//$lowSal は、copy() があるので編集可能
+$comp2:=$lowSal.employer //$comp2 は、$lowSal が編集可能なので編集可能
 ```
 
 :::note サーバーから返されるエンティティセレクション
@@ -261,17 +261,17 @@ $comp2:=$lowSal.employer //$comp2 is alterable because $lowSal is alterable
 クライアント/サーバーのアーキテクチャーにおいては、サーバー上で [`copy()`](API/EntitySelectionClass.md#copy) が呼び出されたとしても、サーバーから返されるエンティティセレクションは、クライアント上では常に共有可能です。このエンティティセレクションをクライアント側で追加可能にするには、クライアント側で [`copy()`](API/EntitySelectionClass.md#copy) を実行する必要があります。例:
 
 ```4d
-	//a function is always executed on the server
+// 関数は常にサーバー上で実行されます
 exposed Function getSome() : cs.MembersSelection
     return This.query("ID >= :1"; 15).orderBy("ID ASC")
- 
-	//in a method, executes on the remote side
+
+    // クライアント側で実行されるメソッド
 var $result : cs.MembersSelection
 var $alterable : Boolean
-$result:=ds.Members.getSome() //$result is shareable
-$alterable:=$result.isAlterable() //False
+$result:=ds.Members.getSome() // $result は共有可能
+$alterable:=$result.isAlterable() // False
 
-$result:=ds.Members.getSome().copy() // $result is now alterable
+$result:=ds.Members.getSome().copy() // $result が追加可能になります
 $alterable:=$result.isAlterable() // True
 ```
 
@@ -284,26 +284,24 @@ $alterable:=$result.isAlterable() // True
 ```4d
 
 var $paid; $unpaid : cs.InvoicesSelection
-//We get entity selections for paid and unpaid invoices
+// 支払済および未払いの請求書のエンティティセレクションをそれぞれ取得します
+$paid:=ds.Invoices.query("status=:1"; "支払済")
+$unpaid:=ds.Invoices.query("status=:1"; "未払い")
 
-$paid:=ds.Invoices.query("status=:1"; "Paid")
-$unpaid:=ds.Invoices.query("status=:1"; "Unpaid")
-
-//We pass entity selection references as parameters to the worker
-CALL WORKER("mailing"; "sendMails"; $paid; $unpaid)
- 
+// これらのエンティティセレクションの参照をワーカーに引数として渡します
+CALL WORKER("mailing"; "sendMails"; $paid; $unpaid) 
 ```
 
 `sendMails` メソッドのコードです:
 
 ```4d
 
- #DECLARE ($paid : cs.InvoicesSelection; $unpaid : cs.InvoicesSelection)
+#DECLARE ($paid : cs.InvoicesSelection; $unpaid : cs.InvoicesSelection)
  var $invoice : cs.InvoicesEntity
- 
+
  var $server; $transporter; $email; $status : Object
- 
-  //Prepare emails
+
+  // メールの準備
  $server:=New object()
  $server.host:="exchange.company.com"
  $server.user:="myName@company.com"
@@ -311,18 +309,18 @@ CALL WORKER("mailing"; "sendMails"; $paid; $unpaid)
  $transporter:=SMTP New transporter($server)
  $email:=New object()
  $email.from:="myName@company.com"
- 
-  //Loops on entity selections
+
+  // エンティティセレクションをループします
  For each($invoice;$paid)
-    $email.to:=$invoice.customer.address // email address of the customer
-    $email.subject:="Payment OK for invoice # "+String($invoice.number)
+    $email.to:=$invoice.customer.address // 顧客のメールアドレス
+    $email.subject:="請求書 # "+String($invoice.number) + "のお支払いを確認いたしました。"
 
     $status:=$transporter.send($email)
  End for each
- 
+
  For each($invoice;$unpaid)
-    $email.to:=$invoice.customer.address // email address of the customer
-    $email.subject:="Please pay invoice # "+String($invoice.number)
+    $email.to:=$invoice.customer.address // 顧客のメールアドレス
+    $email.subject:="請求書 # "+String($invoice.number) + "のお支払いが確認できていません。"
     $status:=$transporter.send($email)
  End for each
 ```
@@ -332,8 +330,8 @@ CALL WORKER("mailing"; "sendMails"; $paid; $unpaid)
 すべてのストレージ属性 (テキスト、数値、ブール、日付) はエンティティセレクションの、あるいはエンティティのプロパティとして利用可能です。エンティティセレクションと組み合わせて使用した場合、スカラー属性はスカラー値のコレクションを返します。例:
 
 ```4d
- $locals:=ds.Person.query("city = :1";"San Jose") //entity selection of people
- $localEmails:=$locals.emailAddress //collection of email addresses (strings)
+ $locals:=ds.Person.query("city = :1";"San Jose") // 個人のエンティティセレクション
+ $localEmails:=$locals.emailAddress // メールアドレス (文字列) のコレクション
 ```
 
 このコードは *$localEmails* 内に文字列としてのメールアドレスのコレクションを返します。
@@ -345,9 +343,9 @@ CALL WORKER("mailing"; "sendMails"; $paid; $unpaid)
 ![](../assets/en/ORDA/entitySelectionRelationAttributes.png)
 
 ```4d
- $myParts:=ds.Part.query("ID < 100") //Return parts with ID less than 100
+ $myParts:=ds.Part.query("ID < 100") // ID が 100未満のパーツを返します
  $myInvoices:=$myParts.invoiceItems.invoice
-  //All invoices with at least one line item related to a part in $myParts
+  // $myParts 内のパーツにリレートされている請求項目を1行以上含んでいるすべての請求書
 ```
 
 最後の行は、$myParts エンティティセレクション内のパーツにリレートされている請求項目が少なくとも1行含まれているすべての請求書のエンティティセレクションを、$myInvoices 内に返します。エンティティセレクションのプロパティとしてリレーション属性が使用されると、返される結果は、たとえ返されるエンティティが一つだけだとしても、常に新しいエンティティセレクションとなります。エンティティセレクションのプロパティとしてリレーション属性が使用された結果、エンティティが何も返ってこない場合には、返されるのは空のエンティティセレクションであり、null ではありません。

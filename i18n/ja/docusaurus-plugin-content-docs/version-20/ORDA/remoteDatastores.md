@@ -3,17 +3,17 @@ id: datastores
 title: リモートデータストアの利用
 ---
 
-A [datastore](dsMapping.md#datastore) exposed on a 4D application can be accessed simultaneously through different clients:
+4D アプリケーション上で公開された [データストア](dsMapping.md#データストア) は、異なるクライアントにより同時にアクセスすることができます:
 
-- 4D remote applications using ORDA to access the main datastore with the `ds` command. この 4D リモートアプリケーションは従来のモードでもデータベースにアクセスできます。 These accesses are handled by the **4D application server**.
-- Other 4D applications (4D remote, 4D Server) opening a session on the remote datastore through the [`Open datastore`](../API/DataStoreClass.md#open-datastore) command. These accesses are handled by the **HTTP REST server**.
-- [4D for iOS or 4D for Android](https://developer.4d.com/go-mobile/) queries for updating mobile applications. These accesses are handled by the **HTTP server**.
+- 4D リモートアプリケーションは ORDA を使っていれば、 `ds` コマンドでメインデータストアにアクセスできます。この 4D リモートアプリケーションは従来のモードでもデータベースにアクセスできます。これらのアクセスを処理するのは **4D アプリケーションサーバー** です。
+- 他の 4Dアプリケーション (4Dリモート、4D Server) は、[`Open datastore`](../API/DataStoreClass.md#open-datastore) コマンドを使ってリモートデータストアのセッションを開始できます。これらのアクセスを処理するのは **HTTP REST サーバー** です。
+- [4D for iOS あるいは 4D for Android](https://developer.4d.com/go-mobile/) は、モバイルアプリケーションの更新に関する問い合わせをします。これらのアクセスを処理するのは **HTTP サーバー** です。
 
 ## セッションの開始
 
-When you work with a remote datastore referenced through calls to the `Open datastore` command, the connection between the requesting processes and the remote datastore is handled via sessions.
+`Open datastore` コマンドによって参照されるリモートデータストアの場合、リクエスト元プロセスとリモートデータストア間の接続はセッションにより管理されます。
 
-リモートデータストア上では、接続を管理するためのセッションが作成されます。 This session is identified using a internal session ID which is associated to the `localID` on the 4D application side. データ、エンティティセレクション、エンティティへのアクセスはこのセッションによって自動的に管理されます。
+リモートデータストア上では、接続を管理するためのセッションが作成されます。このセッションは内部的にセッションID によって識別され、4D アプリケーション上では`localID` と紐づいています。データ、エンティティセレクション、エンティティへのアクセスはこのセッションによって自動的に管理されます。
 
 `localID` はリモートデータストアに接続しているマシンにおけるローカルな識別IDです:
 
@@ -25,7 +25,7 @@ When you work with a remote datastore referenced through calls to the `Open data
 
 ![](../assets/en/ORDA/sessions.png)
 
-> For sessions opened by REST requests, please refer to [Users and sessions](REST/authUsers.md).
+> REST リクエストによって開かれたセッションについては、[ユーザーとセッション](REST/authUsers.md) を参照ください。
 
 ### セッションの監視
 
@@ -45,8 +45,7 @@ When you work with a remote datastore referenced through calls to the `Open data
 
 - あるプロセスがリモートデータストアのエンティティをロックした場合、セッションの共有如何に関わらず、他のすべてのプロセスに対してそのエンティティはロックされた状態です ([エンティティロッキング](entities.md#エンティティロッキング) 参照)。同一のレコードに対応する複数のエンティティが 1つのプロセスによってロックされている場合、同プロセス内でそれらがすべてアンロックされないと、ロックは解除されません。なお、ロックされたエンティティに対する参照がメモリ上に存在しなくなった場合にも、ロックは解除されます。
 - トランザクションは `dataStore.startTransaction( )`、`dataStore.cancelTransaction( )`、`dataStore.validateTransaction( )` のメソッドを使って、リモートデータストアごとに個別に開始・認証・キャンセルすることができます。これらの操作は他のデータストアには影響しません。
-- 従来の 4Dランゲージコマンド (`START TRANSACTION`, `VALIDATE TRANSACTION`, `CANCEL TRANSACTION`) は `ds` で返されるメインデータストアに対してのみ動作します。
-リモートデータストアのエンティティがあるプロセスのトランザクションで使われている場合、セッションの共有如何に関わらず、他のすべてのプロセスはそのエンティティを更新できません。リモートデータストアのエンティティがあるプロセスのトランザクションで使われている場合、セッションの共有如何に関わらず、他のすべてのプロセスはそのエンティティを更新できません。
+- 従来の 4Dランゲージコマンド (`START TRANSACTION`, `VALIDATE TRANSACTION`, `CANCEL TRANSACTION`) は `ds` で返されるメインデータストアに対してのみ動作します。リモートデータストアのエンティティがあるプロセスのトランザクションで使われている場合、セッションの共有如何に関わらず、他のすべてのプロセスはそのエンティティを更新できません。
 - 次の場合にエンティティのロックは解除され、トランザクションはキャンセルされます:
   - プロセスが強制終了された
   - サーバー上でセッションが閉じられた
@@ -60,7 +59,7 @@ When you work with a remote datastore referenced through calls to the `Open data
 
 ## クライアント/サーバーの最適化
 
-4D provides optimizations for ORDA requests that use entity selections or load entities in client/server configurations (datastore accessed remotely through `ds` or via `Open datastore`). この最適化機構は、ネットワーク間でやり取りされるデータの量を大幅に縮小させることで 4Dの実行速度を向上させます。これには以下のような機能が含まれます:
+4Dは、クライアント/サーバー環境において (`ds` または `Open datastore` によりアクセスされたデータストアの場合) エンティティセレクションを使用、あるいはエンティティを読み込む ORDAリクエストについて最適化する機構を提供しています。この最適化機構は、ネットワーク間でやり取りされるデータの量を大幅に縮小させることで 4Dの実行速度を向上させます。これには以下のような機能が含まれます:
 
 - **最適化コンテキスト**
 - **ORDAキャッシュ**
