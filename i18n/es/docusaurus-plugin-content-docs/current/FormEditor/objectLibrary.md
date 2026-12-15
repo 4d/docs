@@ -12,7 +12,7 @@ Puede utilizar librerías de objetos en sus formularios. Una librería de objeto
 
 ## Utilización de la librería de objetos estándar
 
-La librería de objetos estándar está disponible en el editor de formularios: haga clic en el último botón de la barra de herramientas:  
+The standard object library is available from the Form editor: click on the following button in the toolbar:  
 ![](../assets/en/FormEditor/library1.png)
 
 La librería se muestra en una ventana aparte:
@@ -36,7 +36,7 @@ La ventana tiene las siguientes características principales:
 
 Esta librería es de sólo lectura. Si desea editar objetos por defecto o crear su propia librería de objetos preconfigurados o formularios proyecto, deberá crear una librería de objetos personalizada (ver abajo).
 
-Todos los objetos propuestos en la librería de objetos estándar se describen en [esta sección](../FormEditor/objectLibrary.md).
+To get information about an object, simply hover your mouse over it to display its tooltip. All objects proposed in the standard object library are also described in [this section](https://doc.4d.com/4Dv21/4D/21/Library-objects.200-7676601.en.html).
 
 ## Crear y utilizar librerías de objetos personalizadas
 

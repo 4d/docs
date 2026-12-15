@@ -302,7 +302,7 @@ En el tema Windows Classic UI, este estilo no es compatible.
 
 ### Personalizado
 
-The Custom button style accepts a personalized background picture and allows managing [additional properties](#additional-properties-for-custom-buttons) such as [icon offset](properties_TextAndPicture.md#icon-offset) and [margins](properties_TextAndPicture.md#horizontal-margin).
+El estilo de botón Personalizado acepta una imagen de fondo personalizada y permite administrar [propiedades adicionales](#additional-properties-for-custom-buttons) como [desplazamiento de iconos](properties_TextAndPicture.md#icon-offset) y [márgenes](properties_TextAndPicture.md#horizontal-margin).
 
 #### Ejemplo JSON:
 
