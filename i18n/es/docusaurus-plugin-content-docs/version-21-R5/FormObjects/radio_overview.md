@@ -139,7 +139,7 @@ El estilo Disclosure se denomina "roundedDisclosure" en la [gramática JSON del 
 
 ### Personalizado
 
-The Custom radio button style accepts a personalized background picture and allows managing [additional properties](#additional-properties-for-custom-radio-buttons) such as [icon offset](properties_TextAndPicture.md#icon-offset) and [margins](properties_TextAndPicture.md#horizontal-margin).
+El estilo de botón radio Personalizado acepta una imagen de fondo personalizada y permite administrar [propiedades adicionales](#additional-properties-for-custom-radio-buttons) como [desplazamiento de iconos](properties_TextAndPicture.md#icon-offset) y [márgenes](properties_TextAndPicture.md#horizontal-margin).
 
 ## Propiedades soportadas
 
