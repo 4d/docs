@@ -331,21 +331,7 @@ The [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command analyze
 
 ### Examples
 
-If you want to automatically apply all recommended quotas:
-
-```4d
-var $usage; $recommendedQuotas: Object
-var $prop: Text
-
-$usage:=WEB Server().getUsage()
-$recommendedQuotas:=WEB Quotas from usage($usage; 1.1)
-
-For each($prop; $recommendedQuotas)
-    WEB Server().quotas[$prop]:=$recommendedQuotas[$prop]
-End for each
-```
-
-If you want to only apply selected quotas:
+- You want to apply some selected quotas:
 
 ```4d
 var $webServer:=WEB Server
@@ -358,6 +344,25 @@ $webServer.quotas.inBytesPerHour:=$recommended.inBytesPerHour
 $webServer.quotas.nbSessions:=$recommended.nbSessions
 ```
 
+- You want to automatically apply all recommended quotas:
+
+```4d
+var $usage; $recommendedQuotas: Object
+var $prop: Text
+
+$usage:=WEB Server.getUsage()
+$recommendedQuotas:=WEB Quotas from usage($usage; 1.1)
+
+For each($prop; $recommendedQuotas)
+    WEB Server.quotas[$prop]:=$recommendedQuotas[$prop]
+End for each
+```
+
+:::note
+
+It is recommended that you set the quotas at web server startup (e.g. through the *settings* parameter of the [`start()`](../API/WebServerClass.md#start) function) once you have determined their optimal values by monitoring web usage.
+
+:::
 
 
 ## See also

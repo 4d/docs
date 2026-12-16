@@ -736,7 +736,7 @@ title: Commands by name
 [`OBJECT Get enterable`](../commands/object-get-enterable)<br/>
 [`OBJECT GET EVENTS`](../commands/object-get-events)<br/>
 [`OBJECT Get filter`](../commands/object-get-filter)<br/>
-[`OBJECT Get flyout mode`](../commands/object-get-flyout-mode) **new 4D 21 R6**<br/>
+[`OBJECT Get flyout mode`](../commands/object-get-flyout-mode) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R6</span><br/>
 [`OBJECT Get focus rectangle invisible`](../commands/object-get-focus-rectangle-invisible)<br/>
 [`OBJECT Get font`](../commands/object-get-font)<br/>
 [`OBJECT Get font size`](../commands/object-get-font-size)<br/>
@@ -787,7 +787,7 @@ title: Commands by name
 [`OBJECT SET ENTERABLE`](../commands/object-set-enterable)<br/>
 [`OBJECT SET EVENTS`](../commands/object-set-events)<br/>
 [`OBJECT SET FILTER`](../commands/object-set-filter)<br/>
-[`OBJECT SET FLYOUT MODE`](../commands/object-set-flyout-mode) **new 4D 21 R6**<br/>
+[`OBJECT SET FLYOUT MODE`](../commands/object-set-flyout-mode) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R6</span><br/>
 [`OBJECT SET FOCUS RECTANGLE INVISIBLE`](../commands/object-set-focus-rectangle-invisible)<br/>
 [`OBJECT SET FONT`](../commands/object-set-font)<br/>
 [`OBJECT SET FONT SIZE`](../commands/object-set-font-size)<br/>
@@ -886,7 +886,7 @@ title: Commands by name
 [`Process info`](../commands/process-info) - **new 4D 20 R7**<br/>
 [`Process number`](../commands/process-number) - **modified 4D 20 R7**<br/>
 [`Process state`](../commands/process-state)<br/>
-[`Project dependencies`](../commands/project-dependencies) **new 4D 21 R6**<br/>
+[`Project dependencies`](../commands/project-dependencies) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R6</span><br/>
 [`PUSH RECORD`](../commands/push-record)<br/>
 
 <a id="Q"><b>Q</b></a>
@@ -1308,7 +1308,7 @@ title: Commands by name
 [`WEB Is server running`](../commands/web-is-server-running)<br/>
 [`WEB LEGACY CLOSE SESSION`](../commands/web-legacy-close-session)<br/>
 [`WEB LEGACY GET SESSION EXPIRATION`](../commands/web-legacy-get-session-expiration)<br/>
-[`WEB Quotas from usage`](../commands/web-quotas-from-usage) **new 4D 21 R6**<br/>
+[`WEB Quotas from usage`](../commands/web-quotas-from-usage) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R6</span><br/>
 [`WEB SEND BLOB`](../commands/web-send-blob)<br/>
 [`WEB SEND FILE`](../commands/web-send-file)<br/>
 [`WEB SEND HTTP REDIRECT`](../commands/web-send-http-redirect)<br/>
