@@ -39,7 +39,7 @@ Ter uma fórmula como se fosse um objeto permite que seja passada como um parâm
 A fórmula retornada pode ser chamada com:
 
 - os métodos [`.call()`](../API/FunctionClass.md#call) ou [`.apply()`](../API/FunctionClass.md#apply),
-- a sintaxe de notação de objeto (consulte [objeto formula](../../API/FunctionClass.md)).
+- a sintaxe de notação de objeto (consulte [Executando código em objetos Function](../../API/FunctionClass.md#executing-code-in-function-objects)).
 
 ```4d
  var $f : 4D. Function
