@@ -37,7 +37,7 @@ Then enter the license number of the product you want to activate. This number i
 ![](../assets/en/getStart/activ2.png)
 
 
-### Deferred Activation
+### Deferred Activation {#deferred-activation}
 
 If you are unable to use [instant activation](#instant-activation) because your computer does not have internet access, please proceed to deferred activation using the following steps.
 
