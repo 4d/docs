@@ -104,7 +104,7 @@ End if
 
 [Compile project](../commands/compile-project)  
 [COMPONENT LIST](../commands/component-list)  
-[Gestion des dépendances du projet](../../Project/components.md#monitoring-project-dependencies-monitoring-project-dependencies)
+[Gestion des dépendances du projet](../../Project/components.md#monitoring-project-dependencies)
 
 ## Propriétés
 

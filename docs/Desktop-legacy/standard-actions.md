@@ -149,8 +149,8 @@ The following table lists standard actions for 4D Write Pro areas that can be as
 |[avoidPageBreakInside](../WritePro/user-legacy/standard-actions.md#action-avoidpagebreakinside)|[Check Box](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[fontSubscript](../WritePro/user-legacy/standard-actions.md#action-fontsubscript)|[Check Box](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[fontSuperscript](../WritePro/user-legacy/standard-actions.md#action-fontsuperscript)|[Check Box](../FormObjects/checkbox_overview.md#supported-standard-actions)||
-|[formulaHighlight](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)|[Drop-down List](../FormObjects/dropdownList_Overview.md#supported-standard-actions)|Automatic list.|
-|[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)|[Button](../FormObjects/button_overview.md#supported-standard-actions), [Picture Button](../FormObjects/pictureButton_overview.md#supported-standard-actions)||
+|[formulaHighlight](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)|[Drop-down List](../FormObjects/dropdownList_Overview.md#supported-standard-actions)|Automatic list.|
+|[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)|[Button](../FormObjects/button_overview.md#supported-standard-actions), [Picture Button](../FormObjects/pictureButton_overview.md#supported-standard-actions)||
 |[formulaHighlightReferences](../WritePro/user-legacy/standard-actions.md#action-formulahighlightreferences)|[Check Box](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[formulaHighlightValues](../WritePro/user-legacy/standard-actions.md#action-formulahighlightvalues)|[Check Box](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[htmlWYSIWIGEnabled](../WritePro/user-legacy/standard-actions.md#action-htmlwysiwigenabled)|[Check Box](../FormObjects/checkbox_overview.md#supported-standard-actions)||

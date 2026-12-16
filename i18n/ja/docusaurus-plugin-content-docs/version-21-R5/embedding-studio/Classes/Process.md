@@ -110,7 +110,7 @@ var $r:=$p.process([ds.Students; $def; {dataclassName: "School"; vectorName: "sc
 | 引数           | 型                                                                      | 説明                                                                           |
 | ------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | *entity*     | 4D.Entity                                                              | ベクトルを (再) 計算する対象のエンティティ。                                                     |
-| *definition* | `Null`、[Definition](Definition.md)、コレクション、または `{vectorName: ...}` | [解決規則](#definition-resolution) を参照してください。 `Null` の場合は、エンティティのデータクラスから推測されます。 |
+| *definition* | `Null`、[Definition](Definition.md)、コレクション、または `{vectorName: ...}` | [解決規則](#definition-resolution-entity-context) を参照してください。 `Null` の場合は、エンティティのデータクラスから推測されます。 |
 | 戻り値          | [ProcessResult](ProcessResult.md)                                      | 統計情報と、エラーごとの内訳。                                                              |
 
 ```4d
@@ -133,7 +133,7 @@ var $r:=$p.processEntity($entity; {vectorName: "student_vector_1"})
 | 引数           | 型                                                                      | 説明                                                                                         |
 | ------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | *selection*  | 4D.EntitySelection                                                     | 処理するエンティティ。 呼び出し側で事前にフィルターしても構いません。パイプラインは引き続き Null/ダーティのフィルターを適用します。 |
-| *definition* | `Null`、[Definition](Definition.md)、コレクション、または `{vectorName: ...}` | [解決規則](#definition-resolution) を参照してください。                                                  |
+| *definition* | `Null`、[Definition](Definition.md)、コレクション、または `{vectorName: ...}` | [解決規則](#definition-resolution-entity-context) を参照してください。                                                  |
 | 戻り値          | [ProcessResult](ProcessResult.md)                                      | 統計情報と、エラーごとの内訳。                                                                            |
 
 ```4d
@@ -185,4 +185,4 @@ var $r:=$p.processEntitySelection($todo; $def)
 - [Embedder](Embedder.md)
 - [ProcessResult](ProcessResult.md)
 - [Phrase](Phrase.md)
-- [Rate Limiting](../rateLimit.md)
+- [Rate Limiting](../ratelimit.md)

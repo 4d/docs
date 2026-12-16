@@ -1121,7 +1121,7 @@ A palavra-chave `mcp` é suportada nas seguintes classes:
 
 Funções de classes EntitySelection não são publicadas.
 
-O [bloco de comentário](../Concepts/comments.md#syntax-description) escrito acima da declaração descreve a ferramenta e seus parâmetros para o cliente de IA. O cliente pode chamar a ferramenta se sua sessão tiver a permissão **execute** na função no arquivo [`roles.json`](privileges.md#rolesjson-file), assim como para uma requisição REST.
+O [bloco de comentário](../Concepts/comments.md#comments-for-syntax-description escrito acima da declaração descreve a ferramenta e seus parâmetros para o cliente de IA. O cliente pode chamar a ferramenta se sua sessão tiver a permissão **execute** na função no arquivo [`roles.json`](privileges.md#rolesjson-file), assim como para uma requisição REST.
 
 **Funções de classe Entity**
 

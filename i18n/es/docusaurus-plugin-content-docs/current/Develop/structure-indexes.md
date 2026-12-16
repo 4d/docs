@@ -98,7 +98,7 @@ Puede seleccionar uno o más tipos de índice para sus campos vectoriales, el í
 
 :::tip
 
-Selecting the [**Object Standard**](#object-standard) index in addition to vector index(es) can significantly speed up processing, especially when the field contains null vectors.
+Selecting the [**Object Standard**](#object-standard-index) index in addition to vector index(es) can significantly speed up processing, especially when the field contains null vectors.
 
 :::
 

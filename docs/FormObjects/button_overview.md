@@ -402,7 +402,7 @@ The [empty action](../Desktop-legacy/standard-actions.md#-empty-string) leaves t
 
 #### 4D Write Pro standard actions
 
-[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)
+[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)
 
 
 ## Supported Properties

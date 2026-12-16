@@ -110,7 +110,7 @@ Traite une seule entité. Chemin économique — pas de découpage en segments, 
 | Nom de l'argument       | Type                                                                    | Description                                                                                                                  |
 | ----------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | *entity*                | 4D.Entity                                                               | L'entité dont les vecteurs doivent être (re)calculés.                                                                        |
-| *definition*            | `Null`, [Definition](Definition.md), collection ou `{vectorName: ...}`  | Voir [règles de résolution](#definition-resolution). `Null` : déduite de la dataclass de l'entité.                           |
+| *definition*            | `Null`, [Definition](Definition.md), collection ou `{vectorName: ...}`  | Voir [règles de résolution](#definition-resolution-entity-context). `Null` : déduite de la dataclass de l'entité.                           |
 | Résultat de la fonction | [ProcessResult](ProcessResult.md)                                       | Statistiques et détail des erreurs.                                                                                          |
 
 ```4d
@@ -133,7 +133,7 @@ Chemin principal pour les traitements volumineux. Découpe la sélection en segm
 | Nom de l'argument       | Type                                                                    | Description                                                                                                                                         |
 | ----------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | *selection*             | 4D.EntitySelection                                                      | Entités à traiter. Un pré-filtrage par l'appelant est autorisé ; le pipeline applique tout de même son filtre null/dirty.                           |
-| *definition*            | `Null`, [Definition](Definition.md), collection ou `{vectorName: ...}`  | Voir [règles de résolution](#definition-resolution).                                                                                                |
+| *definition*            | `Null`, [Definition](Definition.md), collection ou `{vectorName: ...}`  | Voir [règles de résolution](#definition-resolution-entity-context).                                                                                                |
 | Résultat de la fonction | [ProcessResult](ProcessResult.md)                                       | Statistiques et détail des erreurs.                                                                                                                 |
 
 ```4d

@@ -103,7 +103,7 @@ You can select one or more index types for your vector fields, the appropriate i
 
 :::tip
 
-Selecting the [**Object Standard**](#object-standard) index in addition to vector index(es) can significantly speed up processing, especially when the field contains null vectors. 
+Selecting the [**Object Standard**](#object-standard-index) index in addition to vector index(es) can significantly speed up processing, especially when the field contains null vectors. 
 
 :::
 
