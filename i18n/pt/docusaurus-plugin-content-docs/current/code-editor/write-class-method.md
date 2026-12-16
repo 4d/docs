@@ -391,7 +391,7 @@ Se os caracteres digitados correspondem a diferentes tipos de objetos, a lista o
 
 > Por motivos práticos, você pode desativar a exibição automática da lista de sugestões para **constantes**, **variáveis (locais ou entre processos) e atributos de objetos**, **tabelas** e/ou **protótipos**. Essas opções podem ser encontradas em **Preferências** > **Métodos** > **Opções**
 
-Quando uma função de classe sugerida ou um construtor de classe é documentado com um [bloco de comentário acima de sua declaração](../Concepts/comments.md#comments-for-syntax-description, sua descrição e comentários de parâmetros são exibidos junto com sua assinatura nos detalhes da sugestão.
+Quando uma função de classe sugerida ou um construtor de classe é documentado com um [bloco de comentário acima de sua declaração](../Concepts/comments.md#comments-for-syntax-description), sua descrição e comentários de parâmetros são exibidos junto com sua assinatura nos detalhes da sugestão.
 
 #### Nomes de propriedade de objeto
 
@@ -542,7 +542,7 @@ A [barra de status](#status-bar) também fornece informações contextuais.
 
 - Você também pode criar um arquivo de documentação **dedicado** chamado `<MethodName>.md` na pasta `<package>/documentation`. Veja [Visualizar a documentação no editor de código](../Project/documentation.md#viewing-documentation-in-the-code-editor)
 
-- **Comentários de função de classe e construtor de classe**: Quando você chama uma função de classe ou um construtor de classe (`cs.MyClass.new()`), a dica de ajuda e a ajuda de assinatura exibem sua assinatura juntamente com o [bloco de comentário escrito logo acima de sua declaração](../Concepts/comments.md#comments-for-syntax-description: as linhas de descrição, depois as linhas de parâmetro `$name:`. Linhas `MCP:` não são exibidas. Isso se aplica a classes de projeto, classes compartilhadas e singleton, e classes de componente, e funciona da mesma forma no VS Code.
+- **Comentários de função de classe e construtor de classe**: Quando você chama uma função de classe ou um construtor de classe (`cs.MyClass.new()`), a dica de ajuda e a ajuda de assinatura exibem sua assinatura juntamente com o [bloco de comentário escrito logo acima de sua declaração](../Concepts/comments.md#comments-for-syntax-description). Isso se aplica a classes de projeto, classes compartilhadas e singleton, e classes de componente, e funciona da mesma forma no VS Code.
 
   - O texto é exibido como texto simples: marcadores Markdown são mostrados como escritos.
   - Apenas o código salvo é usado: um comentário editado é exibido assim que a classe é salva.
@@ -563,7 +563,7 @@ A [barra de status](#status-bar) também fornece informações contextuais.
 
 ## Comentar / Não comentar
 
-A linguagem 4D suporta [comentários](../Concepts/quick-tour.md#comments), que são linhas de código inativas. O editor de código não aplica nenhum estilo específico nos comentários. O comprimento dos comentários é limitado ao tamanho máximo de 32.000 caracteres por linha.
+A linguagem 4D suporta [comentários](../Concepts/comments.md), que são linhas de código inativas. O editor de código não aplica nenhum estilo específico nos comentários. O comprimento dos comentários é limitado ao tamanho máximo de 32.000 caracteres por linha.
 
 Há dois tipos de comentários: `//comment` (comentário de linha única) e `/*comment*/` (comentários em linha ou blocos de comentários de várias linhas).
 

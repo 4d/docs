@@ -178,7 +178,7 @@ Por padrão, o estilo OS X Gradient tem um fundo cinza-claro com um rótulo no c
 
 ![](../assets/en/FormObjects/button_osxgradient.png)
 
-- *macOS* - el botón se muestra como un botão de dos tonos. Quando ele usa a propriedade "Com menu pop-up", um triângulo é exibido à direita e na parte inferior do botão.
+- *macOS* - el botão se mostra como um botão de dois tons. Quando ele usa a propriedade "Com menu pop-up", um triângulo é exibido à direita e na parte inferior do botão.
 
 #### Exemplo JSON:
 
@@ -372,7 +372,7 @@ A [ação vazia](../Desktop-legacy/standard-actions.md#-empty-string) deixa o co
 
 #### Ações padrão do 4D Write Pro
 
-[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)
+[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)
 
 ## Propriedades compatíveis
 

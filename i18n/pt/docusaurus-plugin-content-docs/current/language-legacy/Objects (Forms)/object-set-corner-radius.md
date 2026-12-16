@@ -80,7 +80,7 @@ Note que para áreas de texto (assim como entradas), ao contrário dos retângul
 
 ## Exemplo 3
 
-Com botões com estilo personalizado que possuem ["custom" Border Line Style](#border-line-style), o raio do canto é desenhado dentro da área inicial do objeto:
+Com botões com estilo personalizado que possuem ["custom" Border Line Style](../../FormObjects/properties_BackgroundAndBorder.md#border-line-style), o raio do canto é desenhado dentro da área inicial do objeto:
 
 ![](../../assets/en/FormObjects/custom-button.png)
 
