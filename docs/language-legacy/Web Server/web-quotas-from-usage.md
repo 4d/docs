@@ -61,7 +61,7 @@ $webServer.quotas.nbEntitySetsPerSession:=$recommended.nbEntitySetsPerSession
 ## See also
 
 [Web server usage](../../WebServer/quotas.md#recording-web-usage)  
-[Quotas & Usage](../../WebServer/quotas.md)
+[Quotas & Usage](../../WebServer/quotas.md)  
 [`WebServer.getUsage()`](../../API/WebServerClass.md#getusage)
 
 
