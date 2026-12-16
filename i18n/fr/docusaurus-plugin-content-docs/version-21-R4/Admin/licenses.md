@@ -68,7 +68,7 @@ Entrez ensuite le numéro de licence du produit à activer. Ce numéro se trouve
 
 ![](../assets/en/getStart/activ2.png)
 
-### Activation différée
+### Activation différée {#deferred-activation}
 
 Si vous ne pouvez pas utiliser [l'activation immédiate](#instant-activation) parce que votre ordinateur n'a pas d'accès Internet, vous pouvez effectuer une activation différée comme décrit dans les étapes suivantes.
 
