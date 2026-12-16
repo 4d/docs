@@ -149,8 +149,8 @@ A tabela a seguir lista as ações padrão para áreas 4D Write Pro que podem se
 |[avoidPageBreakInside](../WritePro/user-legacy/standard-actions.md#action-avoidpagebreakinside)|[Caixa de Seleção](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[fontSubscript](../WritePro/user-legacy/standard-actions.md#action-fontsubscript)|[Caixa de Seleção](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[fontSuperscript](../WritePro/user-legacy/standard-actions.md#action-fontsuperscript)|[Caixa de Seleção](../FormObjects/checkbox_overview.md#supported-standard-actions)||
-|[formulaHighlight](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)|[Lista Drop-down](../FormObjects/dropdownList_Overview.md#supported-standard-actions)|Lista automática.|
-|[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#action-formulahighlight)|[Botão](../FormObjects/button_overview.md#supported-standard-actions), [Botão de Imagem](../FormObjects/pictureButton_overview.md#supported-standard-actions)||
+|[formulaHighlight](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)|[Lista Drop-down](../FormObjects/dropdownList_Overview.md#supported-standard-actions)|Lista automática.|
+|[formulaHighlight?value=\<mode\>](../WritePro/user-legacy/standard-actions.md#4d-write-pro-actions)|[Botão](../FormObjects/button_overview.md#supported-standard-actions), [Botão de Imagem](../FormObjects/pictureButton_overview.md#supported-standard-actions)||
 |[formulaHighlightReferences](../WritePro/user-legacy/standard-actions.md#action-formulahighlightreferences)|[Caixa de Seleção](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[formulaHighlightValues](../WritePro/user-legacy/standard-actions.md#action-formulahighlightvalues)|[Caixa de Seleção](../FormObjects/checkbox_overview.md#supported-standard-actions)||
 |[htmlWYSIWIGEnabled](../WritePro/user-legacy/standard-actions.md#action-htmlwysiwigenabled)|[Caixa de Seleção](../FormObjects/checkbox_overview.md#supported-standard-actions)||

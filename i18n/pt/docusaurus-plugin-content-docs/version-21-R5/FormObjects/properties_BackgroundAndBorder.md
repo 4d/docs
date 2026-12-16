@@ -17,7 +17,7 @@ Você também pode definir esta propriedade usando o comando [`OBJECT SET RGB CO
 
 #### Objectos suportados
 
-[List Box](listbox_overview.md) - [Columna List Box](listbox-column.md)
+[List Box](listbox_overview.md) - [Coluna List Box](listbox-column.md)
 
 #### Comandos
 
@@ -95,7 +95,7 @@ Você também pode definir esta propriedade usando o comando [`LISTBOX SET PROPE
 
 #### Objectos suportados
 
-[List Box](listbox_overview.md) - [Columna List Box](listbox-column.md)
+[List Box](listbox_overview.md) - [Coluna List Box](listbox-column.md)
 
 #### Comandos
 
@@ -149,7 +149,7 @@ Permite definir um estilo para o contorno do objeto. As seguintes opções estã
 | Double           | todos        | Objetos aparecem emoldurados com uma linha dupla, ou seja, duas linhas contínuas de 1 pt separadas por um pixel. |
 | System           | todos *exceto* [botões](button_overview.md) e [áreas de texto](text.md) | Objetos aparecem com uma linha de borda baseada nas especificações gráficas do sistema operacional. |
 | System rounded   | [entradas](input_overview.md) | No macOS, objetos aparecem com o efeito nativo de borda "Liquid Glass" do sistema (para informações sobre Liquid Glass, veja [este post do blog 4D](https://blog.4d.com/the-new-macos-tahoe-design-comes-to-your-4d-applications/)). Inclui borda interna definida pelo sistema, raio de canto, cor de borda cinza e padding interno. Note que a aparência "Liquid Glass" *não* é usada em um objeto de entrada multilinha se a [propriedade de barras de rolagem](./properties_Appearance.md#vertical-scroll-bar) estiver ativada ("System" é usada neste caso).<br/> No Windows, este estilo é semelhante ao "System" em tempo de execução. |
-| Custom           | [custom buttons](./button_overview.md#custom) | Habilita o design de borda interna, que inclui um conjunto de propriedades extras: [Cor de preenchimento](#fill-color), [Cor da borda](#border-color), [Largura da borda](#border-width) e [Raio do canto](#corner-radius). <br/>![](../assets/en/FormObjects/custom-button.png) |
+| Custom           | [custom buttons](./button_overview.md#custom) | Habilita o design de borda interna, que inclui um conjunto de propriedades extras: [Cor de preenchimento](#background-color--fill-color), [Cor da borda](#border-color), [Largura da borda](#border-width) e [Raio do canto](#corner-radius). <br/>![](../assets/en/FormObjects/custom-button.png) |
 
 (\*) "todos" significa "todos os objetos suportados" listados abaixo.
 
@@ -205,7 +205,7 @@ The value is expressed in pixels.
 
 ---
 
-## Retângulo
+## Raio do canto
 
 <details><summary>História</summary>
 
@@ -380,7 +380,7 @@ Você pode obter o mesmo resultado usando os comandos [`LISTBOX SET ROW FONT STY
 
 #### Objectos suportados
 
-[List Box](listbox_overview.md) - [Columna List Box](listbox-column.md)
+[List Box](listbox_overview.md) - [Coluna List Box](listbox-column.md)
 
 #### Comandos
 
