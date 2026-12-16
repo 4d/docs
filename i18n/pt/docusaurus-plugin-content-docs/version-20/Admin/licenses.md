@@ -37,7 +37,7 @@ Depois entre o número de licença do produto que quiser ativar. Esse número é
 ![](../assets/en/getStart/activ2.png)
 
 
-### Ativação postergada
+### Ativação postergada {#deferred-activation}
 
 Se não puder usar [instant activation](#instant-activation) porque seu computador não tem acesso à internet, veja a ativação postergada usando os passos abaixo.
 

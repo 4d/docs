@@ -8,7 +8,7 @@ title: Licenças
 Para usar os produtos e recursos 4D, é necessário instalar as licenças apropriadas em seu computador. 4D oferece duas categorias de licenças:
 
 - **Licenças de desenvolvimento**, necessárias para trabalhar com o IDE de 4D e 4D Server.
-- as licenças de implementação\*\*, necessárias para implementar suas aplicações personalizadas criadas com 4D.
+- **Licenças de implantação**, necessárias para implementar suas aplicações personalizadas criadas com 4D.
 
 ### Licenças de desenvolvimento
 
@@ -32,7 +32,7 @@ As licenças de implementação podem ser incorporadas na etapa de compilação 
 
 Algumas licenças 4D têm uma data de validade, após a qual devem ser renovadas. Quando a assinatura da licença for renovada na loja 4D, suas licenças serão atualizadas automaticamente nos seus aplicativos 4D na inicialização [quando você logar](GettingStarted/Installation.md) no assistente de boas-vindas.
 
-In some cases, the license update may require that you click on the [**Refresh** button](#refresh) of the Licenses Manager dialog box.
+Em alguns casos, a atualização da licença pode exigir que você clique no [**botão Atualizar**](#refresh) da caixa de diálogo do Gerenciador de Licenças.
 
 ## Ativando licenças
 
@@ -68,7 +68,7 @@ Depois entre o número de licença do produto que quiser ativar. Esse número é
 
 ![](../assets/en/getStart/activ2.png)
 
-### Ativação postergada
+### Ativação postergada {#deferred-activation}
 
 Se não puder usar [instant activation](#instant-activation) porque seu computador não tem acesso à internet, veja a ativação postergada usando os passos abaixo.
 
