@@ -35,7 +35,7 @@ Em *webUsage*, passe um [objeto `WebUsage`](../../WebServer/quotas.md#webusage-o
 
 Para cada cota, o comando pega o valor máximo correspondente encontrado em *webUsage* e o multiplica por *safetyMargin*. Este fator deve ser maior que 0.
 
-O objeto retornado contém as mesmas propriedades que a classe [`4D.QuotaManager`](../../API/QuotaManagerClass.md) utilizada para as [`quotas` do servidor web](../../API/WebServerClass.md#quotas), fornecidas em dois níveis: o nível global do servidor e o nível padrão das sessões:
+O objeto retornado contém as mesmas propriedades que a classe [`4D.QuotaManager`](../../API/QuotaManagerClass.md) utilizada para as [quotas do servidor web](../../API/WebServerClass.md#quotas), fornecidas em dois níveis: o nível global do servidor e o nível padrão das sessões:
 
 - `inBytesPerMin`, `inBytesPerHour`, `outBytesPerMin`, `outBytesPerHour`, `nbRequestsPerMin`, `nbRequestsPerHour`, `nbSessions`, `nbGuestSessions`,  
 - `inBytesPerMinPerSession`, `inBytesPerHourPerSession`, `outBytesPerMinPerSession`, `outBytesPerHourPerSession`, `nbRequestsPerMinPerSession`, `nbRequestsPerHourPerSession`, 
@@ -71,4 +71,5 @@ $webServer.quotas.nbEntitySetsPerSession:=$recommended.nbEntitySetsPerSession
 | --- | --- |
 | Número do comando | 1871 |
 | Thread safe | sim |
+
 

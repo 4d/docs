@@ -1306,6 +1306,7 @@ title: Comandos por nome
 [`WEB Is server running`](../commands/web-is-server-running)<br/>
 [`WEB LEGACY CLOSE SESSION`](../commands/web-legacy-close-session)<br/>
 [`WEB LEGACY GET SESSION EXPIRATION`](../commands/web-legacy-get-session-expiration)<br/>
+[`WEB Quotas from usage`](../commands/web-quotas-from-usage) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R6</span><br/>
 [`WEB SEND BLOB`](../commands/web-send-blob)<br/>
 [`WEB SEND FILE`](../commands/web-send-file)<br/>
 [`WEB SEND HTTP REDIRECT`](../commands/web-send-http-redirect)<br/>
