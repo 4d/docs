@@ -39,7 +39,7 @@ Having a formula as an object allows it to be passed as a parameter (calculated 
 The returned formula can be called with:
 
 *	[`.call()`](../../API/FunctionClass.md#call) or [`.apply()`](../../API/FunctionClass.md#apply) methods, or
-*	object notation syntax (see [formula object](../commands/formula.md-object)).
+*	object notation syntax (see [Executing code in Function objects](../../API/FunctionClass.md#executing-code-in-function-objects)).
 
 ```4d
  var $f : 4D.Function

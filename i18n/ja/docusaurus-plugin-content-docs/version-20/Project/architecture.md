@@ -216,7 +216,7 @@ Logs フォルダーには、プロジェクトが使用するすべてのログ
 > アプリケーションプロジェクトはコンポーネントとして利用することができます:
 >
 > - 開発においては、ホストプロジェクトの Components フォルダーに .4dproject ファイルのエイリアスを置きます。
-> - for deployment: [build the component](Desktop/building.md#build-component) and put the resulting .4dz file in a .4dbase folder in the Components folder of the host application.
+> - 運用時においては、[コンポーネントをビルド](Desktop/building.md#コンポーネントをビルド) し、生成された .4dz ファイルを .4dbase フォルダーに格納し、それをホストアプリケーションの Components フォルダーに置きます。
 
 ## `Plugins`
 

@@ -14,7 +14,7 @@ You can use object librairies in your forms. An object library offers a collecti
 
 ## Using the standard object library
 
-The standard object library is available from the Form editor: click on the last button of the toolbar:  
+The standard object library is available from the Form editor: click on the following button in the toolbar:  
 ![](../assets/en/FormEditor/library1.png)
 
 The library is displayed in a separate window:

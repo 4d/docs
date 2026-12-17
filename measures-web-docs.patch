@@ -1,0 +1,375 @@
+From 59b34a63e5453ef6a042caafc72dd6b57b9c5b4e Mon Sep 17 00:00:00 2001
+From: arnaud4d <3355051+arnaud4d@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 14:32:15 +0000
+Subject: [PATCH] Document web server usage measurement (recordUsage, getUsage,
+ WEB Quotas from usage)
+
+Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>
+---
+ docs/API/WebServerClass.md                    |  50 +++++++
+ docs/Notes/updates.md                         |   1 +
+ docs/WebServer/quotas.md                      |   4 +
+ docs/WebServer/webUsage.md                    | 130 ++++++++++++++++++
+ docs/commands/command-index.md                |   1 +
+ docs/commands/theme/Web_Server.md             |   1 +
+ .../Web Server/web-quotas-from-usage.md       |  66 +++++++++
+ sidebars.js                                   |   1 +
+ 8 files changed, 254 insertions(+)
+ create mode 100644 docs/WebServer/webUsage.md
+ create mode 100644 docs/language-legacy/Web Server/web-quotas-from-usage.md
+
+diff --git a/docs/API/WebServerClass.md b/docs/API/WebServerClass.md
+index 4548d906..2d2eb6aa 100644
+--- a/docs/API/WebServerClass.md
++++ b/docs/API/WebServerClass.md
+@@ -27,6 +27,7 @@ They provide the following properties and functions:
+ |[<!-- INCLUDE #WebServerClass.CORSSettings.Syntax -->](#corssettings)<br/><!-- INCLUDE #WebServerClass.CORSSettings.Summary --> |
+ |[<!-- INCLUDE #WebServerClass.debugLog.Syntax -->](#debuglog)<br/><!-- INCLUDE #WebServerClass.debugLog.Summary -->|
+ |[<!-- INCLUDE #WebServerClass.defaultHomepage.Syntax -->](#defaulthomepage)<br/><!-- INCLUDE #WebServerClass.defaultHomepage.Summary -->|
++|[<!-- INCLUDE #WebServerClass.getUsage().Syntax -->](#getusage)<br/><!-- INCLUDE #WebServerClass.getUsage().Summary -->|
+ |[<!-- INCLUDE #WebServerClass.handlers.Syntax -->](#handlers)<br/><!-- INCLUDE #WebServerClass.handlers.Summary -->|
+ |[<!-- INCLUDE #WebServerClass.HSTSEnabled.Syntax -->](#hstsenabled)<br/><!-- INCLUDE #WebServerClass.HSTSEnabled.Summary --> |
+ |[<!-- INCLUDE #WebServerClass.HSTSMaxAge.Syntax -->](#hstsmaxage)<br/><!-- INCLUDE #WebServerClass.HSTSMaxAge.Summary -->|
+@@ -187,6 +188,52 @@ The <!-- REF #WebServerClass.defaultHomepage.Summary -->name of the default home
+ 
+ <!-- END REF -->
+ 
++<!-- REF WebServerClass.getUsage().Desc -->
++
++## .getUsage()
++
++<details><summary>History</summary>
++
++|Release|Changes|
++|---|---|
++|21 R6|Added|
++
++</details>
++
++<!-- REF #WebServerClass.getUsage().Syntax -->**.getUsage**() : Object<!-- END REF -->
++
++<!-- REF #WebServerClass.getUsage().Params -->
++<div class="no-index">
++
++|Parameter|Type||Description|
++|---|---|----|---|
++|Result|Object|<-|`WebUsage` object|
++</div>
++<!-- END REF -->
++
++#### Description
++
++The `.getUsage()` function <!-- REF #WebServerClass.getUsage().Summary -->returns the web usage recorded over the last 30 days<!-- END REF -->: inbound and outbound data volumes, request counts, and peaks of active sessions, Guest sessions and REST entity sets.
++
++The function can be called at any time, including when the web server is stopped. Usage is recorded only if the web server was started with the `recordUsage` setting set to `True` (see [`.start()`](#start)).
++
++The returned object is a [`WebUsage` object](../WebServer/webUsage.md#webusage-object) containing 30 day objects, each of them containing 24 hour objects, ordered from the oldest to the most recent. Periods with no activity are returned with zero values.
++
++#### Example
++
++```4d
++var $usage:=WEB Server.getUsage()
++var $lastDay:=$usage.serverUsage[29]
++var $bytesIn:=$lastDay.in.bytes
++```
++
++#### See also
++
++[Web server usage](../WebServer/webUsage.md)  
++[`WEB Quotas from usage`](../commands/web-quotas-from-usage)
++
++<!-- END REF -->
++
+ <!-- REF WebServerClass.handlers.Desc -->
+ ## .handlers
+ 
+@@ -747,6 +794,7 @@ The <!-- REF #WebServerClass.sessionIPAddressValidation.Summary -->IP address va
+ 
+ |Release|Changes|
+ |---|---|
++|21 R6|Support `recordUsage` in the `settings` parameter|
+ |21 R5|Support quotas in the `settings` parameter|
+ |18 R3|Added
+ </details>
+@@ -776,6 +824,8 @@ You can configure quotas via the `quotas` property in the *settings* parameter o
+ 
+ ::: 
+ 
++To record the [web server usage](../WebServer/webUsage.md), pass `recordUsage: True` in the *settings* parameter. Usage is then computed while the web server runs and persisted on disk in JSON format. It can be read using [`.getUsage()`](#getusage).
++
+ 
+ Customized session settings will be reset when the [`.stop()`](#stop) function is called.
+ 
+diff --git a/docs/Notes/updates.md b/docs/Notes/updates.md
+index fd39fcc9..1e144813 100644
+--- a/docs/Notes/updates.md
++++ b/docs/Notes/updates.md
+@@ -14,6 +14,7 @@ Read [**What’s new in 4D 21 R6**](https://blog.4d.com/whats-new-in-4d-21-r6/),
+     - [new `popup` and `pull-down` flyout options](../FormObjects/properties_Display.md#flyout-mode); new [`OBJET SET FLYOUT MODE`](../commands/object-set-flyout-mode) and [`OBJECT Get flyout mode`](../commands/object-set-flyout-mode) commands.
+     - item attributes are now [customizable through properties](../FormObjects/dropdownList_Overview.md#customizing-items-with-object-entries) like `selectable` or `color` and rendered on Windows (*Fluent UI*) and macOS; new *selectable* parameter supported by [`GET LIST ITEM PROPERTIES`](../commands/get-list-items-properties) and [`SET LIST ITEM PROPERTIES`](../commands/set-list-items-properties). 
+ - New [`Project dependencies`](../commands/project-dependencies) command that returns project's dependencies in the order required to compile.
++- New [web server usage measurement](../WebServer/webUsage.md): [`recordUsage` startup setting](../API/WebServerClass.md#start), new [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function and new [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended [quotas](../WebServer/quotas.md).
+ - [**Fixed bug list**](https://developer.4d.com/FixedBugsList/versions/21_R6): list of all bugs that have been fixed in 4D 21 R6.  
+ 
+ 
+diff --git a/docs/WebServer/quotas.md b/docs/WebServer/quotas.md
+index ab43664d..358e9339 100644
+--- a/docs/WebServer/quotas.md
++++ b/docs/WebServer/quotas.md
+@@ -89,6 +89,10 @@ $quotas.nbRequestsPerHour:=20000
+ $webServer.start({quotas: $quotas})
+ ```
+ 
++## Defining quotas from web usage
++
++You can [record the web server usage](./webUsage.md) and use the [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command to get recommended quota values based on the last 30 days of activity.
++
+ ## Quota enforcement
+ 
+ For each incoming request, the Web server checks quotas during preprocessing, before the [`On Web Connection`](./httpRequests.md#on-web-connection) database method is called (if defined):
+diff --git a/docs/WebServer/webUsage.md b/docs/WebServer/webUsage.md
+new file mode 100644
+index 00000000..9f3248b1
+--- /dev/null
++++ b/docs/WebServer/webUsage.md
+@@ -0,0 +1,130 @@
++---
++id: webUsage
++title: Web server usage
++---
++
++4D can measure the traffic and activity of a web server over the last 30 days: inbound and outbound data volumes, request counts, and peaks of active sessions, Guest sessions and REST entity sets. This information helps you analyze the web server activity and define appropriate [web server quotas](./quotas.md) to avoid overloading the server.
++
++## Recording web usage
++
++Web usage recording is optional. To enable it, pass `recordUsage: True` in the *settings* parameter of the [`WebServer.start()`](../API/WebServerClass.md#start) function. When this option is set, usage is computed while the web server is running and is regularly saved on disk in JSON format, so that it is not lost when the web server is stopped or restarted.
++
++```4d
++var $settings:={recordUsage: True}
++WEB Server.start($settings)
++```
++
++Web usage can be recorded for the host web server and for [component web servers](./webServerObject.md).
++
++:::note
++
++- Sent data volumes are computed **before** compression.
++- If the usage file cannot be saved (read-only folder, no more disk space...), the same rules as for log files apply.
++- If the persisted usage file is invalid or partially written when loaded at startup, it is rejected and an empty usage model is created.
++
++:::
++
++## Reading web usage
++
++Call the [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) function to get a `WebUsage` object. Usage can be read at any time, including when the web server is stopped.
++
++```4d
++var $usage:=WEB Server.getUsage()
++```
++
++### WebUsage object
++
++The `WebUsage` object covers the **last 30 days**. It contains a `serverUsage` collection of 30 *day* objects, each of them containing an `hours` collection of 24 *hour* objects.
++
++- Days and hours are ordered from the **oldest to the most recent**: the last day is at index 29 and the last hour is at index 23.
++- Periods with no activity are kept, with zero values.
++
++#### Day object
++
++A day object provides the global activity of the day. These values are the sum of the 24 hour objects.
++
++| Property | Type | Description |
++|---|---|---|
++| in.bytes | Number | Total bytes received during the day |
++| in.requests | Number | Total requests received during the day |
++| out.bytes | Number | Total bytes sent during the day |
++| hours | Collection | Collection of 24 hour objects |
++
++#### Hour object
++
++An hour object provides the detailed activity of the hour.
++
++| Property | Type | Description |
++|---|---|---|
++| in.bytes | Number | Total bytes received by the server |
++| in.requests | Number | Total requests received by the server |
++| in.sessionBytes | Number | Highest total of bytes received by a single session |
++| in.sessionRequests | Number | Highest total of requests received by a single session |
++| in.peakMinuteBytes | Number | Peak of bytes received during any one-minute interval |
++| in.peakMinuteRequests | Number | Peak of requests received during any one-minute interval |
++| out.bytes | Number | Total bytes sent by the server |
++| out.sessionBytes | Number | Highest total of bytes sent by a single session |
++| out.peakMinuteBytes | Number | Peak of bytes sent during any one-minute interval |
++| peakSessionEntitySetCount | Number | Highest number of active entity sets observed in a single REST session |
++| activeSessionsPeak | Number | Peak of active sessions |
++| activeGuestSessionsPeak | Number | Peak of Guest sessions |
++
++#### Example
++
++```json
++{
++  "serverUsage": [
++    {
++      "in": { "bytes": 200000, "requests": 450 },
++      "out": { "bytes": 250000 },
++      "hours": [
++        {
++          "in": {
++            "bytes": 1000,
++            "sessionBytes": 10,
++            "requests": 50,
++            "sessionRequests": 10,
++            "peakMinuteBytes": 50,
++            "peakMinuteRequests": 5
++          },
++          "out": { "bytes": 2000, "sessionBytes": 10, "peakMinuteBytes": 500 },
++          "peakSessionEntitySetCount": 2000,
++          "activeSessionsPeak": 100,
++          "activeGuestSessionsPeak": 10
++        }
++      ]
++    }
++  ]
++}
++```
++
++## Defining quotas from web usage
++
++Each usage value helps you set a quota:
++
++| Web usage | Related quota |
++|---|---|
++| `in.bytes` | [`inBytesPerHour`](../API/QuotaManagerClass.md#inbytesperhour), [`inBytesPerMin`](../API/QuotaManagerClass.md#inbytespermin) |
++| `out.bytes` | [`outBytesPerHour`](../API/QuotaManagerClass.md#outbytesperhour), [`outBytesPerMin`](../API/QuotaManagerClass.md#outbytespermin) |
++| `in.requests` | [`nbRequestsPerHour`](../API/QuotaManagerClass.md#nbrequestsperhour), [`nbRequestsPerMin`](../API/QuotaManagerClass.md#nbrequestspermin) |
++| `activeSessionsPeak` | [`nbSessions`](../API/QuotaManagerClass.md#nbsessions) |
++| `activeGuestSessionsPeak` | [`nbGuestSessions`](../API/QuotaManagerClass.md#nbguestsessions) |
++| `in.sessionBytes` | `inBytesPerHourPerSession`, `inBytesPerMinPerSession` |
++| `out.sessionBytes` | `outBytesPerHourPerSession`, `outBytesPerMinPerSession` |
++| `in.sessionRequests` | `nbRequestsPerHourPerSession`, `nbRequestsPerMinPerSession` |
++| `peakSessionEntitySetCount` | [`nbEntitySetsPerSession`](../API/QuotaManagerClass.md#nbentitysetspersession) |
++
++The `in.peakMinuteBytes`, `out.peakMinuteBytes` and `in.peakMinuteRequests` values help refine the per-minute quotas.
++
++The [`WEB Quotas from usage`](../commands/web-quotas-from-usage) command analyzes a `WebUsage` object and returns recommended quotas, that you can then apply to the web server:
++
++```4d
++var $webServer:=WEB Server
++var $usage:=$webServer.getUsage()
++
++// Recommended quotas with a 20% safety margin
++var $recommended:=WEB Quotas from usage($usage; 1.2)
++
++$webServer.quotas.inBytesPerHour:=$recommended.inBytesPerHour
++$webServer.quotas.nbSessions:=$recommended.nbSessions
++```
+diff --git a/docs/commands/command-index.md b/docs/commands/command-index.md
+index 32d3429f..713a1d03 100644
+--- a/docs/commands/command-index.md
++++ b/docs/commands/command-index.md
+@@ -1308,6 +1308,7 @@ title: Commands by name
+ [`WEB Is server running`](../commands/web-is-server-running)<br/>
+ [`WEB LEGACY CLOSE SESSION`](../commands/web-legacy-close-session)<br/>
+ [`WEB LEGACY GET SESSION EXPIRATION`](../commands/web-legacy-get-session-expiration)<br/>
++[`WEB Quotas from usage`](../commands/web-quotas-from-usage) **new 4D 21 R6**<br/>
+ [`WEB SEND BLOB`](../commands/web-send-blob)<br/>
+ [`WEB SEND FILE`](../commands/web-send-file)<br/>
+ [`WEB SEND HTTP REDIRECT`](../commands/web-send-http-redirect)<br/>
+diff --git a/docs/commands/theme/Web_Server.md b/docs/commands/theme/Web_Server.md
+index 400bffbe..4ce49cef 100644
+--- a/docs/commands/theme/Web_Server.md
++++ b/docs/commands/theme/Web_Server.md
+@@ -23,6 +23,7 @@ slug: /commands/theme/Web-Server
+ |[<!-- INCLUDE #_command_.WEB Is server running.Syntax -->](../../commands/web-is-server-running)<br/>|
+ |[<!-- INCLUDE #_command_.WEB LEGACY CLOSE SESSION.Syntax -->](../../commands/web-legacy-close-session)<br/>|
+ |[<!-- INCLUDE #_command_.WEB LEGACY GET SESSION EXPIRATION.Syntax -->](../../commands/web-legacy-get-session-expiration)<br/>|
++|[<!-- INCLUDE #_command_.WEB Quotas from usage.Syntax -->](../../commands/web-quotas-from-usage)<br/>|
+ |[<!-- INCLUDE #_command_.WEB SEND BLOB.Syntax -->](../../commands/web-send-blob)<br/>|
+ |[<!-- INCLUDE #_command_.WEB SEND FILE.Syntax -->](../../commands/web-send-file)<br/>|
+ |[<!-- INCLUDE #_command_.WEB SEND HTTP REDIRECT.Syntax -->](../../commands/web-send-http-redirect)<br/>|
+diff --git a/docs/language-legacy/Web Server/web-quotas-from-usage.md b/docs/language-legacy/Web Server/web-quotas-from-usage.md
+new file mode 100644
+index 00000000..0cd2428a
+--- /dev/null
++++ b/docs/language-legacy/Web Server/web-quotas-from-usage.md	
+@@ -0,0 +1,66 @@
++---
++id: web-quotas-from-usage
++title: WEB Quotas from usage
++slug: /commands/web-quotas-from-usage
++displayed_sidebar: docs
++---
++
++<!--REF #_command_.WEB Quotas from usage.Syntax-->**WEB Quotas from usage** ( *webUsage* : Object ; *safetyMargin* : Real ) : Object<!-- END REF-->
++<!--REF #_command_.WEB Quotas from usage.Params-->
++<div class="no-index">
++
++| Parameter | Type |  | Description |
++| --- | --- | --- | --- |
++| webUsage | Object | &#8594; | `WebUsage` object returned by [`WebServer.getUsage()`](../../API/WebServerClass.md#getusage) |
++| safetyMargin | Real | &#8594; | Safety multiplication factor (> 0) |
++| Function result | Object | &#8592; | Recommended quotas |
++</div>
++<!-- END REF-->
++
++<div class="no-index">
++<details><summary>History</summary>
++
++|Release|Changes|
++|---|---|
++|21 R6|Added|
++
++</details>
++</div>
++
++## Description
++
++**WEB Quotas from usage**<!--REF #_command_.WEB Quotas from usage.Summary--> analyzes a `WebUsage` object and returns recommended web server quotas.<!-- END REF--> 
++
++In *webUsage*, pass a [`WebUsage` object](../../WebServer/webUsage.md#webusage-object) returned by [`WebServer.getUsage()`](../../API/WebServerClass.md#getusage).
++
++For each quota, the command takes the maximum corresponding value found in *webUsage* and multiplies it by *safetyMargin*. This factor must be greater than 0.
++
++The returned object contains properties named like those of the [`4D.QuotaManager`](../../API/QuotaManagerClass.md) class, for the server global level and for the default session level:
++
++- inBytesPerMin, inBytesPerHour, outBytesPerMin, outBytesPerHour, nbRequestsPerMin, nbRequestsPerHour, nbSessions, nbGuestSessions
++- inBytesPerMinPerSession, inBytesPerHourPerSession, outBytesPerMinPerSession, outBytesPerHourPerSession, nbRequestsPerMinPerSession, nbRequestsPerHourPerSession
++- nbEntitySetsPerSession
++
++If *webUsage* only contains zero values (no web activity was recorded), the command returns an empty object. An undefined quota means that no quota is applied.
++
++An error is generated if parameters are missing or of the wrong type.
++
++## Example
++
++Get recommended quotas from the last 30 days of web usage, with a 20% safety margin:
++
++```4d
++var $usage:=WEB Server.getUsage()
++var $recommended:=WEB Quotas from usage($usage; 1.2)
++
++var $webServer:=WEB Server
++$webServer.quotas.inBytesPerHour:=$recommended.inBytesPerHour
++$webServer.quotas.nbRequestsPerMin:=$recommended.nbRequestsPerMin
++$webServer.quotas.nbEntitySetsPerSession:=$recommended.nbEntitySetsPerSession
++```
++
++## See also
++
++[Web server usage](../../WebServer/webUsage.md)  
++[Web server quotas](../../WebServer/quotas.md)  
++[`WebServer.getUsage()`](../../API/WebServerClass.md#getusage)
+diff --git a/sidebars.js b/sidebars.js
+index 8e85ae84..e281763c 100644
+--- a/sidebars.js
++++ b/sidebars.js
+@@ -432,6 +432,7 @@ module.exports =
+             "WebServer/authentication",
+             "WebServer/sessions",
+             "WebServer/quotas",
++            "WebServer/webUsage",
+             "WebServer/preemptiveWeb"
+           ]
+         },
+-- 
+2.56.1

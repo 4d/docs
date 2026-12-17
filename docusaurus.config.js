@@ -106,12 +106,15 @@ function guessSidebarNameFromTranslations(translations) {
 }
 
 // 4) Récupère la traduction d’un label de catégorie
-function getTranslatedCategoryLabel(labelSource, sidebarName, translations) {
+function getTranslatedCategoryLabel(labelSource, sidebarName, translations, categoryKey) {
   const src = String(labelSource || '').normalize('NFC').trim();
   if (!src) return '';
-  const directKey = `sidebar.${sidebarName}.category.${src}`;
-  const direct = translations[directKey]?.message;
-  if (direct && direct.trim()) return direct;
+  // Docusaurus uses the category "key" (from _category_.json) instead of the label when defined
+  for (const id of [categoryKey, src]) {
+    if (!id) continue;
+    const direct = translations[`sidebar.${sidebarName}.category.${id}`]?.message;
+    if (direct && direct.trim()) return direct;
+  }
 
   // Tolérance : si le nom de sidebar diffère, on scanne
   for (const [k, v] of Object.entries(translations)) {
@@ -131,7 +134,7 @@ function getTranslatedCategoryLabel(labelSource, sidebarName, translations) {
 function sortKey(item, helpers) {
   const { translations, sidebarName } = helpers;
   if (item.type === 'category') {
-    return getTranslatedCategoryLabel(item.label, sidebarName, translations);
+    return getTranslatedCategoryLabel(item.label, sidebarName, translations, item.key);
   }
   return item.label || item.title || item.id || '';
 }
@@ -145,7 +148,8 @@ function sortRec(items, helpers) {
       const translated = getTranslatedCategoryLabel(
         it.label,
         helpers.sidebarName,
-        helpers.translations
+        helpers.translations,
+        it.key
       );
       return { ...it, label: translated, items: sortRec(it.items, helpers) };
     }

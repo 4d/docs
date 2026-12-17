@@ -372,7 +372,7 @@ Funções declaradas sem `exposed` ou sem `mcp`, e funções de classes EntitySe
 
 ### Descrevendo as ferramentas
 
-O [bloco de comentário](../Concepts/comments.md#syntax-description) escrito acima da declaração fornece a descrição da ferramenta, de seus parâmetros e suas tags de comportamento. Uma função sem descrição é publicada, com um aviso no log de diagnóstico.
+O [bloco de comentário](../Concepts/comments.md#comments-for-syntax-description escrito acima da declaração fornece a descrição da ferramenta, de seus parâmetros e suas tags de comportamento. Uma função sem descrição é publicada, com um aviso no log de diagnóstico.
 
 As seguintes tags são suportadas para as ferramentas MCP:
 

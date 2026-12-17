@@ -80,7 +80,7 @@ Note that for text areas (as well as inputs), unlike for rectangles, the corner 
 
 ## Example 3
 
-With custom-styled buttons that have a ["custom" Border Line Style](#border-line-style), the corner radius is drawn inside the initial area of the object:
+With custom-styled buttons that have a ["custom" Border Line Style](../../FormObjects/properties_BackgroundAndBorder.md#border-line-style), the corner radius is drawn inside the initial area of the object:
 
 ![](../../assets/en/FormObjects/custom-button.png)
 

@@ -391,7 +391,7 @@ Si les caractères saisis correspondent à différents types d'objets, la liste 
 
 > Pour des raisons pratiques, vous pouvez désactiver l'affichage automatique de la liste des suggestions pour les **constantes**, les **variables (locales ou interprocess) et attributs d'objets**, les **tables** et/ou les **prototypes**. Ces options se trouvent dans **Préférences** > **Méthodes** > **Options**
 
-Lorsqu'une fonction ou un constructeur de classe proposé est documenté par un [bloc de commentaires situé au-dessus de sa déclaration](../Concepts/comments.md#syntax-description), sa description et les commentaires relatifs à ses paramètres s'affichent avec sa signature dans les détails de la suggestion.
+Lorsqu'une fonction ou un constructeur de classe proposé est documenté par un [bloc de commentaires situé au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description, sa description et les commentaires relatifs à ses paramètres s'affichent avec sa signature dans les détails de la suggestion.
 
 #### Noms de propriétés d'objets
 
@@ -542,7 +542,7 @@ La [barre d'état](#status-bar) fournit également des informations contextuelle
 
 - Vous pouvez également créer un **fichier de documentation dédié** nommé `<MethodName>MethodName<MethodName>.md` dans le dossier `<package>package<package>/documentation`. Voir [Afficher la documentation dans l'éditeur de code](../Project/documentation.md#viewing-documentation-in-the-code-editor)
 
-- **Commentaires de fonctions de classe et de constructeurs** : lorsque vous appelez une fonction de classe ou un constructeur (`cs.MyClass.new()`), l'info-bulle et l'aide affichent sa signature ainsi que le [bloc de commentaires situé juste au-dessus de sa déclaration](../Concepts/comments.md#syntax-description). Cela s'applique aux classes de projet, aux classes partagées et singleton, ainsi qu'aux classes de composants, et fonctionne de la même manière dans VS Code.
+- **Commentaires de fonctions de classe et de constructeurs** : lorsque vous appelez une fonction de classe ou un constructeur (`cs.MyClass.new()`), l'info-bulle et l'aide affichent sa signature ainsi que le [bloc de commentaires situé juste au-dessus de sa déclaration](../Concepts/comments.md#comments-for-syntax-description. Cela s'applique aux classes de projet, aux classes partagées et singleton, ainsi qu'aux classes de composants, et fonctionne de la même manière dans VS Code.
 
   - Le texte s'affiche sous forme de texte brut : les balises Markdown s'affichent telles qu'elles ont été saisies.
   - Seul le code enregistré est utilisé : un commentaire modifié s'affiche une fois la classe enregistrée.

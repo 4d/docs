@@ -194,7 +194,7 @@ title: Commands by name
 [`DECRYPT BLOB`](../commands/decrypt-blob)<br/>
 [`Decrypt data BLOB`](../commands/decrypt-data-blob)<br/>
 [`DEFAULT TABLE`](../commands/default-table)<br/>
-[`defer`](../commands/defer) **new 4D 21 R4**<br/>
+[`defer`](../commands/defer) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R4</span><br/>
 [`DELAY PROCESS`](../commands/delay-process)<br/>
 [`DELETE DOCUMENT`](../commands/delete-document)<br/>
 [`DELETE FOLDER`](../commands/delete-folder)<br/>
@@ -339,7 +339,7 @@ title: Commands by name
 [`FORM SET OUTPUT`](../commands/form-set-output)<br/>
 [`FORM SET SIZE`](../commands/form-set-size)<br/>
 [`FORM SET VERTICAL RESIZING`](../commands/form-set-vertical-resizing)<br/>
-[`FORM theme`](../commands/form-theme) **new 4D 21 R2**<br/>
+[`FORM theme`](../commands/form-theme) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21 R2</span><br/>
 [`FORM UNLOAD`](../commands/form-unload)<br/>
 [`Formula`](../commands/formula)<br/>
 [`Formula from string`](../commands/formula-from-string)<br/>
@@ -352,7 +352,7 @@ title: Commands by name
 [`Generate digest`](../commands/generate-digest)<br/>
 [`GENERATE ENCRYPTION KEYPAIR`](../commands/generate-encryption-keypair)<br/>
 [`Generate password hash`](../commands/generate-password-hash)<br/>
-[`Generate UUID`](../commands/generate-uuid) **modified 4D 20 R10**<br/>
+[`Generate UUID`](../commands/generate-uuid) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 20 R10</span><br/>
 [`Get 4D file`](../commands/get-4d-file)<br/>
 [`Get 4D folder`](../commands/get-4d-folder)<br/>
 [`Get adjusted blobs cache priority`](../commands/get-adjusted-blobs-cache-priority)<br/>
@@ -473,7 +473,7 @@ title: Commands by name
 <a id="I"><b>I</b></a>
 
 [`IDLE`](../commands/idle)<br/>
-[`IMAP New transporter`](../commands/imap-new-transporter) **modified 4D 21 R3**<br/>
+[`IMAP New transporter`](../commands/imap-new-transporter) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 21 R3</span><br/>
 [`IMPORT DATA`](../commands/import-data)<br/>
 [`IMPORT DIF`](../commands/import-dif)<br/>
 [`IMPORT STRUCTURE`](../commands/import-structure)<br/>
@@ -576,7 +576,7 @@ title: Commands by name
 [`LISTBOX Get number of rows`](../commands/listbox-get-number-of-rows)<br/>
 [`LISTBOX GET OBJECTS`](../commands/listbox-get-objects)<br/>
 [`LISTBOX GET PRINT INFORMATION`](../commands/listbox-get-print-information)<br/>
-[`LISTBOX Get property`](../commands/listbox-get-property) **modified 4D 20 R10**<br/>
+[`LISTBOX Get property`](../commands/listbox-get-property) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 20 R10</span><br/>
 [`LISTBOX Get row color`](../commands/listbox-get-row-color)<br/>
 [`LISTBOX Get row color as number`](../commands/listbox-get-row-color-as-number)<br/>
 [`LISTBOX Get row font style`](../commands/listbox-get-row-font-style)<br/>
@@ -604,7 +604,7 @@ title: Commands by name
 [`LISTBOX SET HEADERS HEIGHT`](../commands/listbox-set-headers-height)<br/>
 [`LISTBOX SET HIERARCHY`](../commands/listbox-set-hierarchy)<br/>
 [`LISTBOX SET LOCKED COLUMNS`](../commands/listbox-set-locked-columns)<br/>
-[`LISTBOX SET PROPERTY`](../commands/listbox-set-property) **modified 4D 20 R10**<br/>
+[`LISTBOX SET PROPERTY`](../commands/listbox-set-property) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 20 R10</span><br/>
 [`LISTBOX SET ROW COLOR`](../commands/listbox-set-row-color)<br/>
 [`LISTBOX SET ROW FONT STYLE`](../commands/listbox-set-row-font-style)<br/>
 [`LISTBOX SET ROW HEIGHT`](../commands/listbox-set-row-height)<br/>
@@ -730,7 +730,7 @@ title: Commands by name
 [`OBJECT GET COORDINATES`](../commands/object-get-coordinates)<br/>
 [`OBJECT Get corner radius`](../commands/object-get-corner-radius)<br/>
 [`OBJECT Get data source`](../commands/object-get-data-source)<br/>
-[`OBJECT Get data source formula`](../commands/object-get-data-source-formula) **new 4D 20 R10**<br/> 
+[`OBJECT Get data source formula`](../commands/object-get-data-source-formula) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 20 R10</span><br/> 
 [`OBJECT GET DRAG AND DROP OPTIONS`](../commands/object-get-drag-and-drop-options)<br/>
 [`OBJECT Get enabled`](../commands/object-get-enabled)<br/>
 [`OBJECT Get enterable`](../commands/object-get-enterable)<br/>
@@ -779,7 +779,7 @@ title: Commands by name
 [`OBJECT SET COORDINATES`](../commands/object-set-coordinates)<br/>
 [`OBJECT SET CORNER RADIUS`](../commands/object-set-corner-radius)<br/>
 [`OBJECT SET DATA SOURCE`](../commands/object-set-data-source)<br/>
-[`OBJECT SET DATA SOURCE FORMULA`](../commands/object-set-data-source-formula) **new 4D 20 R10**<br/> 
+[`OBJECT SET DATA SOURCE FORMULA`](../commands/object-set-data-source-formula) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 20 R10</span><br/> 
 [`OBJECT SET DRAG AND DROP OPTIONS`](../commands/object-set-drag-and-drop-options)<br/>
 [`OBJECT SET ENABLED`](../commands/object-set-enabled)<br/>
 [`OBJECT SET ENTERABLE`](../commands/object-set-enterable)<br/>
@@ -878,9 +878,9 @@ title: Commands by name
 [`Printing page`](../commands/printing-page)<br/>
 [`PROCESS 4D TAGS`](../commands/process-4d-tags)<br/>
 [`Process aborted`](../commands/process-aborted)<br/>
-[`Process activity`](../commands/process-activity) - **modified 4D 20 R7**<br/>
-[`Process info`](../commands/process-info) - **new 4D 20 R7**<br/>
-[`Process number`](../commands/process-number) - **modified 4D 20 R7**<br/>
+[`Process activity`](../commands/process-activity) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 20 R7</span><br/>
+[`Process info`](../commands/process-info) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 20 R7</span><br/>
+[`Process number`](../commands/process-number) <span style="background-color:#fcc419;color:#212529;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">Modified 4D 20 R7</span><br/>
 [`Process state`](../commands/process-state)<br/>
 [`PUSH RECORD`](../commands/push-record)<br/>
 
@@ -1043,7 +1043,7 @@ title: Commands by name
 [`SEND VARIABLE`](../commands/send-variable)<br/>
 [`Sequence number`](../commands/sequence-number)<br/>
 [`Session`](../commands/session)<br/>
-[`Session info`](../commands/session-info) - **new 4D 20 R7**<br/> 
+[`Session info`](../commands/session-info) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 20 R7</span><br/> 
 [`Session storage`](../commands/session-storage)<br/>
 [`SET ABOUT`](../commands/set-about)<br/>
 [`SET ALLOWED METHODS`](../commands/set-allowed-methods)<br/>
@@ -1113,7 +1113,7 @@ title: Commands by name
 [`SET UPDATE FOLDER`](../commands/set-update-folder)<br/>
 [`SET USER ALIAS`](../commands/set-user-alias)<br/>
 [`Set user properties`](../commands/set-user-properties)<br/>
-[`SET WINDOW DOCUMENT ICON`](../commands/set-window-document-icon) - **new 4D 20 R7**<br/>
+[`SET WINDOW DOCUMENT ICON`](../commands/set-window-document-icon) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 20 R7</span><br/>
 [`SET WINDOW RECT`](../commands/set-window-rect)<br/>
 [`SET WINDOW TITLE`](../commands/set-window-title)<br/>
 [`Shift down`](../commands/shift-down)<br/>
@@ -1220,9 +1220,9 @@ title: Commands by name
 [`Trigger event`](../commands/trigger-event)<br/>
 [`Trigger level`](../commands/trigger-level)<br/>
 [`TRIGGER PROPERTIES`](../commands/trigger-properties)<br/>
-[`Trim`](../commands/trim) **new 4D 21**<br/>
-[`Trim end`](../commands/trim-end) **new 4D 21**<br/>
-[`Trim start`](../commands/trim-start) **new 4D 21**<br/>
+[`Trim`](../commands/trim) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21</span><br/>
+[`Trim end`](../commands/trim-end) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21</span><br/>
+[`Trim start`](../commands/trim-start) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 21</span><br/>
 [`True`](../commands/true)<br/>
 [`Trunc`](../commands/trunc)<br/>
 [`TRUNCATE TABLE`](../commands/truncate-table)<br/>
@@ -1264,7 +1264,7 @@ title: Commands by name
 [`WA Evaluate JavaScript`](../commands/wa-evaluate-javascript)<br/>
 [`WA EXECUTE JAVASCRIPT FUNCTION`](../commands/wa-execute-javascript-function)<br/>
 [`WA Forward URL available`](../commands/wa-forward-url-available)<br/>
-[`WA Get context`](../commands/wa-get-context) **new 4D 20 R9**<br/> 
+[`WA Get context`](../commands/wa-get-context) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 20 R9</span><br/> 
 [`WA Get current URL`](../commands/wa-get-current-url)<br/>
 [`WA GET EXTERNAL LINKS FILTERS`](../commands/wa-get-external-links-filters)<br/>
 [`WA Get last filtered URL`](../commands/wa-get-last-filtered-url)<br/>
@@ -1280,7 +1280,7 @@ title: Commands by name
 [`WA OPEN WEB INSPECTOR`](../commands/wa-open-web-inspector)<br/>
 [`WA REFRESH CURRENT URL`](../commands/wa-refresh-current-url)<br/>
 [`WA Run offscreen area`](../commands/wa-run-offscreen-area)<br/>
-[`WA SET CONTEXT`](../commands/wa-set-context)  **new 4D 20 R9**<br/>
+[`WA SET CONTEXT`](../commands/wa-set-context) <span style="background-color:#e8590c;color:#fff;font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:middle">New 4D 20 R9</span><br/>
 [`WA SET EXTERNAL LINKS FILTERS`](../commands/wa-set-external-links-filters)<br/>
 [`WA SET PAGE CONTENT`](../commands/wa-set-page-content)<br/>
 [`WA SET PREFERENCE`](../commands/wa-set-preference)<br/>

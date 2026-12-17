@@ -98,7 +98,7 @@ Vous pouvez sélectionner un ou plusieurs types d'indice pour vos champs vectori
 
 :::tip
 
-Sélectionner l'index [**Objet Standard**](#object-standard) en plus d'un ou plusieurs index vectoriel(s) peut accélérer considérablement les traitements, en particulier lorsque le champ contient des vecteurs nuls.
+Sélectionner l'index [**Objet Standard**](#object-standard-index) en plus d'un ou plusieurs index vectoriel(s) peut accélérer considérablement les traitements, en particulier lorsque le champ contient des vecteurs nuls.
 
 :::
 

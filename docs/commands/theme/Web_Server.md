@@ -23,6 +23,7 @@ slug: /commands/theme/Web-Server
 |[<!-- INCLUDE #_command_.WEB Is server running.Syntax -->](../../commands/web-is-server-running)<br/>|
 |[<!-- INCLUDE #_command_.WEB LEGACY CLOSE SESSION.Syntax -->](../../commands/web-legacy-close-session)<br/>|
 |[<!-- INCLUDE #_command_.WEB LEGACY GET SESSION EXPIRATION.Syntax -->](../../commands/web-legacy-get-session-expiration)<br/>|
+|[<!-- INCLUDE #_command_.WEB Quotas from usage.Syntax -->](../../commands/web-quotas-from-usage)<br/>|
 |[<!-- INCLUDE #_command_.WEB SEND BLOB.Syntax -->](../../commands/web-send-blob)<br/>|
 |[<!-- INCLUDE #_command_.WEB SEND FILE.Syntax -->](../../commands/web-send-file)<br/>|
 |[<!-- INCLUDE #_command_.WEB SEND HTTP REDIRECT.Syntax -->](../../commands/web-send-http-redirect)<br/>|

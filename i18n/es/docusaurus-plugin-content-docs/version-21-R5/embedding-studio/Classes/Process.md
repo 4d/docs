@@ -110,7 +110,7 @@ Procesa una sola entidad. Ruta económica: sin chunking ni filtro del lado del s
 | Argumento           | Tipo                                                                    | Descripción                                                                                                             |
 | ------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | *entity*            | 4D.Entity                                                               | La entidad para la que se (re)calculan los vectores.                                                                    |
-| *definition*        | `Null`, [Definition](Definition.md), Collection o `{vectorName: ...}`   | Ver [reglas de resolución](#definition-resolution). `Null` se infiere a partir de la dataclass de la entidad.           |
+| *definition*        | `Null`, [Definition](Definition.md), Collection o `{vectorName: ...}`   | Ver [reglas de resolución](#definition-resolution-entity-context). `Null` se infiere a partir de la dataclass de la entidad.           |
 | Resultado de la función | [ProcessResult](ProcessResult.md)                                   | Estadísticas y desglose de errores.                                                                                     |
 
 ```4d
@@ -133,7 +133,7 @@ Ruta de trabajo para tareas grandes. Divide la selección en chunks según `sett
 | Argumento           | Tipo                                                                    | Descripción                                                                                                                                      |
 | ------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | *selection*         | 4D.EntitySelection                                                      | Entidades a procesar. El llamador puede prefiltrar; el pipeline sigue aplicando su filtro de nulos/dirty.                                        |
-| *definition*        | `Null`, [Definition](Definition.md), Collection o `{vectorName: ...}`   | Ver [reglas de resolución](#definition-resolution).                                                                                              |
+| *definition*        | `Null`, [Definition](Definition.md), Collection o `{vectorName: ...}`   | Ver [reglas de resolución](#definition-resolution-entity-context).                                                                                              |
 | Resultado de la función | [ProcessResult](ProcessResult.md)                                   | Estadísticas y desglose de errores.                                                                                                              |
 
 ```4d

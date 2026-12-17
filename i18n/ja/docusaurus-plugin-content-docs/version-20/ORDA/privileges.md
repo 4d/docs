@@ -76,19 +76,19 @@ ORDA のセキュリティアーキテクチャーは、権限、許諾アクシ
 ```4d
 
 exposed Function authenticate($identifier : Text; $password : Text)->$result : Text
-    
+
     var $user : cs.UsersEntity
-    
+
     Session.clearPrivileges()
-    
-    $result:="Your are authenticated as Guest"
-    
+
+    $result:="ゲストとしてログインしています"
+
     $user:=ds.Users.query("identifier = :1"; $identifier).first()
-    
+
     If ($user#Null)
         If (Verify password hash($password; $user.password))
             Session.setPrivileges(New object("roles"; $user.role))
-            $result:="Your are authenticated as "+$user.role
+            $result:=$user.role+"としてログインしています"
         End if
     End if
 
@@ -190,8 +190,8 @@ Class extends Entity
 ```4d title="/Sources/DatabaseMethods/onStartup.4dm"
 If (Not(File("/LOGS/"+"Roles_Errors.json").exists))
 …
-Else // you can prevent the project to open
- ALERT("The roles.json file is malformed or contains inconsistencies, the application will quit.")
+Else // プロジェクトが開かれるのを防ぐことができます
+ ALERT("roles.json ファイルが不正なため、アプリケーションを終了します。")
  QUIT 4D
 End if 
 ```

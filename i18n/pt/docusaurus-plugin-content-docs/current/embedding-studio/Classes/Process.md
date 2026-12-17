@@ -110,7 +110,7 @@ Processa uma única entidade. Caminho rápido — sem divisão em lotes, sem fil
 | Argumento        | Tipo                                                                                      | Descrição                                                                 |
 |------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | *entity*         | 4D.Entity                                                                                 | A entidade para (re)calcular os vetores.                                  |
-| *definition*     | `Null`, [Definition](Definition.md), Collection ou `{vectorName: ...}` | Veja [regras de resolução](#definition-resolution). `Null` infere do dataclass da entidade. |
+| *definition*     | `Null`, [Definition](Definition.md), Collection ou `{vectorName: ...}` | Veja [regras de resolução](#definition-resolution-entity-context). `Null` infere do dataclass da entidade. |
 | Resultado da função | [ProcessResult](ProcessResult.md)                                       | Estatísticas e detalhamento por erro.                                         |
 
 ```4d
@@ -133,7 +133,7 @@ Caminho principal para grandes tarefas. Divide a seleção por `settings.batchSi
 | Argumento        | Tipo                                                                                      | Descrição                                                                 |
 |------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | *selection*      | 4D.EntitySelection                                                                        | Entidades a serem processadas. Pré-filtragem pelo chamador é permitida; o pipeline ainda aplica seu filtro de nulo/sujo. |
-| *definition*     | `Null`, [Definition](Definition.md), Collection ou `{vectorName: ...}` | Veja [regras de resolução](#definition-resolution).                             |
+| *definition*     | `Null`, [Definition](Definition.md), Collection ou `{vectorName: ...}` | Veja [regras de resolução](#definition-resolution-entity-context).                             |
 | Resultado da função | [ProcessResult](ProcessResult.md)                                       | Estatísticas e detalhamento por erro.                                         |
 
 ```4d
@@ -185,4 +185,4 @@ Habilite apenas para grandes recálculos, como o cálculo dos vetores de uma tab
 - [Embedder](Embedder.md)
 - [ProcessResult](ProcessResult.md)
 - [Phrase](Phrase.md)
-- [Rate Limiting](../rateLimit.md)
+- [Rate Limiting](../ratelimit.md)

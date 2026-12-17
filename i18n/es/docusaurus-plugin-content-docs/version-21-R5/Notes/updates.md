@@ -29,7 +29,7 @@ Lea [**Las novedades en 4D 21 R5**](https://blog.4d.com/whats-new-in-4d-21-r5/),
 
 #### Cambios de comportamiento
 
-- For consistency, the **corner radius** property has been moved from the ["Coordinates & Sizing"](../FormObjects/properties_CoordinatesAndSizing.md) to the ["Background and Border"](../FormObjects/properties_BackgroundAndBorder.md#corner-radius) section of the Property List.
+- Por coherencia, la propiedad **corner radius** se ha sido movido de la sección ["Coordenadas y dimensiones"](../FormObjects/properties_CoordinatesAndSizing.md) a la sección ["Fondo y Borde"](../FormObjects/properties_BackgroundAndBorder.md#corner-radius) de la lista de propiedades.
 
 :::warning Precisión por defecto de los vectores
 

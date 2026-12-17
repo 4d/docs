@@ -1,20 +1,23 @@
 ---
 id: quotas
-title: Web server quotas
+title: Quotas & Usage
 ---
 
 Web applications can receive requests from many different clients, generating varying levels of traffic and resource consumption. Without appropriate limits, excessive activity from one or more clients can affect Web server performance and availability.
 Web server quotas let you control resource usage by limiting traffic, requests, active sessions, Guest sessions, and REST entity sets. Quotas can be configured at the web server global level (for all sessions combined), at the session default level (for each new session) or at the current REST session level.
 
-:::tip Related Blog post
+Definir quotas relevantes requer saber como seu servidor web é realmente utilizado. Para ajudar nisso, o 4D pode medir a atividade do servidor web nos últimos 30 dias: volumes de dados recebidos e enviados, contagem de requisições e picos de sessões ativas, sessões Guest e entity selections REST. Ao analisar essas [medições de uso](#recording-web-usage) ao longo do tempo, você pode identificar picos de tráfego e volumes típicos, e [definir quotas mais precisas e calibradas](#defining-quotas-from-web-usage) que protegem o servidor sem bloquear tráfego legítimo.
 
-[A 4D web server that knows when to say No](https://blog.4d.com/a-4d-web-server-that-knows-when-to-say-no/)
+:::tip Related Blog posts
+
+[A 4D web server that knows when to say No](https://blog.4d.com/a-4d-web-server-that-knows-when-to-say-no/)  
+[From real web traffic to the right web server quotas](https://blog.4d.com/from-real-web-traffic-to-the-right-web-server-quotas)
 
 :::
 
 ## Requisitos
 
-Quota configuration requires [scalable sessions](./sessions.md#enabling-web-sessions) to be enabled.
+Quota configuration and usage measurements require [scalable sessions](./sessions.md#enabling-web-sessions) to be enabled.
 
 ## How to configure quotas
 
@@ -90,6 +93,8 @@ $quotas.nbRequestsPerHour:=20000
 $webServer.start({quotas: $quotas})
 ```
 
+Para escolher valores apropriados, você pode [registrar o uso do servidor web](#recording-web-usage) e analisar os picos e volumes de tráfego observados nos últimos 30 dias. Em seguida, você pode [derivar quotas recomendadas a partir dessas medições](#defining-quotas-from-web-usage).
+
 ## Quota enforcement
 
 For each incoming request, the Web server checks quotas during preprocessing, before the [`On Web Connection`](./httpRequests.md#on-web-connection) database method is called (if defined):
@@ -110,7 +115,7 @@ When one of concurrent quotas (`nbSessions`, `nbGuestSessions`, and `nbEntitySet
 
 The input byte quotas apply to all data received for a request, including its headers and body. The output byte quotas are evaluated against the uncompressed response size, regardless of the Web server compression settings.
 
-## Quota values
+### Quota values
 
 Quota limits must be positive integers. An *Undefined* value means that the quota is not configured and is not enforced. Setting a quota value to zero or a negative number raises an error, and the existing quota value remains unchanged.
 
@@ -122,14 +127,248 @@ WEB Server.quotas.inBytesPerHour:=Null //resets the quota
 
 Quota counters are stored in memory for each 4D Server instance and are not shared between multiple server instances.
 
-## Component Web servers
+### Component Web servers
 
 Quotas configured for a component Web server apply only to that server and are independent of the quotas configured for the host Web server or other component Web servers.
 
 The [**HTTPQuotas.json**](#using-an-httpquotasjson-file) configuration file applies only to the host Web server. Component Web servers must be configured with the Web server [`.quotas`](../API/WebServerClass.md#quotas) property and/or the session [`.quotas`](../API/SessionClass.md#quotas) property.
 
+## Web usage
+
+As medições de uso são a base para [definir suas quotas](#defining-quotas-from-web-usage): elas mostram os volumes e picos realmente atingidos pelo seu servidor web, para que as quotas possam ser definidas acima da atividade normal e abaixo do nível que sobrecarregaria o servidor.
+
+### Recording web usage
+
+O registro do uso web é opcional e vem desabilitado por padrão. Para habilitá-lo, passe `recordUsage: True` no parâmetro *settings* da função [`WebServer.start()`](../API/WebServerClass.md#start). Quando esta opção está ativada, o uso é calculado enquanto o servidor web está em execução e é salvo regularmente em disco no formato JSON, para que não seja perdido quando o servidor web for parado ou reiniciado.
+
+```4d
+var $settings:={recordUsage: True}
+WEB Server.start($settings)
+```
+
+O uso web pode ser registrado tanto para o servidor web principal quanto para [component web servers](./webServerObject.md).
+
+:::note
+
+- Os volumes de dados enviados são computados **antes** da compressão.
+- Se o arquivo de uso não puder ser salvo (pasta somente leitura, falta de espaço em disco...), as mesmas regras dos arquivos de log se aplicam.
+- Se o arquivo de uso persistido estiver inválido ou parcialmente escrito ao ser carregado na inicialização, ele será rejeitado e um modelo de uso vazio será criado.
+
+:::
+
+### Reading web usage
+
+Chame a função [`WebServer.getUsage()`](../API/WebServerClass.md#getusage) para obter um objeto `WebUsage`. O uso pode ser lido a qualquer momento, inclusive quando o servidor web não está iniciado.
+
+```4d
+var $usage:=WEB Server.getUsage()
+```
+
+### WebUsage object
+
+O objeto `WebUsage` cobre os **últimos 30 dias**. Ele contém uma coleção `serverUsage` de 30 objetos *day*, cada um contendo uma coleção `hours` de 24 objetos *hour*.
+
+- Dias e horas são ordenados do **mais antigo para o mais recente**: o último dia está no índice 29 e a última hora no índice 23.
+- Períodos sem atividade são mantidos, com valores zero.
+
+#### Day object
+
+Um objeto day fornece a atividade global do dia. Esses valores são a soma dos 24 objetos hour.
+
+| Property | Type | Description |
+|---|---|---|
+| in.bytes | Number | Total bytes received during the day |
+| in.requests | Number | Total requests received during the day |
+| out.bytes | Number | Total bytes sent during the day |
+| hours | Collection | Collection of 24 hour objects |
+
+#### Hour object
+
+Um objeto hour fornece a atividade detalhada da hora.
+
+| Property | Type | Description |
+|---|---|---|
+| in.bytes | Number | Total bytes received by the server |
+| in.requests | Number | Total requests received by the server |
+| in.sessionBytes | Number | Highest total of bytes received by a single session |
+| in.sessionRequests | Number | Highest total of requests received by a single session |
+| in.peakMinuteBytes | Number | Peak of bytes received during any one-minute interval |
+| in.peakMinuteRequests | Number | Peak of requests received during any one-minute interval |
+| out.bytes | Number | Total bytes sent by the server |
+| out.sessionBytes | Number | Highest total of bytes sent by a single session |
+| out.peakMinuteBytes | Number | Peak of bytes sent during any one-minute interval |
+| peakSessionEntitySetCount | Number | Highest number of active entity sets observed in a single REST session |
+| activeSessionsPeak | Number | Peak of active sessions |
+| activeGuestSessionsPeak | Number | Peak of Guest sessions |
+
+#### Example
+
+Apenas 2 dias dos 30 estão representados.
+
+```json
+{
+  "serverUsage": [
+    {
+      "in": {
+        "bytes": 200000,
+        "requests": 450
+      },
+      "out": {
+        "bytes": 250000
+      },
+      "hours": [
+        {
+          "in": {
+            "bytes": 1000,
+            "sessionBytes": 10,
+            "requests": 50,
+            "sessionRequests": 10,
+            "peakMinuteBytes": 50,
+            "peakMinuteRequests": 5
+          },
+          "out": {
+            "bytes": 2000,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 500
+          },
+          "peakSessionEntitySetCount": 2000,
+          "activeSessionsPeak": 100,
+          "activeGuestSessionsPeak": 10
+        },
+        {
+          "in": {
+            "bytes": 1052,
+            "sessionBytes": 10,
+            "requests": 50,
+            "sessionRequests": 10,
+            "peakMinuteBytes": 52,
+            "peakMinuteRequests": 5
+          },
+          "out": {
+            "bytes": 2100,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 525
+          },
+          "peakSessionEntitySetCount": 500,
+          "activeSessionsPeak": 5,
+          "activeGuestSessionsPeak": 2
+        }
+        // ... Até a hora 24
+      ]
+    },
+    {
+      "in": {
+        "bytes": 50000,
+        "requests": 4000
+      },
+      "out": {
+        "bytes": 300000
+      },
+      "hours": [
+        {
+          "in": {
+            "bytes": 3000,
+            "sessionBytes": 10,
+            "requests": 100,
+            "sessionRequests": 10,
+            "peakMinuteBytes": 100,
+            "peakMinuteRequests": 5
+          },
+          "out": {
+            "bytes": 1000,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 30
+          },
+          "peakSessionEntitySetCount": 200,
+          "activeSessionsPeak": 200,
+          "activeGuestSessionsPeak": 10
+        },
+        {
+          "in": {
+            "bytes": 2150,
+            "sessionBytes": 10,
+            "requests": 100,
+            "sessionRequests": 10,
+            "peakMinuteBytes": 105,
+            "peakMinuteRequests": 5
+          },
+          "out": {
+            "bytes": 1050,
+            "sessionBytes": 10,
+            "peakMinuteBytes": 31
+          },
+          "peakSessionEntitySetCount": 1000,
+          "activeSessionsPeak": 5,
+          "activeGuestSessionsPeak": 3
+        }
+                // ... Até a hora 24
+      ]
+    }
+    // ... Até o dia 30
+  ]
+}
+```
+
+## Defining quotas from web usage
+
+As medições de uso dos últimos 30 dias permitem analisar volumes e picos de tráfego (por hora, por minuto, por sessão) e, assim, definir quotas com mais precisão. Cada valor de uso ajuda a definir uma quota:
+
+| Web usage | Related quota |
+|---|---|
+| `in.bytes` | [`inBytesPerHour`](../API/QuotaManagerClass.md#inbytesperhour) |
+| `in.peakMinuteBytes` | [`inBytesPerMin`](../API/QuotaManagerClass.md#inbytespermin) |
+| `out.bytes` | [`outBytesPerHour`](../API/QuotaManagerClass.md#outbytesperhour) |
+| `out.peakMinuteBytes` | [`outBytesPerMin`](../API/QuotaManagerClass.md#outbytespermin) |
+| `in.requests` | [`nbRequestsPerHour`](../API/QuotaManagerClass.md#nbrequestsperhour) |
+| `in.peakMinuteRequests` |[`nbRequestsPerMin`](../API/QuotaManagerClass.md#nbrequestspermin) |
+| `activeSessionsPeak` | [`nbSessions`](../API/QuotaManagerClass.md#nbsessions) |
+| `activeGuestSessionsPeak` | [`nbGuestSessions`](../API/QuotaManagerClass.md#nbguestsessions) |
+| `in.sessionBytes` | [`inBytesPerHourPerSession`](../API/QuotaManagerClass.md#inbytesperhourpersession), [`inBytesPerMinPerSession`](../API/QuotaManagerClass.md#inbytesperminpersession) |
+| `out.sessionBytes` | [`outBytesPerHourPerSession`](../API/QuotaManagerClass.md#outbytesperhourpersession), [`outBytesPerMinPerSession`](../API/QuotaManagerClass.md#outbytesperminpersession) |
+| `in.sessionRequests` | [`nbRequestsPerHourPerSession`](../API/QuotaManagerClass.md#nbrequestsperhourpersession), [`nbRequestsPerMinPerSession`](../API/QuotaManagerClass.md#nbrequestsperminpersession) |
+| `peakSessionEntitySetCount` | [`nbEntitySetsPerSession`](../API/QuotaManagerClass.md#nbentitysetspersession) |
+
+O comando [`WEB Quotas from usage`](../commands/web-quotas-from-usage) analisa um objeto `WebUsage` e retorna quotas recomendadas, que você pode então aplicar ao servidor web:
+
+### Exemplos
+
+- Você deseja aplicar algumas quotas selecionadas:
+
+```4d
+var $webServer:=WEB Server
+var $usage:=$webServer.getUsage()
+
+// Quotas recomendadas com uma margem de segurança de 20%
+var $recommended:=WEB Quotas from usage($usage; 1.2)
+
+$webServer.quotas.inBytesPerHour:=$recommended.inBytesPerHour
+$webServer.quotas.nbSessions:=$recommended.nbSessions
+```
+
+- Você deseja aplicar automaticamente todas as quotas recomendadas:
+
+```4d
+var $usage; $recommendedQuotas: Object
+var $prop: Text
+
+$usage:=WEB Server.getUsage()
+$recommendedQuotas:=WEB Quotas from usage($usage; 1.1)
+
+For each($prop; $recommendedQuotas)
+    WEB Server.quotas[$prop]:=$recommendedQuotas[$prop]
+End for each
+```
+
+:::note
+
+É recomendado definir as quotas na inicialização do servidor web (por exemplo, através do parâmetro *settings* da função [`start()`](../API/WebServerClass.md#start)) depois de determinar seus valores ideais monitorando o uso web.
+
+:::
+
 ## Veja também
 
+- [`WebServer.getUsage()`](../API/WebServerClass.md#getusage)
+- [`WEB Quotas from usage`](../commands/web-quotas-from-usage)
 - [`WebServer.quotas`](../API/WebServerClass.md#quotas)
 - [`WebServer.start()`](../API/WebServerClass.md#start)
 - [`Session.quotas`](../API/SessionClass.md#quotas)

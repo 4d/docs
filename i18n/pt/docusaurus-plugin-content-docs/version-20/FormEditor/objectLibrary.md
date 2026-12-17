@@ -12,9 +12,9 @@ Pode utilizar bibliotecas de objectos nos seus formulários. Uma biblioteca de o
 - as bibliotecas de objetos personalizados, que você pode usar para armazenar seus objetos formulários favoritos ou formulários projetos completos.
 
 
-## Criar e utilizar bibliotecas de objetos personalizadas
+## Utilização da biblioteca de objetos padrão
 
-A biblioteca de objetos padrão está disponível no editor de formulários: clique no último botão da barra de ferramentas:  
+A biblioteca de objetos padrão está disponível no editor de formulários: clique no seguinte botão na barra de ferramentas:  
 ![](../assets/en/FormEditor/library1.png)
 
 A biblioteca é apresentada numa janela separada:
@@ -34,9 +34,9 @@ Esta biblioteca é só de leitura. Se quiser editar objetos padrão ou criar sua
 Todos os objetos propostos na biblioteca de objetos padrão estão descritos em [nesta seção em doc.4d.com](https://doc.4d.com/4Dv17R6/4D/17-R6/Library-objects.200-4354586.en.html).
 
 
-## Utilização da biblioteca de objetos padrão
+## Criar e utilizar bibliotecas de objetos personalizadas
 
-Pode criar e usar bibliotecas de objetos personalizados em 4D. Uma biblioteca de objetos personalizados é um projeto 4D onde você pode armazenar seus objetos favoritos (botões, textos, imagens etc.) Em seguida, você pode reutilizar esses objetos em diferentes formulários e projetos. Em seguida, você pode reutilizar esses objetos em diferentes formulários e projetos.
+Pode criar e usar bibliotecas de objetos personalizados em 4D. Uma biblioteca de objetos personalizados é um projeto 4D onde você pode armazenar seus objetos favoritos (botões, textos, imagens etc.) Em seguida, você pode reutilizar esses objetos em diferentes formulários e projetos.
 
 Os objetos são armazenados com todas as suas propriedades, incluindo seus métodos objeto. As bibliotecas são montadas e usadas por operações simples de arrastar e soltar ou copiar e colar.
 
@@ -55,7 +55,7 @@ Após validar a caixa de diálogo, o 4D cria uma biblioteca de objetos em seu di
 
 ### Abrir uma biblioteca de objetos
 
-Uma determinada biblioteca de objetos só pode ser aberta por um m banco de dados por vez. Entretanto, várias livrarias diferentes podem ser abertas no mesmo banco de dados.
+Uma determinada biblioteca de objetos só pode ser aberta por um projeto por vez. Entretanto, várias bibliotecas diferentes podem ser abertas no mesmo projeto.
 
 Para abrir uma biblioteca de objetos personalizados, selecione o comando **Abrir>Biblioteca de objetos...** no menu **Arquivo** ou a barra de ferramentas 4D. Aparece uma caixa de diálogo padrão de ficheiro aberto, que lhe permite seleccionar a biblioteca de objectos a abrir. Pode seleccionar os seguintes tipos de ficheiros:
 - **.4dproject**

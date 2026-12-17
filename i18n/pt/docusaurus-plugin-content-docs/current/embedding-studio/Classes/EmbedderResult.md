@@ -77,4 +77,4 @@ $r.resetTokens       // → "6m0s"
 
 - [Embedder](Embedder.md) — cria instâncias de EmbedderResult
 - [ProcessResult](ProcessResult.md) — relatório em nível de execução que acumula o uso de EmbedderResult
-- [Rate Limiting](../rateLimit.md) — como o pipeline utiliza os campos de rate-limit para controle e dimensionamento de lote
+- [Rate Limiting](../ratelimit.md) — como o pipeline utiliza os campos de rate-limit para controle e dimensionamento de lote

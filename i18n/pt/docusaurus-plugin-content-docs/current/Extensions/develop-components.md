@@ -260,7 +260,7 @@ Um arquivo de sintaxe (formato JSON) é criado automaticamente durante a fase de
 
 Se você não inserir um [component namespace](#declaring-the-component-namespace), os recursos para as classes e os métodos expostos não serão gerados, mesmo que a opção de arquivo de sintaxe esteja marcada.
 
-Quando as funções de suas classes e os construtores de classes são documentados com um [bloco de comentário acima de sua declaração](../Concepts/comments.md#syntax-description), o arquivo de sintaxe também contém sua descrição e comentários de parâmetros (linhas `MCP:` nunca são incluídas). Os projetos host então os exibem como texto simples na conclusão de código e na ajuda do componente compilado. Por exemplo, com a seguinte função em uma classe de componente:
+Quando as funções de suas classes e os construtores de classes são documentados com um [bloco de comentário acima de sua declaração](../Concepts/comments.md#comments-for-syntax-description, o arquivo de sintaxe também contém sua descrição e comentários de parâmetros (linhas `MCP:` nunca são incluídas). Os projetos host então os exibem como texto simples na conclusão de código e na ajuda do componente compilado. Por exemplo, com a seguinte função em uma classe de componente:
 
 ```4d
 // Class: Tools

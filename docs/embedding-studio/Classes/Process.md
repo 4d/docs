@@ -110,7 +110,7 @@ Process a single entity. Cheap path — no chunking, no server-side filter.
 | Argument        | Type                                                                                      | Description                                                                 |
 |-----------------|-------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | *entity*        | 4D.Entity                                                                                 | The entity to (re)compute vectors for.                                      |
-| *definition*    | `Null`, [Definition](Definition.md), Collection, or `{vectorName: ...}` | See [resolution rules](#definition-resolution). `Null` infers from entity's dataclass. |
+| *definition*    | `Null`, [Definition](Definition.md), Collection, or `{vectorName: ...}` | See [resolution rules](#definition-resolution-entity-context). `Null` infers from entity's dataclass. |
 | Function result | [ProcessResult](ProcessResult.md)                                       | Statistics and per-error breakdown.                                         |
 
 ```4d
@@ -133,7 +133,7 @@ Workhorse path for large jobs. Chunks the selection by `settings.batchSize`, sen
 | Argument        | Type                                                                                      | Description                                                                 |
 |-----------------|-------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | *selection*     | 4D.EntitySelection                                                                        | Entities to process. Pre-filtering by the caller is allowed; the pipeline still applies its null/dirty filter. |
-| *definition*    | `Null`, [Definition](Definition.md), Collection, or `{vectorName: ...}` | See [resolution rules](#definition-resolution).                             |
+| *definition*    | `Null`, [Definition](Definition.md), Collection, or `{vectorName: ...}` | See [resolution rules](#definition-resolution-entity-context).                             |
 | Function result | [ProcessResult](ProcessResult.md)                                       | Statistics and per-error breakdown.                                         |
 
 ```4d
@@ -185,4 +185,4 @@ Enable it only for large recalculations, such as computing the vectors of a whol
 - [Embedder](Embedder.md)
 - [ProcessResult](ProcessResult.md)
 - [Phrase](Phrase.md)
-- [Rate Limiting](../rateLimit.md)
+- [Rate Limiting](../ratelimit.md)

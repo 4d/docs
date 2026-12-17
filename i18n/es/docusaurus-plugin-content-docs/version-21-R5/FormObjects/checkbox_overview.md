@@ -359,7 +359,7 @@ El estilo Disclosure se denomina "roundedDisclosure" en la [gramática JSON del 
 
 ### Personalizado
 
-The Custom check box style accepts a personalized background picture and allows managing [additional properties](#additional-properties-for-custom-check-boxes) such as [icon offset](properties_TextAndPicture.md#icon-offset) and [margins](properties_TextAndPicture.md#horizontal-margin).
+El estilo de botón Personalizado acepta una imagen de fondo personalizada y permite administrar [propiedades adicionales](#additional-properties-for-custom-check-boxes) como [desplazamiento de iconos](properties_TextAndPicture.md#icon-offset) y [márgenes](properties_TextAndPicture.md#horizontal-margin).
 
 Generalmente está asociado con una [imagen de 4 estados](properties_TextAndPicture.md#number-of-states), que puede ser usada en conjunto con una [imagen de fondo](properties_TextAndPicture.md#background-pathname) [4 estados](properties_TextAndPicture.md#number-of-states).
 

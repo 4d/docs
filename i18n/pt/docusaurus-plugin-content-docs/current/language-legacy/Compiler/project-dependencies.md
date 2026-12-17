@@ -9,10 +9,10 @@ displayed_sidebar: docs
 <!--REF #_command_.Project dependencies.Params-->
 <div class="no-index">
 
-| Parâmetro | Tipo |  | Descrição |
+| Parameter | Type |  | Description |
 | --- | --- | --- | --- |
-| projectFile | 4D.File | &#8594;  | Arquivo .4DProject ou .4dz cujas dependências devem ser resolvidas. Se omitido, o projeto atual é utilizado. |
-| Resultado da função | Object | &#8592; | Objeto contendo o arquivo do projeto raiz e suas dependências na ordem de compilação. |
+| projectFile | 4D.File | &#8594;  | .4DProject or .4dz file whose dependencies must be resolved. If omitted, the current project is used. |
+| Function result | Object | &#8592; | Object containing the root project file and its dependencies in compilation order. |
 </div>
 <!-- END REF-->
 
@@ -104,7 +104,7 @@ End if
 
 [Compile project](../commands/compile-project)   
 [COMPONENT LIST](../commands/component-list)
-[Monitoramento de dependências do projeto](../../Project/components.md#monitoring-project-dependencies-monitoring-project-dependencies)
+[Monitoring Project Dependencies](../../Project/components.md#monitoring-project-dependencies)
 
 ## Propriedades
 

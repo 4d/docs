@@ -369,7 +369,7 @@ Functions declared without `exposed` or without `mcp`, and functions of EntitySe
 
 ### Describing the tools
 
-The [comment block](../Concepts/comments.md#syntax-description) written above the declaration provides the description of the tool, of its parameters, and its behavior tags. A function without description is published, with a warning in the diagnostic log.
+The [comment block](../Concepts/comments.md#comments-for-syntax-description written above the declaration provides the description of the tool, of its parameters, and its behavior tags. A function without description is published, with a warning in the diagnostic log.
 
 The following tags are supported for the MCP tools:
 

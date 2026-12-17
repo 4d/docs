@@ -103,7 +103,7 @@ Você pode selecionar um ou mais tipos de índice para seus campos vetoriais, o 
 
 :::tip
 
-Selecionar o índice [**Padrão de Object**](#object-standard) além do(s) índice(s) vetorial(is) pode acelerar significativamente o processamento, especialmente quando o campo contém vetores nulos.
+Selecionar o índice [**Padrão de Object**](#object-standard-index) além do(s) índice(s) vetorial(is) pode acelerar significativamente o processamento, especialmente quando o campo contém vetores nulos.
 
 :::
 
